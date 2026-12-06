@@ -12,8 +12,8 @@ import pytest
 
 from h2a_exposure.data.catalog import classify, parse_snapshot_date
 from h2a_exposure.discovery.fsa_profile import propose_group
-from h2a_exposure.discovery.h2a_fields import FieldMap, coalesce, era, parse_cell, to_number
 from h2a_exposure.geo.county import FIPS_RE, clean_zip, norm_county
+from h2a_exposure.harmonize.fields import FieldMap, coalesce, era, parse_cell, to_number
 from h2a_exposure.utils.hashing import sha256_file
 from h2a_exposure.utils.waterfall import Waterfall
 

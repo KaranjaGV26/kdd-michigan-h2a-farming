@@ -1,4 +1,4 @@
-"""Field map application for discovery: canonical columns from raw H-2A columns.
+"""Canonical H-2A field names from configs/field_map.csv (per era: FY2016-18, FY2019, FY2020+).
 
 configs/field_map.csv lists, per canonical field, the raw column(s) for three eras
 (FY2016-18, FY2019, FY2020+). Cells may list alternatives separated by '|' (coalesced
