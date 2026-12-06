@@ -34,6 +34,8 @@ CIS-635 rubric: at least two datasets genuinely joined; KDD process; runnable co
 
 ## Rules
 
+- **Numbers come only from the attached data, computed in code and shown in a runnable notebook** (`notebooks/NN_*.ipynb`, outputs kept, built by `notebooks/build_notebooks.py`). No web-sourced figures, no hand-typed results, no synthetic or emulated data. Any external lookup must be validated against the data in the same run.
+- **Slides are the last deliverable**, built only from reviewed notebook outputs, on a **white background** (backlog E10-3).
 - Inspect before coding; never invent a column or category value (see `configs/field_map.csv` and `reports/discovery/`).
 - Inputs come only from `data/raw/` (and `data/external/`) via `configs/default.yaml`. `data/raw/` is read-only. Never write into it; only `data/stage_raw.py` may add files there, via `--source`. Only `stage_raw`/`config` know `source_data_root`.
 - Excel is read once (calamine, all cells as strings) and cached to `data/interim/raw_cache/` (`ingest/excel.py`, `ingest/raw.py`).

@@ -21,7 +21,6 @@ uv run pytest -q                                       # tests
 ```
 
 Project status, plan and decisions: `docs/agile/` (start with `sprint_0_report.md`).
-Dec 7 presentation deck (claude.ai artifact, private to the owner): https://claude.ai/artifact/HcmTfU8zQaFAfW525JzWn7. Its numbers come from `uv run python -m h2a_exposure.discovery.presentation_eda`.
 Raw data is **not** in git: see [`data/README.md`](data/README.md).
 
 ## How the project is organised
@@ -31,7 +30,7 @@ configs/            YAML run configs: every parameter that changes results
 data/               raw (immutable) → interim → processed; contents gitignored (see data/README.md)
 docs/               data dictionary, model card
 models/             trained models + provenance sidecars (gitignored)
-notebooks/          exploration only; NN_<topic>.ipynb, outputs stripped on commit
+notebooks/          lifecycle notebooks run on the real data, outputs kept (see notebooks/README.md)
 reports/            figures and write-ups; metrics.json from the last run
 scripts/            thin operational scripts
 src/h2a_exposure/
@@ -40,7 +39,7 @@ src/h2a_exposure/
   provenance.py     .meta.json sidecar next to every output
   data_io.py        table I/O; raw files are never overwritten
   pipeline.py       stage order
-  cli.py            `kdd-michigan-h2a-farming` command (validate | sample | run)
+  cli.py            `kdd-michigan-h2a-farming validate` (config check)
   tabular.py        split → preprocessing + gradient boosting → held-out metrics
   geospatial.py     explicit CRS handling, points-in-zones spatial join
   forecasting.py    rolling-origin backtest, seasonal-naive baseline vs ETS
@@ -98,11 +97,10 @@ unfinished, remove it when fixed.
 |---|---|---|
 | FY2026 deferred | Data window ends FY2025 (D26). FY2026 Q3 is on Drive only; crop year 2025 is flagged `h2a_year_truncated` | BT-01 (not blocking); `configs/default.yaml` |
 | Record layouts, legacy notebook + outputs not staged | Notebook audit is PROVISIONAL; FSA consolidated-CSV stacking check not run | BT-02, BT-03; `docs/notebook_audit.md` |
-| AEWR / OEWS table not collected | Needed for scenarios (Sprint 3); Skill I = $13.78 (D29), hand-typed in `presentation_eda.py` until BT-04 | BT-04 |
+| Wage-rate scenario parameters unverified | AEWR / Skill I / II rates in `configs/default.yaml` are policy inputs, not in the attached data. $18.15 is checked against FY2025 offers in notebook 02; the 2026 rates can't be checked until FY2026 is loaded. Nothing uses them yet | D34; BT-04 |
 | ZIP→county validation file not staged | 245 text-vs-ZIP conflicts can't be told apart from border ZIPs until it is; `geo.geocode` picks it up automatically | BT-07; D30 |
 | Main-form housing site not in housing features | `harmonize.housing` counts Addendum B extra sites only | D32; Sprint 2 |
 | Addendum A / B Employment features not built | Loaders exist (`ingest.h2a`); crop shares and worksite allocation are Sprint 2 work | E2-5, E2-7 |
-| Template example stages still present | `tabular.py`, `geospatial.py`, `forecasting.py`, `pipeline.py` are scaffold demos on synthetic data (`data/interim/samples`) | replaced from Sprint 1 |
 | FSA missing counties | Crawford (26039) never in FSA; Keweenaw (26083) absent 2019+: treated as unobserved (NaN + flag) | D17; `reports/discovery/fsa_mi_year_summary.csv` |
 | FSA "Blank" intended use | Treatment undecided; provisional `_UNSPECIFIED` group | Q9; `docs/handoffs/ask_chat_01.md` |
 | Net cash farm income not in NASS pull | Exposure denominator uses labor expense | D20; optional BT-06 |

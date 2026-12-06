@@ -49,36 +49,6 @@ class PathsConfig(StrictModel):
         )
 
 
-class TabularConfig(StrictModel):
-    input: str = "tabular_sample.csv"
-    target: str = "target"
-    task: Literal["classification", "regression"] = "classification"
-    id_columns: list[str] = Field(default_factory=list)
-    test_size: float = Field(0.2, gt=0, lt=1)
-    # Passed to HistGradientBoosting{Classifier,Regressor}.
-    model: dict[str, float | int | str | None] = Field(default_factory=dict)
-
-
-class GeospatialConfig(StrictModel):
-    points: str = "points_sample.geojson"
-    zones: str = "zones_sample.geojson"
-    zone_id: str = "zone_id"
-    value_column: str = "value"
-    storage_crs: str = "EPSG:4326"
-    # CRS for area/distance work. None = estimate the local UTM zone from the data.
-    compute_crs: str | None = None
-
-
-class ForecastingConfig(StrictModel):
-    input: str = "series_sample.csv"
-    time_column: str = "date"
-    target: str = "y"
-    freq: str = "D"
-    horizon: int = Field(14, gt=0)
-    season_length: int = Field(7, gt=1)
-    n_folds: int = Field(3, gt=0)
-
-
 class DataConfig(StrictModel):
     """Raw-data staging (S0-2). Only `stage_raw` ever looks at `source_data_root`."""
 
@@ -140,9 +110,6 @@ class Config(StrictModel):
     fsa: FSAConfig = FSAConfig()
     nass: NASSConfig = NASSConfig()
     discovery: DiscoveryConfig = DiscoveryConfig()
-    tabular: TabularConfig = TabularConfig()
-    geospatial: GeospatialConfig = GeospatialConfig()
-    forecasting: ForecastingConfig = ForecastingConfig()
     # Set by load_config; not part of the file.
     source: Path | None = Field(default=None, exclude=True)
 

@@ -1,6 +1,6 @@
 # Sprint 1 report: harmonized H-2A case table and county-year target
 
-**Sprint 1 done (2026-12-06). 5 sprints remain: Sprints 2–6.**
+**Sprint 1 done (2026-12-06), reworked after review: lifecycle notebooks added, the deck and web-sourced numbers removed. 5 sprints remain: Sprints 2–6.**
 Branch `sprint-1-h2a-harmonize` (from `sprint-0-discovery`); task branches merged with `--no-ff`.
 
 ## Delivered
@@ -22,16 +22,27 @@ Branch `sprint-1-h2a-harmonize` (from `sprint-0-discovery`); task branches merge
 - Certified workers by crop year: 3,932 · 6,402 · 8,696 · 8,820 · 9,960 · 11,577 · 15,266 · 15,236 · 15,076 · 15,705 (2025 truncated). Active counties: 34 → 57.
 - Addendum B Housing: 47–52% of MI cases list extra housing sites; 453–1,055 sites a year; median occupancy 16–18.
 
+## Rework after review (D34, D35)
+
+- **Notebooks:** `notebooks/01`–`04` cover ingestion, preprocessing, geocoding, and the county-year target with the housing join. All four run top to bottom on the attached data, keep their outputs and assert the anchors.
+- **Removed:**
+  - the Dec 7 deck (artifact deleted);
+  - `discovery/presentation_eda.py`, which used web-sourced wage shares and rates;
+  - the scaffold's synthetic demo stages and their tests.
+- **External lookup validated:** the `zipcodes` ZIP/city → county lookup is checked against the data's own county text every run (`geo_lookup_validation.csv`).
+- **Backlog E10-3:** slides come last, only from reviewed notebook outputs, on a white background.
+
 ## Changes to earlier numbers
 
-- **Crop year 2016:** 3,932 workers (was 3,902). The one case Sprint 0 left unresolved (30 workers) now resolves by city. The Dec 7 deck is updated.
-- **Total certified workers:** 110,670. The deck's data slide said 110,640; corrected.
+- **Crop year 2016:** 3,932 workers (was 3,902). The one case Sprint 0 left unresolved (30 workers) now resolves by city. 
+- **Total certified workers:** 110,670 (notebook 02).
 
 ## Validation
 
 ```bash
 uv run ruff check . && uv run ruff format --check . && uv run mypy src   # clean
-uv run pytest -q                                                         # 89 passed
+uv run pytest -q                                                         # 75 passed (demo-stage tests removed)
+uv run python notebooks/build_notebooks.py                               # 4 notebooks, 0 errors
 ```
 
 ## Decisions and questions

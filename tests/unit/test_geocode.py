@@ -84,3 +84,11 @@ def test_geocoder_batch_only_conflicts_with_address() -> None:
     out = g.geocode(_cases(), LOOKUP, None)
     b = g.geocoder_batch(out)
     assert b["id"].tolist() == ["2022|B"]  # E conflicts but has no street address
+
+
+def test_lookup_validation_counts_agreement() -> None:
+    v = g.lookup_validation(g.geocode(_cases(), LOOKUP, None)).set_index("lookup")
+    assert v.loc["zip", "lookup_resolved"] == 3  # A, B, E have text and a ZIP county
+    assert v.loc["zip", "agree_with_text"] == 1  # only A agrees
+    assert v.loc["city", "lookup_resolved"] == 0
+    assert v.loc["city", "cases_resolved_by_this_lookup_only"] == 1
