@@ -1,0 +1,1 @@
+"""County archetypes (E8)."""
