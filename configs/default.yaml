@@ -86,6 +86,26 @@ fsa:
 nass:
   census_years: [2017, 2022]
   state_series_crops: [APPLES, BLUEBERRIES, CUCUMBERS, SQUASH, ASPARAGUS]
+  features:                           # Census county features for the panel (D) = NaN + flag
+    - farm_operations
+    - cropland_acres
+    - hired_workers
+    - hired_workers_lt150d
+    - migrant_workers
+    - hired_labor_expense
+    - contract_labor_expense
+    - operating_expense
+    - ag_sales_total
+    - horticulture_sales
+    - nursery_sales
+    - fruit_nut_sales
+    - berry_sales
+    - vegetable_sales
+    - vegetable_fresh_acres
+    - vegetable_processing_acres
+  census_for_crop_years:              # which Census describes which crop years (E4-1)
+    2017: [2016, 2021]
+    2022: [2022, 2025]
 
 # ── discovery anchors (S0-4/S0-5): a mismatch means the loader behaves differently ─
 discovery:

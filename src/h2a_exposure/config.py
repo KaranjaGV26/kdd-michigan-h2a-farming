@@ -100,6 +100,10 @@ class FSAConfig(StrictModel):
 class NASSConfig(StrictModel):
     census_years: list[int] = Field(default_factory=lambda: [2017, 2022])
     state_series_crops: list[str] = Field(default_factory=list)
+    # Census features (names from discovery.nass_profile.CANDIDATES) used in the panel.
+    features: list[str] = Field(default_factory=list)
+    # Census year -> [first, last] crop year it describes (E4-1).
+    census_for_crop_years: dict[int, list[int]] = Field(default_factory=dict)
 
 
 class DiscoveryConfig(StrictModel):
