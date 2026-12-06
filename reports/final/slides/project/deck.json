@@ -1,0 +1,81 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-06T22:54:50Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "Michigan H-2A Labor: Demand, Reliance and Wage-Rule Exposure",
+ "cover": "cover",
+ "order": [
+  "cover",
+  "question",
+  "data",
+  "joining",
+  "growth",
+  "where",
+  "method",
+  "forecast",
+  "learn",
+  "h1",
+  "acres",
+  "h2",
+  "county-forecast",
+  "h3",
+  "rates",
+  "bills",
+  "exposure-map",
+  "archetypes",
+  "archetype-profile",
+  "limits",
+  "conclusions",
+  "qa"
+ ],
+ "sections": {
+  "s1": {
+   "description": "The question, the data and how it was joined.",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "How H-2A use grew and where it is.",
+   "start": "growth"
+  },
+  "s3": {
+   "description": "Method and the county forecast.",
+   "start": "method"
+  },
+  "s4": {
+   "description": "Hypotheses H1–H3 tested on the data.",
+   "start": "h1"
+  },
+  "s5": {
+   "description": "Wage-rule exposure.",
+   "start": "rates"
+  },
+  "s6": {
+   "description": "County archetypes.",
+   "start": "archetypes"
+  },
+  "s7": {
+   "description": "Limitations, conclusions and questions.",
+   "start": "limits"
+  }
+ },
+ "faces": {
+  "space-grotesk": {
+   "family": "Space Grotesk",
+   "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap"
+  },
+  "inter": {
+   "family": "Inter",
+   "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+  }
+ },
+ "designSystems": []
+}

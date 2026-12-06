@@ -37,4 +37,4 @@ def test_boundaries_match_spine_and_figures_exist() -> None:
     chk = pd.read_csv(REP / "geo" / "boundaries_check.csv")
     assert chk["ok"].all()
     figs = sorted(p.name for p in (REP / "figures").glob("fig*.png"))
-    assert len(figs) == 7
+    assert len(figs) == 10

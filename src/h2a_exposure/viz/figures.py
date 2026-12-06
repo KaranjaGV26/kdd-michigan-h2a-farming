@@ -13,6 +13,9 @@ Figures (reports/figures/):
   fig5_map_exposure.png        wage-bill change C vs A ($), base crop year
   fig6_map_archetypes.png      archetypes, small multiples
   fig7_k_selection.png         silhouette by k (k-means, Ward)
+  fig8_intensity.png           NNLS workers per 1,000 planted acres by crop group (H1)
+  fig9_model_mae.png           MAE per model, validation and test year, vs persistence
+  fig10_wage_bills.png         state wage bill at the floor under A, B, C and as offered
 
 Run: uv run python -m h2a_exposure.viz.figures
 """
@@ -72,6 +75,7 @@ def style() -> None:
             "axes.spines.top": False,
             "axes.spines.right": False,
             "legend.frameon": False,
+            "axes.axisbelow": True,
         }
     )
 
@@ -197,7 +201,7 @@ def fig_map_workers(g, year: int, out: Path) -> Path:
     label_top(ax, d[has], "w", 6)
     colorbar(fig, ax, SEQ, norm, "certified workers (log scale)")
     ax.set_title(f"Where H-2A workers are certified, crop year {year}\n"
-                 f"{int(has.sum())} of 83 counties; gray = none")  # fmt: skip
+                 f"{int(has.sum())} of {len(d)} counties; gray = none")  # fmt: skip
     return save(fig, out, "DOL OFLC H-2A disclosures; Census cartographic boundaries 2023")
 
 
@@ -286,6 +290,75 @@ def fig_k(sel: pd.DataFrame, out: Path) -> Path:
     return save(fig, out, "notebook 12")
 
 
+def fig_intensity(beta: pd.DataFrame, out: Path) -> Path:
+    o = int(beta["origin"].max())
+    b = beta[(beta["origin"] == o) & (beta["fit"] == "all years <= origin")].copy()
+    b["group"] = (
+        b["feature"].str.replace("fsa_", "").str.replace("_acres", "").str.replace("_", " ")
+    )
+    b = b.sort_values("beta_per_1000_acres")
+    fig, ax = plt.subplots(figsize=(7.5, 4.2))
+    ax.barh(b["group"], b["beta_per_1000_acres"], color=BLUE, height=0.6)
+    for y, v in zip(b["group"], b["beta_per_1000_acres"], strict=True):
+        ax.annotate(f"{v:,.1f}", (v, y), xytext=(5, 0), textcoords="offset points", va="center",
+                    fontsize=9, color=INK)  # fmt: skip
+    ax.set_xlabel("certified H-2A workers per 1,000 planted acres (NNLS, β ≥ 0)")
+    ax.set_title(f"Labor intensity by crop group (crop years ≤ {o})")
+    ax.grid(axis="y", visible=False)
+    fig.tight_layout()
+    return save(fig, out, "reports/models/nnls_beta.csv (notebook 08)")
+
+
+def fig_mae(bt: pd.DataFrame, hb: pd.DataFrame, val: int, test: int, out: Path) -> Path:
+    b = bt[(bt["rows"] == "common") & bt["crop_year"].isin([val, test])][
+        ["crop_year", "model", "mae"]
+    ]
+    h = hb[hb["crop_year"].isin([val, test]) & (hb["model"] != "persistence")][
+        ["crop_year", "model", "mae"]
+    ]
+    d = pd.concat([b, h]).pivot_table(index="model", columns="crop_year", values="mae")
+    d = d.sort_values(test, ascending=False)
+    fig, ax = plt.subplots(figsize=(7.5, 4.4))
+    y = np.arange(len(d))
+    ax.hlines(y, d.min(axis=1), d.max(axis=1), color=GRID, lw=3, zorder=1)
+    ax.scatter(
+        d[val], y, s=60, color="white", edgecolor=BLUE, lw=2, zorder=3, label=f"validation {val}"
+    )
+    ax.scatter(
+        d[test], y, s=60, color=BLUE, edgecolor="white", lw=1, zorder=4, label=f"test {test}"
+    )
+    ax.axvline(d.loc["persistence", test], color=INK2, lw=1, ls=(0, (3, 2)), zorder=2)
+    ax.set_yticks(y, d.index)
+    ax.set_xlabel("mean absolute error, workers per county (lower is better)")
+    beaten = d.drop(index="persistence")[test].lt(d.loc["persistence", test])
+    ax.set_title("No model beats last year's count (persistence) on the test year" if not beaten.any()
+                 else f"{beaten.sum()} model(s) beat persistence on the test year")  # fmt: skip
+    ax.legend(loc="upper right", fontsize=8.5)
+    ax.grid(axis="y", visible=False)
+    fig.tight_layout()
+    return save(fig, out, "reports/models/backtest.csv, hurdle_backtest.csv (notebooks 08, 10)")
+
+
+def fig_bills(exp: pd.DataFrame, out: Path) -> Path:
+    t = exp[["bill_offered", "bill_A", "bill_B", "bill_C"]].sum() / 1e6
+    labels = ["as offered", "A: old AEWR", "B: OEWS Skill I/II", "C: B + MI minimum wage"]
+    fig, ax = plt.subplots(figsize=(7.5, 3.8))
+    colors = [INK2, BLUE_DARK, BLUE, BLUE]
+    ax.bar(labels, t.to_numpy(), color=colors, width=0.6)
+    for i, v in enumerate(t.to_numpy()):
+        rel = "" if i < 2 else f"  ({100 * (v / t['bill_A'] - 1):+.1f}% vs A)"
+        ax.annotate(f"${v:,.1f} M{rel}", (i, v), xytext=(0, 4), textcoords="offset points", ha="center",
+                    fontsize=9, color=INK)  # fmt: skip
+    ax.set_ylabel("$ M, base crop year hours")
+    ax.set_ylim(0, t.max() * 1.15)
+    ax.set_title(
+        f"Michigan H-2A wage bill at the floor, crop year {int(exp['crop_year'].iloc[0])} hours"
+    )
+    ax.grid(axis="x", visible=False)
+    fig.tight_layout()
+    return save(fig, out, "reports/scenarios/exposure.csv (notebook 09)")
+
+
 def run(config: Config) -> list[Path]:
     style()
     rep = config.paths.reports
@@ -349,6 +422,15 @@ def run(config: Config) -> list[Path]:
         fig_map_exposure(g, base, min_wage, out / "fig5_map_exposure.png"),
         fig_map_archetypes(g, prof, out / "fig6_map_archetypes.png"),
         fig_k(sel, out / "fig7_k_selection.png"),
+        fig_intensity(pd.read_csv(rep / "models" / "nnls_beta.csv"), out / "fig8_intensity.png"),
+        fig_mae(
+            pd.read_csv(rep / "models" / "backtest.csv"),
+            pd.read_csv(rep / "models" / "hurdle_backtest.csv"),
+            config.models.val_year,
+            config.models.test_year,
+            out / "fig9_model_mae.png",
+        ),
+        fig_bills(exp, out / "fig10_wage_bills.png"),
     ]
 
 

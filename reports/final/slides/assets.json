@@ -1,0 +1,17 @@
+{
+  "deck_slug": "136f3801-27f8-4819-aebe-c9e90ffe5140",
+  "deck_url": "https://claude.ai/artifact/3QC6FJU6cEJnnJN6FDDFhR",
+  "note": "Figures uploaded to the deck as assets. report.slides refuses to build if a figure's current SHA-256 differs from the one uploaded (re-upload, then update this file).",
+  "figures": {
+    "fig1_trend.png": {"url": "/_blob/3c58262d70601bb0449728f5dd299f63", "sha256": "783e7dddfae18eb84fb1ee5ed59f24cb42969706fd9fba23e758fc1a7b6019a5"},
+    "fig2_acres_vs_workers.png": {"url": "/_blob/13a9a13db966d953c4f0f9bc6db9e607", "sha256": "2f6649e8c69c62488897dd441453afbc412fb5cbd10ab865072a914b7d1b1656"},
+    "fig3_map_workers.png": {"url": "/_blob/78bdcf04180a311603ca6dd8b2ebda80", "sha256": "6219851f3f68e2aaf9148ff749b6cb76e6cac6502f4d8816edfc3e0b7dacef48"},
+    "fig4_map_gap.png": {"url": "/_blob/40965de6d739959fa6860c8f8ebbe5b2", "sha256": "3d76deacb248ebff5844b0c492255d213db17a2b9beee9f824249aaee50a3fa7"},
+    "fig5_map_exposure.png": {"url": "/_blob/3453f4feac4db77e382f5e92342bdf92", "sha256": "dc0a7a00839b6e45e141cad17f579ea036a2bf2f83dbb8499f6c01dc01d63f30"},
+    "fig6_map_archetypes.png": {"url": "/_blob/34f674b23e998e748f32e09ca1a85440", "sha256": "8745117494cdd2c0f54d3f572dc69fb56415e01add57a5d22b577fa9bc081b46"},
+    "fig7_k_selection.png": {"url": "/_blob/71867a58b4db9e203a63893b9fed250f", "sha256": "c90b5431f653ebb31aae577e5ffc8a4721f6c755929fc8c52fb7fd6224537f82"},
+    "fig8_intensity.png": {"url": "/_blob/40febdf6a00510bb67ffc07b42370735", "sha256": "81e54a859fb1b61e4a0de03e936c71fe83dd9a25c7aa4c19ab070d99cbc1f54b"},
+    "fig9_model_mae.png": {"url": "/_blob/7b2f4214483ab57c31baab07a09c0d82", "sha256": "288dd60279b760586b38dfc655404d40afcbc27d7d711f504b43a4826ac0d3cd"},
+    "fig10_wage_bills.png": {"url": "/_blob/034d2fd07b403b955c92fa76f46f2dbb", "sha256": "678ddbb1ae55482e9fdff9d9101064a614972e356fa00b0030c4307ffd26c6a3"}
+  }
+}
