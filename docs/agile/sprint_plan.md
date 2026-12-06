@@ -29,7 +29,7 @@ All validation commands assume the repo root and `PYTHONUTF8=1`. Commands use `u
 | S1-0 | (if BT-03 done) re-check `notebook_audit.md` cell ranges | audit no longer PROVISIONAL |
 | S1-1 | E1-1 `ingest/h2a.py` thin loader over `ingest/raw.py` (main, Addendum A, Addendum B Employment + Housing) | loader + tests |
 | S1-2 | E2-1 `harmonize/h2a.py`: canonical table, master rows, MI/certified filters with waterfalls | `data/interim/h2a_cases.parquet`, `reports/harmonize/waterfall_*.csv` |
-| S1-3 | E2-2 `geo/geocode.py` cascade with `geo_method` / `geo_conflict` | geo report |
+| S1-3 | E2-2 `geo/geocode.py` cascade with `geo_method` / `geo_conflict`, checked against the Census ZCTA→county file when BT-07 is staged (`geo_border_zip`, D30) | geo report |
 | S1-4 | E2-3 worker-hours, hourly wage, `h2a_year_truncated`; `h2a_county_year` | `data/interim/h2a_county_year.parquet` |
 | S1-5 | Invariant tests: unique keys, FIPS format, anchors reproduced from the harmonized table | `pytest` |
 | S1-6 | E2-7 profile Addendum B Housing (columns, MI coverage) → add to the field map and data dictionary | `reports/discovery/h2a_addendum_b_housing.csv` |
