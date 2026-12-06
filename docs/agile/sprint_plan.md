@@ -38,7 +38,7 @@ All validation commands assume the repo root and `PYTHONUTF8=1`. Commands use `u
 **Demo.** `h2a_county_year` top-10 counties by workers, per year.
 **Validate.** `uv run python -m h2a_exposure.harmonize.h2a`; `uv run pytest -q`; open `reports/harmonize/h2a_cases.md`.
 
-## Sprint 2: FSA + NASS features and the spine panel (E3, E4, E5)
+## Sprint 2: FSA + NASS features and the spine panel (E3, E4, E5): DONE 2026-12-06, see `sprint_2_report.md`
 **Branch:** `sprint-2-panel`.
 **Goal.** The panel `county_fips × crop_year` (83 × 10), with the target, FSA crop-group acres, Census features and the FY2020+ addendum features, all invariants green.
 

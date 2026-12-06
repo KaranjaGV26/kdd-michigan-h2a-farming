@@ -21,28 +21,28 @@ Personas:
 | E2-2 | ✅ Sprint 1 · As an analyst I want every case geocoded to a county FIPS | Cascade text → ZIP → city → unresolved; `geo_method`, `geo_conflict`; unresolved ≤ 1 case per year | M | E2-1 | M |
 | E2-3 | ✅ Sprint 1 · As an analyst I want worker-hours and hourly wages per case | `weeks`, `worker_hours`, `wage_hourly`; non-hourly flagged; unit tests | S | E2-1 | M |
 | E2-4 | As an analyst I want season and contractor features (start month, length, contractor share FY2020+) | Columns + tests | S | E2-1 | S |
-| E2-5 | As an analyst I want an FY2020+ Addendum B worksite allocation | Weights sum to 1 per case (worker conservation test) | M | E2-1 | S |
+| E2-5 | ✅ Sprint 2 · As an analyst I want an FY2020+ Addendum B worksite allocation | Weights sum to 1 per case (worker conservation test) | M | E2-1 | S |
 | E2-6 | As an analyst I want FY2026 Skill I/II tier inference from wage offers | Shares by county; thresholds from config | M | E1-4 | C |
-| E2-7 | As an analyst I want the addenda used as extra H-2A information (D27): Addendum A activity/crop shares and wage/piece-rate offers; Addendum B worksite count, workers per worksite, county spread; Addendum B Housing capacity | County × crop-year features FY2020+; FY2016–19 NaN + era flag; Addendum A weights sum to 1 per case; Addendum B workers reconcile to the case total or the gap is reported | M | E2-1 | M |
+| E2-7 | ✅ Sprint 2 · As an analyst I want the addenda used as extra H-2A information (D27): Addendum A activity/crop shares and wage/piece-rate offers; Addendum B worksite count, workers per worksite, county spread; Addendum B Housing capacity | County × crop-year features FY2020+; FY2016–19 NaN + era flag; Addendum A weights sum to 1 per case; Addendum B workers reconcile to the case total or the gap is reported | M | E2-1 | M |
 
 ## E3 FSA features (M)
 | ID | Story | AC | Size | Deps | Pri |
 |---|---|---|---|---|---|
-| E3-1 | As an analyst I want reviewed crop groups | `configs/fsa_crop_group_map.csv` status approved (Q9) | S | Q9 | M |
-| E3-2 | As an analyst I want a county × crop-year acres table by group | Unique key; 83 counties on the spine with `fsa_missing_county` | M | E3-1 | M |
+| E3-1 | ✅ Sprint 2 · As an analyst I want reviewed crop groups | `configs/fsa_crop_group_map.csv` status approved (Q9) | S | Q9 | M |
+| E3-2 | ✅ Sprint 2 · As an analyst I want a county × crop-year acres table by group | Unique key; 83 counties on the spine with `fsa_missing_county` | M | E3-1 | M |
 | E3-3 | As an analyst I want failed/prevented acres, diversity and YoY change | Columns + tests | S | E3-2 | C |
 
 ## E4 NASS features (S)
 | ID | Story | AC | Size | Deps | Pri |
 |---|---|---|---|---|---|
-| E4-1 | As an analyst I want Census labor and sales features mapped to crop years (2017 → ≤ 2021, 2022 → ≥ 2022) | Low-suppression list from `nass_feature_candidates.csv`; flags | S | E1-3 | S |
+| E4-1 | ✅ Sprint 2 · As an analyst I want Census labor and sales features mapped to crop years (2017 → ≤ 2021, 2022 → ≥ 2022) | Low-suppression list from `nass_feature_candidates.csv`; flags | S | E1-3 | S |
 | E4-2 | As a planner I want state yield/price context for the five spec crops | Table + figure; units documented | S | E1-3 | C |
 
 ## E5 Integration and validation (M)
 | ID | Story | AC | Size | Deps | Pri |
 |---|---|---|---|---|---|
-| E5-1 | As a grader I want two datasets genuinely joined on a spine | `panel` has 83 × years rows; full outer diagnostic join with indicator saved | M | E2, E3 | M |
-| E5-2 | As an analyst I want invariant tests | Unique keys, FIPS format, worker conservation, panel = spine rows, no snapshot stacking, manifest hashes | M | E5-1 | M |
+| E5-1 | ✅ Sprint 2 · As a grader I want two datasets genuinely joined on a spine | `panel` has 83 × years rows; full outer diagnostic join with indicator saved | M | E2, E3 | M |
+| E5-2 | ✅ Sprint 2 · As an analyst I want invariant tests | Unique keys, FIPS format, worker conservation, panel = spine rows, no snapshot stacking, manifest hashes | M | E5-1 | M |
 
 ## E6 EDA and figures (S)
 | ID | Story | AC | Size | Deps | Pri |
