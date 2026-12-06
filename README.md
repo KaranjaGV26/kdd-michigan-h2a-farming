@@ -77,7 +77,19 @@ Sources, retrieval dates and licences: [`data/README.md`](data/README.md).
 Column definitions: [`docs/data_dictionary.md`](docs/data_dictionary.md).
 Model documentation: [`docs/model_card.md`](docs/model_card.md).
 
-## Pipeline (Sprints 1–2)
+## Pipeline
+
+One command runs every stage below in order, from the raw files to the report (a failing stage stops
+the run; `data.verify` stops it if a raw file changed since staging):
+
+```bash
+uv run python -m h2a_exposure.run_all                  # all 19 stages (about 2 minutes)
+uv run python -m h2a_exposure.run_all --list           # the stages, in order
+uv run python -m h2a_exposure.run_all --from models.hurdle   # resume from a stage
+uv run python -m h2a_exposure.run_all --notebooks      # also re-execute notebooks 01-12
+```
+
+The stages one by one:
 
 ```bash
 uv run python -m h2a_exposure.harmonize.h2a           # Michigan certified cases, one row per case
@@ -98,7 +110,12 @@ uv run python -m h2a_exposure.cluster.archetypes      # county archetypes (k-mea
 uv run python -m h2a_exposure.viz.figures             # figures and maps -> reports/figures/
 uv run python notebooks/build_notebooks.py <NN>       # notebook NN (01-12), executed on the data
 uv run python -m h2a_exposure.report.build            # reports/final/report.md, every number from the outputs
+uv run python -m h2a_exposure.report.slides           # the slide deck (last; see reports/final/slides/README.md)
+uv run python -m h2a_exposure.report.folder_docs      # regenerate the README in every folder
 ```
+
+Every folder has a README describing its contents (generated part between `BEGIN GENERATED` and
+`END GENERATED` markers, refreshed by `report.folder_docs`; `data/raw/` is never written).
 
 Outputs go to `data/interim/` and `data/processed/` (git-ignored). Waterfalls and diagnostics go to `reports/harmonize/`, `reports/features/` and `reports/panel/`.
 
@@ -113,6 +130,7 @@ unfinished, remove it when fixed.
 | Scenario B/C use base OEWS rates | The housing-adjusted H-2A rates are in the file but not used | Q14 |
 | Hand-typed rates in config | `h2a.wage_thresholds` (Sprint 0): all 8 values equal the official documents (D44); only notebook 02 uses one. Removal awaits Q15 | D44; Q15 |
 | Hurdle models do not beat persistence | After the FY2026 rerun: validation 2024 best hurdle_gbm 31.1 vs persistence 28.5; test 2025 best hurdle_gbm 37.2 vs 27.1. The county forecast is persistence | D45; D47; notebook 10 |
+| Slide figures are uploaded copies | The deck shows the figures as uploaded; `report.slides` stops if a figure changes until it is re-uploaded and `reports/final/slides/assets.json` updated | D54; `reports/final/slides/README.md` |
 | Archetypes overlap | k = 5 by silhouette (0.339): real but overlapping groups; one archetype has only 2 counties (Oceana, Kalkaska); k-means and Ward agree on 78 of 81 counties | D50; notebook 12 |
 | Reliance-gap sign test is optimistic | It treats the 10 complete years as independent; use `persistent_gap` as a screen. Headline model pending | D46; Q16; notebook 11 |
 | NNLS acreage baseline | Worse than persistence (test 2025 MAE 112.7 vs 27.1) and under-predicts the total by 23%; it measures intensity (H1), not next year | notebook 08 |

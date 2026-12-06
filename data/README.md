@@ -48,3 +48,13 @@ Re-run `stage_raw` afterwards; it locks the files again.
 | ZIP → county | `zipcodes` Python package (offline) | pinned in `uv.lock` | MIT | HUD crosswalk is the fallback (BT, later) |
 
 Column-level definitions: [`docs/data_dictionary.md`](../docs/data_dictionary.md).
+
+<!-- BEGIN GENERATED (uv run python -m h2a_exposure.report.folder_docs) -->
+## Contents (generated)
+
+Subfolders: [`external/`](external/README.md), [`interim/`](interim/README.md), [`legacy/`](legacy/README.md), [`processed/`](processed/README.md)
+
+| File | Description | Written by | Used by |
+|---|---|---|---|
+| `MANIFEST.csv` | 110 rows × 14 cols: `source_path`, `dest_path`, `kind`, `fiscal_or_crop_year`, `quarter`, `form`, `size_bytes`, `sha256`, `source_mtime`, `staged_at`, `selected`, `selected_reason` … | — | `config`, `data.stage_raw`, `data.verify`, `ingest.h2a`, `ingest.raw`, `report.build`, `run_all` |
+<!-- END GENERATED -->
