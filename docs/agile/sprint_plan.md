@@ -91,7 +91,7 @@ Tasks:
 - maps (exposure, reliance gap, archetype);
 - trend figures.
 
-## Sprint 7: Delivery (E10)
+## Sprint 7: Delivery (E10) — DONE (2026-12-06, `docs/agile/sprint_7_report.md`)
 Tasks:
 - run-all target;
 - README appendix;
