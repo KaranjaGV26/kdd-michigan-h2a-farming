@@ -85,6 +85,17 @@ class GeoConfig(StrictModel):
     zcta_county_file: str = "zip_county/tab20_zcta520_county20_natl.txt"
 
 
+class AddendaConfig(StrictModel):
+    """S2-5 FY2020+ addendum features (D27, D36)."""
+
+    # Addendum B worksite allocation (sensitivity only; the target stays on the primary
+    # worksite): weights proportional to the workers listed per worksite, or equal.
+    allocation: Literal["listed_workers", "equal"] = "listed_workers"
+    # Crop words in Addendum A activity text beyond the FSA crop names (vocabulary choice,
+    # reported with its match rate). Keys: FRUIT, VEG, NURSERY_HORT, FIELD.
+    extra_crop_keywords: dict[str, list[str]] = Field(default_factory=dict)
+
+
 class FSAConfig(StrictModel):
     crop_years: list[int] = Field(default_factory=lambda: list(range(2016, 2026)))
     sheet: str = "county_data"
@@ -116,6 +127,7 @@ class Config(StrictModel):
     data: DataConfig = DataConfig()
     h2a: H2AConfig = H2AConfig()
     geo: GeoConfig = GeoConfig()
+    addenda: AddendaConfig = AddendaConfig()
     fsa: FSAConfig = FSAConfig()
     nass: NASSConfig = NASSConfig()
     discovery: DiscoveryConfig = DiscoveryConfig()
