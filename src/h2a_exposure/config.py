@@ -49,36 +49,6 @@ class PathsConfig(StrictModel):
         )
 
 
-class TabularConfig(StrictModel):
-    input: str = "tabular_sample.csv"
-    target: str = "target"
-    task: Literal["classification", "regression"] = "classification"
-    id_columns: list[str] = Field(default_factory=list)
-    test_size: float = Field(0.2, gt=0, lt=1)
-    # Passed to HistGradientBoosting{Classifier,Regressor}.
-    model: dict[str, float | int | str | None] = Field(default_factory=dict)
-
-
-class GeospatialConfig(StrictModel):
-    points: str = "points_sample.geojson"
-    zones: str = "zones_sample.geojson"
-    zone_id: str = "zone_id"
-    value_column: str = "value"
-    storage_crs: str = "EPSG:4326"
-    # CRS for area/distance work. None = estimate the local UTM zone from the data.
-    compute_crs: str | None = None
-
-
-class ForecastingConfig(StrictModel):
-    input: str = "series_sample.csv"
-    time_column: str = "date"
-    target: str = "y"
-    freq: str = "D"
-    horizon: int = Field(14, gt=0)
-    season_length: int = Field(7, gt=1)
-    n_folds: int = Field(3, gt=0)
-
-
 class DataConfig(StrictModel):
     """Raw-data staging (S0-2). Only `stage_raw` ever looks at `source_data_root`."""
 
@@ -105,6 +75,16 @@ class H2AConfig(StrictModel):
     skill_ii_min_experience_months: int = 3
 
 
+class GeoConfig(StrictModel):
+    """S1-3 worksite geocoding (D30; precedence is PROVISIONAL, Q5)."""
+
+    # Which source wins when county text and ZIP disagree: county_text (default) or zip.
+    precedence: Literal["county_text", "zip"] = "county_text"
+    # Census 2020 ZCTA5 -> county relationship file, relative to paths.external (BT-07).
+    # Missing file = the ZIP check is skipped and every disagreement counts as a conflict.
+    zcta_county_file: str = "zip_county/tab20_zcta520_county20_natl.txt"
+
+
 class FSAConfig(StrictModel):
     crop_years: list[int] = Field(default_factory=lambda: list(range(2016, 2026)))
     sheet: str = "county_data"
@@ -126,12 +106,10 @@ class Config(StrictModel):
     paths: PathsConfig = PathsConfig()
     data: DataConfig = DataConfig()
     h2a: H2AConfig = H2AConfig()
+    geo: GeoConfig = GeoConfig()
     fsa: FSAConfig = FSAConfig()
     nass: NASSConfig = NASSConfig()
     discovery: DiscoveryConfig = DiscoveryConfig()
-    tabular: TabularConfig = TabularConfig()
-    geospatial: GeospatialConfig = GeospatialConfig()
-    forecasting: ForecastingConfig = ForecastingConfig()
     # Set by load_config; not part of the file.
     source: Path | None = Field(default=None, exclude=True)
 

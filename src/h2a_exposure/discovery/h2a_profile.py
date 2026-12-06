@@ -30,10 +30,11 @@ import pandas as pd
 
 from ..config import Config, default_config_path, load_config
 from ..geo.county import clean_zip, load_county_dim, name_to_fips, norm_county, zip_to_county_norm
+from ..harmonize.fields import FieldMap, canonical, coalesce, to_date, to_number
+from ..harmonize.h2a import master_rows, upper
 from ..ingest import raw
 from ..utils.logs import setup_logging
 from ..utils.waterfall import Waterfall
-from .h2a_fields import FieldMap, canonical, coalesce, to_date, to_number
 
 log = logging.getLogger(__name__)
 
@@ -116,32 +117,6 @@ def schema_tables(files: H2AFiles) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataF
 
 
 # ── Michigan funnel ───────────────────────────────────────────────────────────
-
-
-def upper(s: pd.Series) -> pd.Series:
-    return s.astype("string").str.strip().str.upper()
-
-
-def master_rows(can: pd.DataFrame, fy: int) -> tuple[pd.Series, dict[str, int]]:
-    """Boolean mask of one master row per case_number, with diagnostics."""
-    case = can["case_number"]
-    info: dict[str, int] = {}
-    if fy <= 2019:
-        # first PRI row of each case; a case without a PRI row keeps its first row (counted)
-        msi = upper(can["master_sub_indicator"])
-        is_pri = msi.str.startswith("PRI").fillna(False).astype(bool)
-        order = pd.DataFrame({"case": case, "not_pri": ~is_pri}).sort_values(
-            "not_pri", kind="stable"
-        )
-        keep = ~order["case"].duplicated(keep="first")
-        mask = keep.reindex(can.index).fillna(False).astype(bool)
-        pri_per_case = is_pri.groupby(case).sum()
-        info["cases_without_primary_row"] = int((pri_per_case == 0).sum())
-        info["cases_with_multiple_primary_rows"] = int((pri_per_case > 1).sum())
-    else:
-        mask = ~case.duplicated(keep="first")
-    info["duplicate_case_rows"] = int(case.duplicated().sum())
-    return mask.astype(bool), info
 
 
 @dataclass

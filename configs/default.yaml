@@ -67,6 +67,11 @@ h2a:
     skill_ii_base_aug2026: 17.64
   skill_ii_min_experience_months: 3
 
+# ── worksite geocoding (S1-3, D30) ───────────────────────────────────────────
+geo:
+  precedence: county_text             # PROVISIONAL (Q5): county text wins, ZIP is the fallback
+  zcta_county_file: zip_county/tab20_zcta520_county20_natl.txt   # under paths.external (BT-07); optional
+
 # ── FSA ───────────────────────────────────────────────────────────────────────
 fsa:
   crop_years: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
@@ -97,31 +102,3 @@ discovery:
     addendum_a_case_share: {2020: 0.47, 2021: 0.49, 2022: 0.38, 2023: 0.34, 2024: 0.35, 2025: 0.33}
     fsa_2019_mi_rows: {"010220": 6206, "080119": 5996}
 
-# ── scaffold example stages (template code; replaced from Sprint 1) ───────────
-# They read synthetic samples from data/interim/samples, never from data/raw.
-tabular:
-  input: tabular_sample.csv
-  target: target
-  task: classification          # classification | regression
-  id_columns: [id]              # kept out of the features
-  test_size: 0.2
-  model:                        # passed to HistGradientBoosting{Classifier,Regressor}
-    max_iter: 200
-    learning_rate: 0.1
-
-geospatial:
-  points: points_sample.geojson
-  zones: zones_sample.geojson
-  zone_id: zone_id
-  value_column: value
-  storage_crs: EPSG:4326        # files and maps
-  compute_crs: null             # projected CRS for area/distance; null = local UTM zone
-
-forecasting:
-  input: series_sample.csv
-  time_column: date
-  target: y
-  freq: D                       # pandas offset alias
-  horizon: 14                   # steps ahead
-  season_length: 7
-  n_folds: 3                    # rolling-origin backtest folds

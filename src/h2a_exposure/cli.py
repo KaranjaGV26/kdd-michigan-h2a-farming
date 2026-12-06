@@ -2,13 +2,12 @@
 
 from __future__ import annotations
 
-import json
 import logging
 from pathlib import Path
 
 import click
 
-from . import __version__, pipeline
+from . import __version__
 from .config import load_config
 from .settings import get_settings
 
@@ -46,24 +45,6 @@ def validate(config_path: Path | None) -> None:
     click.echo(f"hash:   {config.config_hash()}")
     for name, value in config.paths:
         click.echo(f"  {name:<10} {value}")
-
-
-@main.command()
-@config_option
-def sample(config_path: Path | None) -> None:
-    """Write small synthetic inputs into data/interim/samples (never data/raw)."""
-    config = load_config(_config_path(config_path))
-    for path in pipeline.make_samples(config):
-        click.echo(path)
-
-
-@main.command()
-@config_option
-def run(config_path: Path | None) -> None:
-    """Run the pipeline and write reports/metrics.json."""
-    config = load_config(_config_path(config_path))
-    metrics = pipeline.run(config)
-    click.echo(json.dumps(metrics, indent=2, default=str))
 
 
 if __name__ == "__main__":

@@ -17,9 +17,9 @@ Personas:
 ## E2 H-2A harmonization (M)
 | ID | Story | AC | Size | Deps | Pri |
 |---|---|---|---|---|---|
-| E2-1 | As an analyst I want one canonical case table for FY2016–2026 via `field_map.csv` | Columns as in the data dictionary; master-row and MI/certified waterfalls saved; anchors PASS | M | E1-1 | M |
-| E2-2 | As an analyst I want every case geocoded to a county FIPS | Cascade text → ZIP → city → unresolved; `geo_method`, `geo_conflict`; unresolved ≤ 1 case per year | M | E2-1 | M |
-| E2-3 | As an analyst I want worker-hours and hourly wages per case | `weeks`, `worker_hours`, `wage_hourly`; non-hourly flagged; unit tests | S | E2-1 | M |
+| E2-1 | ✅ Sprint 1 · As an analyst I want one canonical case table for FY2016–2026 via `field_map.csv` | Columns as in the data dictionary; master-row and MI/certified waterfalls saved; anchors PASS | M | E1-1 | M |
+| E2-2 | ✅ Sprint 1 · As an analyst I want every case geocoded to a county FIPS | Cascade text → ZIP → city → unresolved; `geo_method`, `geo_conflict`; unresolved ≤ 1 case per year | M | E2-1 | M |
+| E2-3 | ✅ Sprint 1 · As an analyst I want worker-hours and hourly wages per case | `weeks`, `worker_hours`, `wage_hourly`; non-hourly flagged; unit tests | S | E2-1 | M |
 | E2-4 | As an analyst I want season and contractor features (start month, length, contractor share FY2020+) | Columns + tests | S | E2-1 | S |
 | E2-5 | As an analyst I want an FY2020+ Addendum B worksite allocation | Weights sum to 1 per case (worker conservation test) | M | E2-1 | S |
 | E2-6 | As an analyst I want FY2026 Skill I/II tier inference from wage offers | Shares by county; thresholds from config | M | E1-4 | C |
@@ -73,7 +73,9 @@ Personas:
 | ID | Story | AC | Size | Deps | Pri |
 |---|---|---|---|---|---|
 | E10-1 | As a grader I want run-all from a fresh clone | `make stage-data && make all` documented; README appendix link | S | all | M |
-| E10-2 | As a grader I want a KDD-structured report and slides | Limitations section; figures; tables | M | E6–E9 | M |
+| E10-2 | As a grader I want a KDD-structured report | Limitations section; figures; tables, every number traced to a notebook output | M | E6–E9 | M |
+| E10-3 | As the team I want the presentation slides **last**, built only from reviewed notebook outputs | Slides start only after the lifecycle notebooks (ingestion → preprocessing → joins → models) run top to bottom on the attached data and the human has reviewed them; every number on a slide cites the notebook and cell it comes from; no number from web sources or hand-typed; **white background on every slide** (content and accent colors may vary, the background stays white) | M | E10-2, E10-4 | M |
+| E10-4 | As a grader I want runnable lifecycle notebooks with outputs | `notebooks/NN_*.ipynb` (ingestion, preprocessing, geocoding, county-year + joins; then FSA/NASS features, panel join, models) execute cleanly via `uv run python notebooks/build_notebooks.py`; outputs kept in git; assertions on anchors and invariants | M | each sprint | M |
 
 ## Stretch (W this term unless time remains)
 E11 pooled multi-state training · E12 case-level FY2026 tier classifier · E13 QCEW denominator.

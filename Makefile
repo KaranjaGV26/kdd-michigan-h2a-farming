@@ -69,22 +69,21 @@ profile-nass: ## S0-6 NASS feature candidates
 feasibility: ## S0-8 panel-window, worker-hours and job-title evidence
 	$(RUN) python -m h2a_exposure.discovery.feasibility
 
+.PHONY: harmonize
 .PHONY: discovery
 discovery: catalog profile-h2a anchors profile-fsa profile-nass feasibility ## All Sprint 0 discovery reports
 
-# ── template example stages (scaffold demo; replaced from Sprint 1) ───────────
+# ── project ─────────────────────────────────────────────────────────────────
+
+harmonize: ## Sprint 1 H-2A case table, geocoding, county-year table, housing
+	uv run python -m h2a_exposure.harmonize.h2a
+	uv run python -m h2a_exposure.geo.geocode
+	uv run python -m h2a_exposure.harmonize.county_year
+	uv run python -m h2a_exposure.harmonize.housing
 
 .PHONY: validate
 validate: ## Validate the run config and print its hash (CONFIG=...)
 	$(RUN) kdd-michigan-h2a-farming validate --config $(CONFIG)
-
-.PHONY: sample
-sample: ## Write synthetic demo inputs into data/interim/samples (template stages)
-	$(RUN) kdd-michigan-h2a-farming sample --config $(CONFIG)
-
-.PHONY: run
-run: ## Run the pipeline (CONFIG=...)
-	$(RUN) kdd-michigan-h2a-farming run --config $(CONFIG)
 
 .PHONY: notebook
 notebook: ## Start JupyterLab in notebooks/

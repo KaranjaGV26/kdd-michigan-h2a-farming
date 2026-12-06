@@ -1,23 +1,32 @@
 # notebooks/
 
-Notebooks are for exploration and communication. Code that a result depends on lives
-in `src/h2a_exposure/` and is imported here.
+The lifecycle notebooks are the evidence for every number in the project. They run on the
+attached data in `data/raw/` through the project package and **keep their outputs in git**
+(notebook metadata `keep_output: true`, which the nbstripout hook respects).
 
-## Naming
+| Notebook | KDD step | What it shows |
+|---|---|---|
+| `01_data_ingestion.ipynb` | selection | manifest, SHA-256 check, H-2A / FSA / NASS row counts vs anchors, county dimension |
+| `02_h2a_preprocessing.ipynb` | preprocessing | field map per era, MI → certified → one row per case waterfall, derived columns, missing values, crop vs fiscal year, wage check |
+| `03_worksite_geocoding.ipynb` | preprocessing | county text → ZIP → city cascade, validation of the external ZIP/city lookup, conflicts |
+| `04_county_year_target_and_joins.ipynb` | transformation / integration | 830-row spine, worker conservation, statewide trend, top counties, Addendum B Housing join |
+| 05+ (Sprint 2–4) | integration, mining | FSA/NASS features, full panel join, models (planned) |
 
-`NN_<topic>[_vK].ipynb`, for example `01_exploration.ipynb`, `02_feature_ideas.ipynb`,
-`03_error_analysis_v2.ipynb`.
+## Run
 
-* `NN` gives reading order; leave gaps (10, 20, …) if you expect to insert notebooks.
-* `_vK` only when an old version must be kept for reference; otherwise rely on git.
-* Optionally add initials after the number on shared projects: `04_ab_baseline.ipynb`.
+```bash
+uv run python notebooks/build_notebooks.py        # write and execute all, top to bottom
+uv run python notebooks/build_notebooks.py 03     # only notebooks whose name starts with 03
+uv run jupyter lab --notebook-dir=notebooks       # open them interactively
+```
+
+The notebooks are generated from `build_notebooks.py`, so edit the cells there and rebuild.
+Each notebook asserts its anchors and invariants and stops on the first failure.
 
 ## Rules
 
 1. Import from the package; do not copy functions into cells.
-2. Load parameters with `load_config("../configs/default.yaml")`; no absolute paths
-   or machine-specific folders in cells.
-3. Outputs are stripped on commit (nbstripout pre-commit hook). Save figures you need
-   to `reports/figures/`.
-4. When a notebook's code becomes useful twice, move it into `src/` with a test.
-5. Run top to bottom before committing (Kernel → Restart & Run All).
+2. Parameters come from `configs/default.yaml`; no absolute paths in cells.
+3. No hand-typed results, web-sourced figures or synthetic data. A claim in a markdown cell must
+   be backed by an output in the same notebook.
+4. Do not display street addresses or other personal fields; show aggregates.
