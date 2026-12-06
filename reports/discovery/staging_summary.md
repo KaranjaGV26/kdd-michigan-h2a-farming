@@ -1,11 +1,11 @@
 # Staging summary (S0-2)
 
-Generated 2026-12-06T15:46:10+00:00 by `h2a_exposure.data.stage_raw`.
+Generated 2026-12-06T21:47:38+00:00 by `h2a_exposure.data.stage_raw`.
 
 * Raw root: `data/raw` (registered in place; Drive mirror layout kept).
 * Source root for copies: `none (in-place only)`
-* Live files: 108, total 1.80 GB.
-* Free disk after staging: 5.8 GB.
+* Live files: 110, total 1.91 GB.
+* Free disk after staging: 5.1 GB.
 
 ## Size by folder
 
@@ -22,6 +22,7 @@ Generated 2026-12-06T15:46:10+00:00 by `h2a_exposure.data.stage_raw`.
 | data/raw/H-2A DATA/2023              |       4 |  97.9 |
 | data/raw/H-2A DATA/2024              |       4 |  40.3 |
 | data/raw/H-2A DATA/2025              |       5 | 103.1 |
+| data/raw/H-2A DATA/2026              |       1 |  83.8 |
 | data/raw/NASS_MI                     |       5 |  64.8 |
 | data/raw/NASS_MI/cache               |      14 |  58.2 |
 | data/raw/USDA Crop Acreage Data      |       1 |   0   |
@@ -35,6 +36,7 @@ Generated 2026-12-06T15:46:10+00:00 by `h2a_exposure.data.stage_raw`.
 | data/raw/USDA Crop Acreage Data/2023 |       6 | 132.2 |
 | data/raw/USDA Crop Acreage Data/2024 |       6 | 131.1 |
 | data/raw/USDA Crop Acreage Data/2025 |       4 |  89.6 |
+| data/raw/USDA Crop Acreage Data/2026 |       1 |  23.8 |
 
 ## Files by kind and status
 
@@ -42,11 +44,13 @@ Generated 2026-12-06T15:46:10+00:00 by `h2a_exposure.data.stage_raw`.
 |:--------------------------|:-------------|--------:|
 | api_cache_json            | skipped_same |       2 |
 | fsa_doc                   | skipped_same |       1 |
+| fsa_snapshot              | in_place     |       1 |
 | fsa_snapshot              | skipped_same |      58 |
 | h2a_addendum_a            | skipped_same |       7 |
 | h2a_addendum_b_employment | skipped_same |       6 |
 | h2a_addendum_b_housing    | skipped_same |       6 |
 | h2a_doc                   | skipped_same |       1 |
+| h2a_main                  | in_place     |       1 |
 | h2a_main                  | skipped_same |      10 |
 | nass                      | skipped_same |       5 |
 | nass_cache                | skipped_same |      12 |

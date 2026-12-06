@@ -111,3 +111,11 @@ def test_county_year_window_and_outside_mi() -> None:
     assert out.loc[("26081", 2022), "adda_fruit_share"] == 1.0
     assert out.loc[("26139", 2022), "adda_case_coverage"] == 0.0  # B has no Addendum A rows
     assert out.xs(2019, level="crop_year")["workers_allocated"].isna().all()
+
+
+def test_addenda_years_default_and_explicit() -> None:
+    import pandas as pd
+
+    cases = pd.DataFrame({"fiscal_year": [2019, 2020, 2026]})
+    assert addenda.addenda_years(cases, None) == {2020, 2026}
+    assert addenda.addenda_years(cases, [2020, 2021]) == {2020, 2021}

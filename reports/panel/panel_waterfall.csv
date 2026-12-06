@@ -1,7 +1,7 @@
 waterfall,step,rows_in,removed,rows_out,reason
-panel,spine,830,0,830,83 counties x crop years
-panel,left join h2a,830,0,830,a left join never removes rows
-panel,left join housing,830,0,830,a left join never removes rows
-panel,left join addenda,830,0,830,a left join never removes rows
-panel,left join fsa,830,0,830,a left join never removes rows
-panel,left join nass,830,0,830,a left join never removes rows
+panel,spine,913,0,913,83 counties x crop years
+panel,left join h2a,913,0,913,a left join never removes rows
+panel,left join housing,913,0,913,a left join never removes rows
+panel,left join addenda,913,0,913,a left join never removes rows
+panel,left join fsa,913,0,913,a left join never removes rows
+panel,left join nass,913,0,913,a left join never removes rows

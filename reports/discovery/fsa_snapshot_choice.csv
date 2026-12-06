@@ -57,3 +57,4 @@ crop_year,source_path,snapshot_date,flag,selected,selected_reason
 2025,data/raw/USDA Crop Acreage Data/2025/2025_fsa_acres_web_090225.xlsx,2025-09-02,,False,not the final snapshot (unused; never stack snapshots)
 2025,data/raw/USDA Crop Acreage Data/2025/2025_fsa_acres_web_120125.xlsx,2025-12-01,,False,not the final snapshot (unused; never stack snapshots)
 2025,data/raw/USDA Crop Acreage Data/2025/2025_fsa_acres_web_010526.xlsx,2026-01-05,,True,latest snapshot for crop year 2025 (dated 2026-01-05)
+2026,data/raw/USDA Crop Acreage Data/2026/2026_fsa_acres_web_080126.xlsx,2026-08-01,,True,latest snapshot for crop year 2026 (dated 2026-08-01)

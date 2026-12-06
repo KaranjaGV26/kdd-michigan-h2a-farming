@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import logging
+from collections.abc import Collection
 from pathlib import Path
 
 import numpy as np
@@ -93,7 +94,13 @@ def housing_rows(
     return pd.concat(parts, ignore_index=True)
 
 
-def county_year(rows: pd.DataFrame, fips: list[str], crop_years: list[int]) -> pd.DataFrame:
+def county_year(
+    rows: pd.DataFrame,
+    fips: list[str],
+    crop_years: list[int],
+    observed_fys: Collection[int] | None = None,
+) -> pd.DataFrame:
+    """observed_fys: fiscal years with Addendum B Housing loaded (default: crop years >= FIRST_FY)."""
     r = rows.dropna(subset=["county_fips", "crop_year"]).copy()
     r["crop_year"] = r["crop_year"].astype(int)
     g = r.groupby(["county_fips", "crop_year"]).agg(
@@ -106,7 +113,10 @@ def county_year(rows: pd.DataFrame, fips: list[str], crop_years: list[int]) -> p
         [sorted(fips), sorted(crop_years)], names=["county_fips", "crop_year"]
     )
     out = g.reindex(idx).reset_index()
-    observed = out["crop_year"] >= FIRST_FY
+    if observed_fys is None:
+        observed = out["crop_year"] >= FIRST_FY
+    else:  # D47: crop year y is observed only if FY y has the addendum (FY2026 has none)
+        observed = out["crop_year"].isin(sorted(observed_fys))
     for c in ["addb_housing_sites", "addb_housing_cases"]:
         out[c] = out[c].where(~observed, out[c].fillna(0))  # FY2020+: no row = no extra site
     feats = [c for c in out.columns if c.startswith("addb_")]
@@ -128,7 +138,10 @@ def run(config: Config) -> pd.DataFrame:
         int(rows["county_fips"].notna().sum()),
         "no county text or ZIP",
     )
-    panel = county_year(rows, dim["county_fips"].tolist(), config.fsa.crop_years)
+    fys = {
+        int(y) for y in ingest.selected_rows(config, "addendum_b_housing")["fiscal_or_crop_year"]
+    }
+    panel = county_year(rows, dim["county_fips"].tolist(), config.fsa.crop_years, fys)
     out = config.paths.interim / "h2a" / "h2a_housing_county_year.parquet"
     write_table(panel, out)
     write_metadata(

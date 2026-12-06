@@ -36,6 +36,7 @@ from __future__ import annotations
 import argparse
 import logging
 import re
+from collections.abc import Collection
 from pathlib import Path
 
 import numpy as np
@@ -53,6 +54,18 @@ from ..utils.waterfall import Waterfall
 
 log = logging.getLogger(__name__)
 FIRST_FY = 2020
+
+
+def addenda_years(cases: pd.DataFrame, observed_fys: Collection[int] | None) -> set[int]:
+    """Fiscal years whose addenda are loaded (default: every FY >= FIRST_FY in the cases).
+
+    Crop year y is observed only if FY y has addenda (D47): FY2026 has a main file but no
+    addenda, so its features are NaN (unobserved), never 0."""
+    if observed_fys is not None:
+        return set(observed_fys)
+    return {int(y) for y in cases["fiscal_year"].unique() if y >= FIRST_FY}
+
+
 GROUP_ORDER = ["NURSERY_HORT", "FRUIT", "VEG", "FIELD"]
 
 
@@ -191,9 +204,14 @@ def addb_sites(
     return geo
 
 
-def allocate(cases: pd.DataFrame, sites: pd.DataFrame, method: str) -> pd.DataFrame:
+def allocate(
+    cases: pd.DataFrame,
+    sites: pd.DataFrame,
+    method: str,
+    observed_fys: Collection[int] | None = None,
+) -> pd.DataFrame:
     """One row per (case, site): the primary worksite plus Addendum B sites, with weights summing to 1."""
-    c = cases[cases["fiscal_year"] >= FIRST_FY]
+    c = cases[cases["fiscal_year"].isin(addenda_years(cases, observed_fys))]
     primary = pd.DataFrame(
         {
             "fiscal_year": c["fiscal_year"],
@@ -246,7 +264,9 @@ def county_year(
     shares: pd.DataFrame,
     fips: list[str],
     crop_years: list[int],
+    observed_fys: Collection[int] | None = None,
 ) -> pd.DataFrame:
+    fys = addenda_years(cases, observed_fys)
     idx = pd.MultiIndex.from_product(
         [sorted(fips), sorted(crop_years)], names=["county_fips", "crop_year"]
     )
@@ -265,7 +285,7 @@ def county_year(
         .sum()
         .to_frame()
     )
-    cs = cases[cases["fiscal_year"] >= FIRST_FY].merge(
+    cs = cases[cases["fiscal_year"].isin(fys)].merge(
         shares, on=["fiscal_year", "case_number"], how="left"
     )
     cs = cs.dropna(subset=["county_fips", "crop_year"]).astype({"crop_year": int})
@@ -279,12 +299,16 @@ def county_year(
     a_shares = num.div(den.where(den > 0), axis=0)
     cov = has_a.groupby([cs["county_fips"], cs["crop_year"]]).mean().rename("adda_case_coverage")
     out = pd.concat([b, al, a_shares, cov], axis=1).reindex(idx)
-    observed = out.index.get_level_values("crop_year") >= FIRST_FY
+    observed = out.index.get_level_values("crop_year").isin(sorted(fys))
     for c in ["addb_extra_worksites", "addb_cases_with_extra_worksite", "workers_allocated"]:
-        out[c] = out[c].where(~observed, out[c].fillna(0))  # FY2020+: nothing listed = 0
-    out.loc[~observed, :] = np.nan  # before FY2020 the addenda do not exist
+        out[c] = out[c].where(~observed, out[c].fillna(0))  # addenda loaded: nothing listed = 0
+    out.loc[~observed, :] = np.nan  # no addenda for that fiscal year (before FY2020, FY2026)
     out["addenda_observed"] = observed.astype("int8")
     return out.reset_index()
+
+
+def loaded_years(config: Config, kind: str) -> set[int]:
+    return {int(y) for y in ingest.selected_rows(config, kind)["fiscal_or_crop_year"]}
 
 
 def run(config: Config) -> pd.DataFrame:
@@ -310,9 +334,10 @@ def run(config: Config) -> pd.DataFrame:
         int(sites["county_fips"].notna().sum()),
         "no county text, ZIP or unique city",
     )
-    alloc = allocate(cases, sites, config.addenda.allocation)
+    fys = loaded_years(config, "addendum_a") & loaded_years(config, "addendum_b_employment")
+    alloc = allocate(cases, sites, config.addenda.allocation, fys)
     out = county_year(
-        cases, sites, alloc, shares, dim["county_fips"].tolist(), config.fsa.crop_years
+        cases, sites, alloc, shares, dim["county_fips"].tolist(), config.fsa.crop_years, fys
     )
     path = config.paths.interim / "features" / "addenda_county_year.parquet"
     write_table(out, path)

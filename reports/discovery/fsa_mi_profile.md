@@ -26,6 +26,7 @@
 |        2023 | 2023_fsa_acres_web_010224.xlsx |      5869 |              81 | True             |                         | 26039,26083                  | Michigan               |                      81 |                     0 |     6.55249e+06 |         5595.3 |            3987.5 |              119 |          181150 |                       0 |
 |        2024 | 2024_fsa_acres_010225.xlsx     |      5796 |              81 | True             |                         | 26039,26083                  | Michigan               |                      81 |                     0 |     6.2712e+06  |        13471.3 |          110151   |              125 |          185978 |                    7027 |
 |        2025 | 2025_fsa_acres_web_010526.xlsx |      6107 |              81 | True             |                         | 26039,26083                  | Michigan               |                      81 |                     0 |     6.41285e+06 |         4630   |           24458.3 |              119 |          185978 |                    1772 |
+|        2026 | 2026_fsa_acres_web_080126.xlsx |      6320 |              81 | True             |                         | 26039,26083                  | Michigan               |                      81 |                     7 |     6.09841e+06 |         6674.1 |            6132   |              119 |          194756 |                       0 |
 
 ## Grazing dual use (same acres reported for GRAZING and another use)
 
@@ -41,36 +42,37 @@
 |        2023 |            298 |         65929.6 |              251 |                  57141.1 |   6.55249e+06 | 6.49534e+06 |               0.0087 |
 |        2024 |            294 |         64901.2 |              243 |                  47648.4 |   6.2712e+06  | 6.22355e+06 |               0.0076 |
 |        2025 |            322 |         63104.7 |              262 |                  43755.4 |   6.41285e+06 | 6.36909e+06 |               0.0068 |
+|        2026 |            316 |         38397.7 |              252 |                  21242.6 |   6.09841e+06 | 6.07716e+06 |               0.0035 |
 
 ## Intended use (acres per year, mean over the final files)
 
 | INTENDED_USE   |   acres_per_year |
 |:---------------|-----------------:|
-| Grain          |      4.57126e+06 |
-| Forage         | 631366           |
-| Processed      | 346264           |
-| Dry Edible     | 211624           |
-| Cover Only     | 181335           |
-| Seed           | 117891           |
-| Blank          |  98527.4         |
-| Grazing        |  67953.1         |
-| Fresh          |  65860.8         |
-| Silage         |  58497.1         |
-| Left Standing  |  36303           |
-| nan            |  32480.9         |
-|                |  22534.9         |
-| Table          |   5754.4         |
-| Green Manure   |   3568.6         |
-| Sod            |   2463.5         |
-| Nontable       |   1525.6         |
-| Oil            |    402.9         |
-| Rootstock      |    150.4         |
-| Cannabidiol    |    142.3         |
-| CBD            |    124.5         |
-| Grain/Graze    |     35.5         |
-| Fiber          |     26.5         |
-| Sets           |      7           |
-| Edible         |      5.4         |
+| Grain          |      4.57514e+06 |
+| Forage         | 620401           |
+| Processed      | 339450           |
+| Dry Edible     | 212230           |
+| Cover Only     | 178200           |
+| Seed           | 118744           |
+| Blank          |  89739.7         |
+| Fresh          |  66479.3         |
+| Grazing        |  65266.4         |
+| Silage         |  60791.7         |
+| Left Standing  |  33887.4         |
+| nan            |  29527.9         |
+|                |  20486.4         |
+| Table          |   5231.3         |
+| Green Manure   |   3355.2         |
+| Sod            |   2435.8         |
+| Nontable       |   1386.9         |
+| Oil            |    377.6         |
+| Rootstock      |    145.7         |
+| Cannabidiol    |    130.3         |
+| CBD            |    113.2         |
+| Grain/Graze    |     32.2         |
+| Fiber          |     24.2         |
+| Sets           |      6.4         |
+| Edible         |      4.9         |
 | Root           |      1.8         |
 | Leaves         |      0           |
 
@@ -78,14 +80,14 @@
 
 | crop_group      |   acres_per_year |
 |:----------------|-----------------:|
-| FIELD_CROP      |      4.92086e+06 |
-| FORAGE_PASTURE  | 496896           |
-| OTHER           | 293906           |
-| PROCESSED_VEG   |  72172.4         |
-| PROCESSED_FRUIT |  44068.8         |
-| FRESH_VEG       |  30609           |
-| FRESH_FRUIT     |  21226.8         |
-| NURSERY_HORT    |  12968.1         |
+| FIELD_CROP      |      4.92443e+06 |
+| FORAGE_PASTURE  | 483929           |
+| OTHER           | 280552           |
+| PROCESSED_VEG   |  71774.2         |
+| PROCESSED_FRUIT |  44028.8         |
+| FRESH_VEG       |  30767.7         |
+| FRESH_FRUIT     |  21735           |
+| NURSERY_HORT    |  12881.3         |
 
 ## Nursery, greenhouse, Christmas trees
 
@@ -93,60 +95,60 @@ FSA lists these Michigan crops (acres per year):
 
 | CROP            |   acres_per_year |
 |:----------------|-----------------:|
-| CHRISTMAS TREES |           8014   |
-| NURSERY         |           1574.2 |
-| FLOWERS         |           1223.8 |
-| HEMP            |            576.6 |
-| HOPS            |            126.5 |
-| SHRUBS/FORBS    |             14.3 |
-| GINSENG         |              2.5 |
+| CHRISTMAS TREES |           8014.7 |
+| NURSERY         |           1536.9 |
+| FLOWERS         |           1173.2 |
+| HEMP            |            527.1 |
+| HOPS            |            119.9 |
+| SHRUBS/FORBS    |             13.2 |
+| GINSENG         |              2.3 |
 
-Sod (intended use SOD): 2,463.5 acres per year. No greenhouse crop or use exists in FSA; greenhouse/nursery labour must come from NASS Census horticulture sales instead.
+Sod (intended use SOD): 2,435.8 acres per year. No greenhouse crop or use exists in FSA; greenhouse/nursery labour must come from NASS Census horticulture sales instead.
 
 ## Top 40 crops by acres per year
 
 | CROP                    |   acres_per_year |
 |:------------------------|-----------------:|
-| CORN                    |      2.19452e+06 |
-| SOYBEANS                |      2.07828e+06 |
-| WHEAT                   | 470164           |
-| ALFALFA                 | 326625           |
-| MIXED FORAGE            | 280730           |
-| BEANS                   | 220966           |
-| COVER CROP              | 180425           |
-| SUGAR BEETS             | 144372           |
-| CRP                     | 119975           |
-| GRASS                   |  78659.6         |
-| MAPLE SAP               |  61983.4         |
-| POTATOES                |  43286.2         |
-| OATS                    |  33641           |
-| CHERRIES                |  29746.2         |
-| CUCUMBERS               |  20972.4         |
-| APPLES                  |  20753.1         |
-| RYE                     |  17688           |
-| FALLOW                  |  11822.9         |
-| IDLE                    |   9299.4         |
-| GRAPES                  |   8028           |
-| CHRISTMAS TREES         |   8014           |
-| HONEY                   |   7433.4         |
-| ASPARAGUS               |   7226.1         |
-| SORGHUM FORAGE          |   6158.7         |
-| CLOVER                  |   5335.7         |
-| TRITICALE               |   4587.5         |
-| BARLEY                  |   4521.6         |
-| WETLAND RESERVE PROGRAM |   4485.4         |
-| SQUASH                  |   4235.7         |
-| BLUEBERRIES             |   4104           |
-| CABBAGE                 |   3308.1         |
-| PEAS                    |   3134.2         |
-| PUMPKINS                |   2968.6         |
-| TOMATOES                |   2944.8         |
-| WILDLIFE FOOD PLOT      |   2931.9         |
-| SORGHUM                 |   2761.8         |
-| CARROTS                 |   2307.9         |
-| HERBS                   |   2159.6         |
-| BIRDSFOOT/TREFOIL       |   1941.3         |
-| PEACHES                 |   1733.4         |
+| CORN                    |      2.19704e+06 |
+| SOYBEANS                |      2.08326e+06 |
+| WHEAT                   | 467082           |
+| ALFALFA                 | 322247           |
+| MIXED FORAGE            | 278501           |
+| BEANS                   | 221457           |
+| COVER CROP              | 177373           |
+| SUGAR BEETS             | 143737           |
+| CRP                     | 109068           |
+| GRASS                   |  71984.3         |
+| MAPLE SAP               |  56348.6         |
+| POTATOES                |  43475.4         |
+| OATS                    |  33123.4         |
+| CHERRIES                |  29495.9         |
+| APPLES                  |  20998.8         |
+| CUCUMBERS               |  20762.1         |
+| RYE                     |  17413.4         |
+| FALLOW                  |  10748           |
+| IDLE                    |   8454.3         |
+| GRAPES                  |   8077.8         |
+| CHRISTMAS TREES         |   8014.7         |
+| ASPARAGUS               |   7240.7         |
+| HONEY                   |   6757.7         |
+| SORGHUM FORAGE          |   6030           |
+| CLOVER                  |   5216.9         |
+| TRITICALE               |   4973.9         |
+| BLUEBERRIES             |   4549.8         |
+| BARLEY                  |   4389.3         |
+| SQUASH                  |   4187.5         |
+| WETLAND RESERVE PROGRAM |   4077.5         |
+| CABBAGE                 |   3416.7         |
+| PEAS                    |   3007.2         |
+| PUMPKINS                |   2992.8         |
+| TOMATOES                |   2912.7         |
+| WILDLIFE FOOD PLOT      |   2666.9         |
+| SORGHUM                 |   2604.1         |
+| CARROTS                 |   2276.4         |
+| HERBS                   |   2218           |
+| BIRDSFOOT/TREFOIL       |   1933.3         |
+| PEACHES                 |   1721.1         |
 
 ## Legacy consolidated file
 
