@@ -105,6 +105,16 @@ class H2AConfig(StrictModel):
     skill_ii_min_experience_months: int = 3
 
 
+class GeoConfig(StrictModel):
+    """S1-3 worksite geocoding (D30; precedence is PROVISIONAL, Q5)."""
+
+    # Which source wins when county text and ZIP disagree: county_text (default) or zip.
+    precedence: Literal["county_text", "zip"] = "county_text"
+    # Census 2020 ZCTA5 -> county relationship file, relative to paths.external (BT-07).
+    # Missing file = the ZIP check is skipped and every disagreement counts as a conflict.
+    zcta_county_file: str = "zip_county/tab20_zcta520_county20_natl.txt"
+
+
 class FSAConfig(StrictModel):
     crop_years: list[int] = Field(default_factory=lambda: list(range(2016, 2026)))
     sheet: str = "county_data"
@@ -126,6 +136,7 @@ class Config(StrictModel):
     paths: PathsConfig = PathsConfig()
     data: DataConfig = DataConfig()
     h2a: H2AConfig = H2AConfig()
+    geo: GeoConfig = GeoConfig()
     fsa: FSAConfig = FSAConfig()
     nass: NASSConfig = NASSConfig()
     discovery: DiscoveryConfig = DiscoveryConfig()

@@ -1,0 +1,16 @@
+fiscal_year,geo_method,cases,workers,geo_conflict,geo_border_zip
+2016,city,1,30,0,0
+2016,zip,82,3848,0,0
+2017,county_text,146,6412,8,0
+2017,zip,2,20,8,0
+2018,county_text,213,8285,12,0
+2018,zip,5,74,12,0
+2019,county_text,256,8795,13,0
+2019,zip,4,301,13,0
+2020,county_text,296,9912,21,0
+2021,county_text,354,11376,30,0
+2022,county_text,465,15524,33,0
+2023,county_text,525,15094,42,0
+2024,county_text,562,15015,48,0
+2025,county_text,570,14927,38,0
+2025,zip,34,1057,38,0
