@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from datetime import date
 from pathlib import Path
 from typing import Any, Literal
 
@@ -132,6 +133,30 @@ class ModelsConfig(StrictModel):
     nnls_features: list[str] = Field(default_factory=list)
 
 
+class RateRef(StrictModel):
+    """A rate in the external wage-rate file (BT-04): type, optional skill level, the date it is in force."""
+
+    rate_type: Literal["AEWR", "OEWS", "MI_MIN_WAGE"]
+    skill_level: Literal["", "I", "II"] = ""
+    in_force_on: date
+
+
+class ScenarioDef(StrictModel):
+    """Wage floor for Skill I and Skill II workers: the highest of the listed rates."""
+
+    description: str
+    skill_i: list[RateRef]
+    skill_ii: list[RateRef]
+
+
+class ScenariosConfig(StrictModel):
+    """Sprint 3 exposure. Rates come only from `aewr_file` (BT-04), never from this file."""
+
+    aewr_file: str = "aewr/aewr_mi.csv"  # under paths.external
+    base_crop_year: int | None = None  # None = last complete crop year
+    definitions: dict[str, ScenarioDef] = Field(default_factory=dict)
+
+
 class DiscoveryConfig(StrictModel):
     anchors: dict[str, Any] = Field(default_factory=dict)
 
@@ -146,6 +171,7 @@ class Config(StrictModel):
     fsa: FSAConfig = FSAConfig()
     nass: NASSConfig = NASSConfig()
     models: ModelsConfig = ModelsConfig()
+    scenarios: ScenariosConfig = ScenariosConfig()
     discovery: DiscoveryConfig = DiscoveryConfig()
     # Set by load_config; not part of the file.
     source: Path | None = Field(default=None, exclude=True)

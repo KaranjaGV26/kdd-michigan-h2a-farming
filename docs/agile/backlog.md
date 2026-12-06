@@ -52,7 +52,7 @@ Personas:
 ## E7 Supervised modelling (M)
 | ID | Story | AC | Size | Deps | Pri |
 |---|---|---|---|---|---|
-| E7-1 | As an analyst I want persistence and NNLS baselines | Rolling-origin backtest; MAE/RMSE; β per crop group (workers per 1,000 acres) | M | E5-1 | M |
+| E7-1 | ✅ Sprint 3 · As an analyst I want persistence and NNLS baselines | Rolling-origin backtest; MAE/RMSE; β per crop group (workers per 1,000 acres) | M | E5-1 | M |
 | E7-2 | As a planner I want a hurdle model (any use + how many) | Logistic → GBM; ROC/PR-AUC, F1; regressor beats persistence; time splits only | L | E7-1 | M |
 | E7-3 | As a planner I want the reliance gap ranking (H2) | Leave-one-year-out residuals; ranked table | M | E7-1 | M |
 | E7-4 | As an analyst I want feature importance (and, once FY2026 is in, the H3 check) | Permutation importance; H3 table only after E1-4 | S | E7-2 (E1-4 for H3) | S |
@@ -66,8 +66,8 @@ Personas:
 ## E9 External data and exposure scenarios (M)
 | ID | Story | AC | Size | Deps | Pri |
 |---|---|---|---|---|---|
-| E9-1 | As an analyst I want MI AEWR 2016–2026 and the OEWS tiers in `data/external/aewr/` | BT-04 done; hand-checked CSV; Q3 resolved | S | human | M |
-| E9-2 | As a planner I want the county wage bill under scenarios A/B/C | worker-hours × wage; relative to labor expense; ranked table + map | M | E2-3, E9-1 | M |
+| E9-1 | ⏳ code done, waiting for BT-04 · As an analyst I want MI AEWR 2016–2026 and the OEWS tiers in `data/external/aewr/` | BT-04 done; hand-checked CSV; Q3 resolved | S | human | M |
+| E9-2 | ⏳ code + hours done, rates waiting for BT-04 · As a planner I want the county wage bill under scenarios A/B/C | worker-hours × wage; relative to labor expense; ranked table + map | M | E2-3, E9-1 | M |
 
 ## E10 Delivery (M)
 | ID | Story | AC | Size | Deps | Pri |

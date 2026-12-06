@@ -88,7 +88,9 @@ uv run python -m h2a_exposure.features.fsa            # FSA crop-group acres per
 uv run python -m h2a_exposure.features.nass           # NASS Census features, mapped to crop years
 uv run python -m h2a_exposure.features.addenda        # Addendum A crop shares, Addendum B worksites (FY2020+)
 uv run python -m h2a_exposure.panel.spine             # the 830-row panel -> data/processed/panel.parquet
-uv run python notebooks/build_notebooks.py            # notebooks 01-07, executed on the data
+uv run python -m h2a_exposure.models.baselines        # persistence / mean3 / NNLS rolling-origin backtest
+uv run python -m h2a_exposure.scenarios.exposure      # wage bill A/B/C (stops until BT-04 rates are staged)
+uv run python notebooks/build_notebooks.py            # notebooks 01-09, executed on the data
 ```
 
 Outputs go to `data/interim/` and `data/processed/` (git-ignored). Waterfalls and diagnostics go to `reports/harmonize/`, `reports/features/` and `reports/panel/`.
@@ -100,6 +102,9 @@ unfinished, remove it when fixed.
 
 | Item | Detail | Where |
 |---|---|---|
+| Exposure table blocked | `scenarios.exposure` stops until `data/external/aewr/aewr_mi.csv` is staged (BT-04); hours by county and skill are done | BT-04; notebook 09 |
+| Hand-typed rates in config | `h2a.wage_thresholds` (Sprint 0) still holds typed rates; only notebook 02 uses `aewr_fls_2025`, and it is checked there against the offers. To be removed once BT-04 is staged | D34, D41 |
+| NNLS acreage baseline | Worse than persistence (test MAE 97.7 vs 28.5) and under-predicts the total by 29%; it measures intensity (H1), not next year | notebook 08 |
 | FY2026 deferred | Data window ends FY2025 (D26). FY2026 Q3 is on Drive only; crop year 2025 is flagged `h2a_year_truncated` | BT-01 (not blocking); `configs/default.yaml` |
 | Record layouts, legacy notebook + outputs not staged | Notebook audit is PROVISIONAL; FSA consolidated-CSV stacking check not run | BT-02, BT-03; `docs/notebook_audit.md` |
 | Wage-rate scenario parameters unverified | AEWR / Skill I / II rates in `configs/default.yaml` are policy inputs, not in the attached data. $18.15 is checked against FY2025 offers in notebook 02; the 2026 rates can't be checked until FY2026 is loaded. Nothing uses them yet | D34; BT-04 |

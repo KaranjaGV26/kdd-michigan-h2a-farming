@@ -18,6 +18,14 @@ Answer by number. Until an open question is answered, work uses its **default** 
 
 ## Open
 
+**Q11. Which 2026 OEWS rate is scenario B?** The 2026 table was updated on 2026-08-03.
+- a) **The rate in force on 2026-08-03 (the latest).** **Default** (`scenarios.definitions.B`).
+- b) The rate in force on 2026-01-01.
+
+**Q12. Scenario wage bill basis** (D40).
+- a) **Every certified hour paid at the scenario floor (isolates the rule).** **Default.**
+- b) max(actual 2024 offer, scenario floor) per case (includes offers above the floor; scenario A then nearly equals the offered bill).
+
 **Q1b. Report / documentation deadline.**
 - a) Dec 12, 2026 (end of instruction per the syllabus). **Default.**
 - b) Another date.
