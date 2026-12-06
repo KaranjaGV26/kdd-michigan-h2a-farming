@@ -828,6 +828,182 @@ notebook makes no claim beyond the numbers printed.
 """),
 ]
 
+# ── 08 baselines ──────────────────────────────────────────────────────────────
+NB08 = [
+    md("""
+# 08 · Baselines: how well can next year's H-2A workers be predicted?
+
+**KDD step: data mining (first models).** Target: certified H-2A workers per county × crop year.
+Every model is trained only on crop years up to an origin year *t* and predicts *t + 1*
+(rolling origin, time-based; no random split):
+
+| model | prediction for county *c* in year *t + 1* |
+|---|---|
+| persistence | workers in *t* (the naive baseline every model must beat) |
+| mean3 | mean of workers in *t − 2 … t* |
+| nnls | Σ β<sub>g</sub> × acres<sub>g</sub>(*t + 1*) / 1,000, β ≥ 0, fitted on all years ≤ *t* |
+| nnls_recent | the same, fitted on year *t* only |
+
+β<sub>g</sub> is the **revealed labor intensity** of crop group *g*: certified workers per 1,000
+planted acres (H1). Target years 2019–2022 are backtest, 2023 is validation, 2024 is test; crop
+year 2025 is truncated (FY2026 not loaded) and never scored.
+Code: `src/h2a_exposure/models/baselines.py`.
+"""),
+    code(SETUP),
+    code("""
+from h2a_exposure.models import baselines
+
+scores = baselines.run(config)
+print("splits:", config.models.train_end, "train end |", config.models.val_year, "validation |", config.models.test_year, "test")
+common = scores[scores["rows"] == "common"]
+common.pivot_table(index=["crop_year", "split"], columns="model", values="mae").round(1)
+"""),
+    md("""
+MAE = mean absolute error in workers per county. All models are scored on the same counties
+(those with FSA acres); persistence on all 83 counties is in `reports/models/backtest.csv`.
+"""),
+    code("""
+cols = ["model", "n", "mae", "rmse", "mae_active_counties", "total_error_pct", "spearman"]
+for y in (config.models.val_year, config.models.test_year):
+    print(f"--- crop year {y} ({baselines.split_label(y, config)})")
+    print(common[common["crop_year"] == y][cols].round(2).to_string(index=False))
+"""),
+    code("""
+test = common[common["crop_year"] == config.models.test_year].set_index("model")
+best = test["mae"].idxmin()
+print(f"lowest test MAE: {best} ({test.loc[best, 'mae']:.1f}); persistence {test.loc['persistence', 'mae']:.1f}")
+print("NNLS beats persistence on the test year:", bool(test.loc["nnls", "mae"] < test.loc["persistence", "mae"]))
+"""),
+    code("""
+import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots(figsize=(8, 3.8), facecolor="white")
+ax.set_facecolor("white")
+mae = common.pivot_table(index="crop_year", columns="model", values="mae")
+colors = {"persistence": "#2E6F95", "mean3": "#8FB8D4", "nnls": "#C8553D", "nnls_recent": "#E8A87C"}
+for m in mae.columns:
+    ax.plot(mae.index, mae[m], marker="o", lw=2, color=colors[m], label=m)
+ax.axvspan(config.models.val_year - 0.5, config.models.test_year + 0.5, color="#F2F2F2", zorder=0)
+ax.set_xlabel("target crop year (2023 validation, 2024 test shaded)")
+ax.set_ylabel("MAE, workers per county")
+ax.spines[["top", "right"]].set_visible(False)
+ax.legend(frameon=False, ncol=4, loc="upper left")
+plt.tight_layout()
+plt.show()
+"""),
+    md("""
+## Revealed labor intensity (H1)
+
+β per crop group, in certified workers per 1,000 planted acres, for each origin year.
+"""),
+    code("""
+beta = pd.read_csv(config.paths.reports / "models" / "nnls_beta.csv")
+beta[beta["fit"] == "all years <= origin"].pivot(index="feature", columns="origin", values="beta_per_1000_acres").round(1)
+"""),
+    code("""
+b = beta[(beta["fit"] == "all years <= origin") & (beta["origin"] == max(config.models.backtest_origins))].set_index("feature")["beta_per_1000_acres"]
+fv = [f for f in b.index if any(k in f for k in ("fruit", "veg"))]
+print("fruit/veg groups with beta > 0:", [f for f in fv if b[f] > 0])
+print("field crops and forage beta:", b[["fsa_field_crop_acres", "fsa_forage_pasture_acres"]].to_dict())
+"""),
+    md("""
+## Where the acreage model misses most (test year)
+
+The counties whose workers the acres explain worst are the candidates for the reliance gap (H2),
+which Sprint 4 measures properly with leave-one-year-out residuals.
+"""),
+    code("""
+pred = pd.read_parquet(config.paths.processed / "predictions_baselines.parquet")
+t = pred[pred["crop_year"] == config.models.test_year].copy()
+names = pd.read_parquet(config.paths.processed / "panel.parquet")[["county_fips", "county_key"]].drop_duplicates()
+t = t.merge(names, on="county_fips")
+t["nnls_residual"] = t["actual"] - t["nnls"]
+t.nlargest(10, "nnls_residual")[["county_key", "actual", "persistence", "nnls", "nnls_residual"]].round(0)
+"""),
+    md("""
+## Reading the results
+
+The printed tables above are the result; the summary in `docs/agile/sprint_3_report.md` quotes
+them. The acreage-only NNLS is a structural baseline, not the forecaster: it explains *why*
+counties hire (H1), while persistence sets the bar for *how many next year*. Sprint 4 combines
+both (hurdle model with lagged workers and acres) and must beat persistence on the test year.
+
+Next: **09 · Wage-bill exposure inputs**.
+"""),
+]
+
+# ── 09 exposure ───────────────────────────────────────────────────────────────
+NB09 = [
+    md("""
+# 09 · Wage-bill exposure: inputs from the data, rates from the staged file
+
+**KDD step: transformation → deployment (scenarios).** The question: how much would a county's
+H-2A wage bill change under (A) the AEWR, (B) the 2026 OEWS Skill I / II rule, (C) B with
+Michigan's minimum wage from 2027?
+
+- **From the H-2A data (this notebook):** certified worker-hours per county in the base crop
+  year, split by skill level (Skill I = fewer than 3 months of required experience), and the
+  wage actually offered.
+- **From the staged file `data/external/aewr/aewr_mi.csv` only (BT-04):** the rates. No rate is
+  typed into code or config. The AEWR rows are checked against the wage offers in the data; the
+  run stops if they disagree.
+
+Wage bill under a scenario = Skill I hours × its floor + Skill II hours × its floor (D40,
+PROVISIONAL). Code: `src/h2a_exposure/scenarios/`.
+"""),
+    code(SETUP),
+    code("""
+from h2a_exposure.scenarios import exposure, inputs
+
+rate_file = inputs.rate_path(config)
+print("rate file:", rate_file, "| staged:", rate_file.exists())
+try:
+    exp = exposure.run(config)
+except FileNotFoundError as e:
+    exp = None
+    print("STOPPED (expected until BT-04 is staged):", str(e).split(" It is")[0])
+hours = pd.read_csv(config.paths.reports / "scenarios" / "exposure_hours.csv", dtype={"county_fips": str})
+"""),
+    md("## 1. Base-year hours by skill level"),
+    code("""
+yr = int(hours["crop_year"].iloc[0])
+tot = hours[["hours_skill_i", "hours_skill_ii", "hours_skill_unknown"]].sum()
+print(f"base crop year {yr}: {len(hours)} counties, {hours['workers_certified'].sum():,} certified workers, {tot.sum():,.0f} worker-hours")
+print((tot / tot.sum()).round(3).rename("share of hours").to_string())
+cases = pd.read_parquet(config.paths.interim / "h2a" / "h2a_mi_cases_geo.parquet")
+assert hours["workers_certified"].sum() == cases.loc[cases["crop_year"] == yr, "workers_certified"].sum()
+"""),
+    code("""
+names = pd.read_parquet(config.paths.processed / "panel.parquet")[["county_fips", "county_key"]].drop_duplicates()
+h = hours.merge(names, on="county_fips")
+h["skill_i_share"] = h["hours_skill_i"] / (h["hours_skill_i"] + h["hours_skill_ii"])
+h["offered_wage_per_hour"] = h["bill_offered"] / (h["hours_skill_i"] + h["hours_skill_ii"])
+h.nlargest(15, "workers_certified")[["county_key", "workers_certified", "hours_skill_i", "hours_skill_ii", "skill_i_share", "offered_wage_per_hour"]].round(2)
+"""),
+    md("""
+## 2. The wage offers the AEWR check will use
+
+Most frequent hourly wage offered by Michigan certified cases, by fiscal year. When the BT-04
+file is staged, each AEWR row must equal the mode of the cases that start while it is in force.
+"""),
+    code("""
+w = cases.dropna(subset=["wage_hourly"]).assign(w=lambda d: d["wage_hourly"].astype(float).round(2))
+mode = w.groupby("fiscal_year").agg(cases=("w", "size"), modal_offer=("w", lambda s: s.mode().iloc[0]))
+mode["cases_at_mode_share"] = w.groupby("fiscal_year").apply(lambda d: (d["w"] == d["w"].mode().iloc[0]).mean()).round(3)
+mode
+"""),
+    md("## 3. Scenario wage bills (needs BT-04)"),
+    code("""
+if exp is None:
+    print("Not computed: the rates file is not staged (browser task BT-04). Nothing is estimated in its place.")
+else:
+    print(pd.read_csv(config.paths.reports / "scenarios" / "aewr_vs_wage_offers.csv").to_string(index=False))
+    print(pd.read_csv(config.paths.reports / "scenarios" / "scenario_rates.csv")[["scenario", "skill_level", "floor_usd", "from"]].to_string(index=False))
+    top = exp.merge(names, on="county_fips").nlargest(15, "bill_A")
+    display(top[["county_key", "bill_A", "bill_B", "bill_C", "change_B_vs_A_pct", "change_C_vs_A_pct", "change_C_vs_A_share_of_labor_expense"]].round(3))
+"""),
+]
+
 NOTEBOOKS = {
     "01_data_ingestion.ipynb": NB01,
     "02_h2a_preprocessing.ipynb": NB02,
@@ -836,6 +1012,8 @@ NOTEBOOKS = {
     "05_crop_and_farm_features.ipynb": NB05,
     "06_h2a_addenda_features.ipynb": NB06,
     "07_panel_join_and_hypotheses.ipynb": NB07,
+    "08_baselines_backtest.ipynb": NB08,
+    "09_wage_bill_exposure.ipynb": NB09,
 }
 
 

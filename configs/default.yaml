@@ -130,6 +130,26 @@ models:
     - fsa_field_crop_acres
     - fsa_forage_pasture_acres
 
+# ── wage-bill exposure (Sprint 3). No rates here: they are read from the staged, hand-checked
+#    file data/external/aewr/aewr_mi.csv (BT-04) and its AEWR rows are checked against the
+#    wage offers in the H-2A data. Skill I = case requires < h2a.skill_ii_min_experience_months.
+scenarios:
+  aewr_file: aewr/aewr_mi.csv
+  base_crop_year: null                # null = last complete crop year (2024)
+  definitions:
+    A:
+      description: AEWR in force for 2025 for every worker at the floor
+      skill_i:  [{rate_type: AEWR, in_force_on: 2025-07-01}]
+      skill_ii: [{rate_type: AEWR, in_force_on: 2025-07-01}]
+    B:
+      description: 2026 OEWS-based rule, Skill I / Skill II rates in force on 2026-08-03 (PROVISIONAL, Q11)
+      skill_i:  [{rate_type: OEWS, skill_level: I, in_force_on: 2026-08-03}]
+      skill_ii: [{rate_type: OEWS, skill_level: II, in_force_on: 2026-08-03}]
+    C:
+      description: B with Skill I raised to the Michigan minimum wage in force in 2027
+      skill_i:  [{rate_type: OEWS, skill_level: I, in_force_on: 2026-08-03}, {rate_type: MI_MIN_WAGE, in_force_on: 2027-01-01}]
+      skill_ii: [{rate_type: OEWS, skill_level: II, in_force_on: 2026-08-03}, {rate_type: MI_MIN_WAGE, in_force_on: 2027-01-01}]
+
 # ── discovery anchors (S0-4/S0-5): a mismatch means the loader behaves differently ─
 discovery:
   anchors:
