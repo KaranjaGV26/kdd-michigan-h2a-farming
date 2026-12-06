@@ -12,7 +12,7 @@ Personas:
 | E1-1 | As an analyst I want H-2A main, Addendum A and Addendum B loaded from `data/raw` only, so that runs are reproducible | `ingest/h2a.py` returns per-FY frames from the parquet cache; it never touches the source root; MANIFEST hash checked first | S | done in S0 (`ingest/excel.py`, `ingest/raw.py`) → wrap | M |
 | E1-2 | As an analyst I want the FSA final snapshot per year loaded with the MI filter | `ingest/fsa.py`; MI row counts = `fsa_mi_year_summary.csv` | S | — | M |
 | E1-3 | As an analyst I want NASS long files loaded with flags parsed | `ingest/nass.py`; `(D)`/`(Z)` → flag columns | S | — | M |
-| E1-4 | As an analyst I want FY2026 Q3 staged | BT-01 done; `verify-data` all PASS; anchors 38/38 | S | human | M |
+| E1-4 | As an analyst I want FY2026 Q3 staged (deferred: window ends FY2025, D26) | BT-01 done; FY2026 added back to `data.required` and the anchors; verify all PASS | S | human | C |
 
 ## E2 H-2A harmonization (M)
 | ID | Story | AC | Size | Deps | Pri |
@@ -22,7 +22,8 @@ Personas:
 | E2-3 | As an analyst I want worker-hours and hourly wages per case | `weeks`, `worker_hours`, `wage_hourly`; non-hourly flagged; unit tests | S | E2-1 | M |
 | E2-4 | As an analyst I want season and contractor features (start month, length, contractor share FY2020+) | Columns + tests | S | E2-1 | S |
 | E2-5 | As an analyst I want an FY2020+ Addendum B worksite allocation | Weights sum to 1 per case (worker conservation test) | M | E2-1 | S |
-| E2-6 | As an analyst I want FY2026 Skill I/II tier inference from wage offers | Shares by county; thresholds from config | M | E1-4 | S |
+| E2-6 | As an analyst I want FY2026 Skill I/II tier inference from wage offers | Shares by county; thresholds from config | M | E1-4 | C |
+| E2-7 | As an analyst I want the addenda used as extra H-2A information (D27): Addendum A activity/crop shares and wage/piece-rate offers; Addendum B worksite count, workers per worksite, county spread; Addendum B Housing capacity | County × crop-year features FY2020+; FY2016–19 NaN + era flag; Addendum A weights sum to 1 per case; Addendum B workers reconcile to the case total or the gap is reported | M | E2-1 | M |
 
 ## E3 FSA features (M)
 | ID | Story | AC | Size | Deps | Pri |
@@ -54,7 +55,7 @@ Personas:
 | E7-1 | As an analyst I want persistence and NNLS baselines | Rolling-origin backtest; MAE/RMSE; β per crop group (workers per 1,000 acres) | M | E5-1 | M |
 | E7-2 | As a planner I want a hurdle model (any use + how many) | Logistic → GBM; ROC/PR-AUC, F1; regressor beats persistence; time splits only | L | E7-1 | M |
 | E7-3 | As a planner I want the reliance gap ranking (H2) | Leave-one-year-out residuals; ranked table | M | E7-1 | M |
-| E7-4 | As an analyst I want feature importance and the H3 check against FY2026 | Permutation importance; FY2026 vs forecast table with caveats | S | E7-2, E1-4 | S |
+| E7-4 | As an analyst I want feature importance (and, once FY2026 is in, the H3 check) | Permutation importance; H3 table only after E1-4 | S | E7-2 (E1-4 for H3) | S |
 
 ## E8 Unsupervised (S)
 | ID | Story | AC | Size | Deps | Pri |

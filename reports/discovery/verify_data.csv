@@ -117,14 +117,12 @@ required:h2a_main,2022,PASS,data/raw/H-2A DATA/2022/H-2A_Disclosure_Data_FY2022_
 required:h2a_main,2023,PASS,data/raw/H-2A DATA/2023/H-2A_Disclosure_Data_FY2023_Q4.xlsx
 required:h2a_main,2024,PASS,data/raw/H-2A DATA/2024/H-2A_Disclosure_Data_FY2024_Q4.xlsx
 required:h2a_main,2025,PASS,data/raw/H-2A DATA/2025/H-2A_Disclosure_Data_FY2025_Q4.xlsx
-required:h2a_main,2026,FAIL,MISSING
 required:h2a_addendum_a,2020,PASS,data/raw/H-2A DATA/2020/H-2A_FY2020_AddendumA.xlsx
 required:h2a_addendum_a,2021,PASS,data/raw/H-2A DATA/2021/H-2A_Addendum_A_FY2021.xlsx
 required:h2a_addendum_a,2022,PASS,data/raw/H-2A DATA/2022/H-2A_Addendum_A_Disclosure_Data_FY2022_Q4.xlsx
 required:h2a_addendum_a,2023,PASS,data/raw/H-2A DATA/2023/H-2A_Addendum_A_Disclosure_Data_FY2023_Q4.xlsx
 required:h2a_addendum_a,2024,PASS,data/raw/H-2A DATA/2024/H-2A_Addendum_A_Disclosure_Data_FY2024_Q4.xlsx
 required:h2a_addendum_a,2025,PASS,data/raw/H-2A DATA/2025/H-2A_Addendum_A_FY2025_Q4_New_Form.xlsx; data/raw/H-2A DATA/2025/H-2A_Addendum_A_FY2025_Q4_old_form.xlsx
-required:h2a_addendum_a,2026,FAIL,MISSING
 required:fsa_snapshot,2016,PASS,data/raw/USDA Crop Acreage Data/2016/2016_fsa_acres_010417.xlsx
 required:fsa_snapshot,2017,PASS,data/raw/USDA Crop Acreage Data/2017/2017_fsa_acres_010418.xlsx
 required:fsa_snapshot,2018,PASS,data/raw/USDA Crop Acreage Data/2018/2018_fsa_acres_012819.xlsx

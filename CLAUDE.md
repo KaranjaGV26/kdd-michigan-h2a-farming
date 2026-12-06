@@ -47,23 +47,41 @@ CIS-635 rubric: at least two datasets genuinely joined; KDD process; runnable co
   - no snapshot stacking;
   - MANIFEST hashes.
 - Time-based splits only; always report a persistence (naive) baseline.
-- Never commit data, `*.parquet`, `*.xlsx`, `.env` or keys. **Never `git push`**: commit locally on the sprint branch and print the push commands.
+- Never commit data, `*.parquet`, `*.xlsx`, `.env` or keys. **Never `git push`**: commit locally and print the push commands.
+- **No AI co-author / attribution trailers** (no `Co-Authored-By: Claude …`) in commit messages or PR text.
 - Web downloads → task cards in `docs/handoffs/browser_tasks.md`; domain questions → `docs/handoffs/ask_chat_<NN>.md`.
 - Keep README → "Known issues and open work" current.
 
-## Commands
+## Commands (use `uv run`; the user prefers it to `make`)
 
-`make` may be missing on this Windows machine; every target is `uv run python -m <module>`.
-Always run Python through uv and set `PYTHONUTF8=1` (the cp1252 console breaks otherwise).
+Always run Python through uv and set `PYTHONUTF8=1` (the cp1252 console breaks otherwise). The Makefile mirrors these commands but is optional.
 
+```bash
+uv sync --all-groups                                   # environment
+uv run python -m h2a_exposure.config                   # print resolved paths
+uv run python -m h2a_exposure.data.stage_raw [--source DIR]   # register raw files in place / copy new ones
+uv run python -m h2a_exposure.data.verify              # re-hash vs MANIFEST + required inputs
+uv run python -m h2a_exposure.discovery.<catalog|h2a_profile|anchors|fsa_profile|nass_profile|feasibility>
+uv run ruff check . && uv run ruff format --check . && uv run mypy src
+uv run pytest -q
 ```
-make stage-data   | uv run python -m h2a_exposure.data.stage_raw [--source DIR]
-make verify-data  | uv run python -m h2a_exposure.data.verify
-make discovery    | catalog, h2a_profile, anchors, fsa_profile, nass_profile, feasibility (h2a_exposure.discovery.*)
-make check / test | uv run ruff check . ; uv run ruff format --check . ; uv run mypy src ; uv run pytest
-```
 
-Add dependencies with `uv add`.
+In docs and stop reports, write the `uv run` form first. Add dependencies with `uv add`.
+
+## Git workflow (branch per unit of work)
+
+- `main` only changes through reviewed PRs, opened by the human.
+- One branch per sprint: `sprint-<n>-<slug>` (e.g. `sprint-1-h2a-harmonize`). Branch it from `main`, or from the previous sprint branch if that is not merged yet.
+- One branch per task: `s<n>/<task-slug>` (e.g. `s1/geocode-cascade`), cut from the sprint branch. Commit there, then `git merge --no-ff` it back into the sprint branch.
+- Conventional commit messages (`feat(sprint-1): …`, `fix: …`, `docs: …`), with no co-author trailers.
+- Never push. The stop report lists the push commands for the sprint branch (and its task branches if wanted) and the PR to open.
+
+## Data window and scope (current)
+
+- FY2016–FY2025 (10 crop years, 2016–2025). FY2026 is deferred (`configs/default.yaml`).
+- Target: certified workers per county × crop year (primary worksite).
+- The addenda (A, B Employment, B Housing; FY2020+) are additional H-2A information: enrichment features and the worksite sensitivity. FY2016–19 values are unobserved (NaN), never 0.
+- Missing FSA counties are unobserved (NaN + flag).
 
 ## Layout
 

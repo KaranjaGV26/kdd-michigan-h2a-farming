@@ -67,7 +67,6 @@ h2a_addendum_a,2023,Q4,,3.14,data/raw/H-2A DATA/2023/H-2A_Addendum_A_Disclosure_
 h2a_addendum_a,2024,Q4,,3.24,data/raw/H-2A DATA/2024/H-2A_Addendum_A_Disclosure_Data_FY2024_Q4.xlsx,skipped_same,True,only Addendum A file for this FY,,True
 h2a_addendum_a,2025,Q4,new,0.16,data/raw/H-2A DATA/2025/H-2A_Addendum_A_FY2025_Q4_New_Form.xlsx,skipped_same,True,FY2025 has two Addendum A forms: both are used by design,,True
 h2a_addendum_a,2025,Q4,old,3.4,data/raw/H-2A DATA/2025/H-2A_Addendum_A_FY2025_Q4_old_form.xlsx,skipped_same,True,FY2025 has two Addendum A forms: both are used by design,,True
-h2a_addendum_a,2026,,,,,MISSING,False,required input not on disk: see docs/handoffs/browser_tasks.md,,True
 h2a_addendum_b_employment,2020,,,6.5,data/raw/H-2A DATA/2020/H-2A_FY2020_AddendumB_Employment.xlsx,skipped_same,True,only file for this FY,,False
 h2a_addendum_b_employment,2021,,,9.12,data/raw/H-2A DATA/2021/H-2A_Addendum_B_Employment_FY2021.xlsx,skipped_same,True,only file for this FY,,False
 h2a_addendum_b_employment,2022,Q4,,9.97,data/raw/H-2A DATA/2022/H-2A_Addendum_B_Employment_Record_FY2022_Q4.xlsx,skipped_same,True,only file for this FY,,False
@@ -91,7 +90,6 @@ h2a_main,2022,Q4,,16.54,data/raw/H-2A DATA/2022/H-2A_Disclosure_Data_FY2022_Q4.x
 h2a_main,2023,Q4,,80.99,data/raw/H-2A DATA/2023/H-2A_Disclosure_Data_FY2023_Q4.xlsx,skipped_same,True,only file for this FY,,True
 h2a_main,2024,Q4,,20.7,data/raw/H-2A DATA/2024/H-2A_Disclosure_Data_FY2024_Q4.xlsx,skipped_same,True,only file for this FY,,True
 h2a_main,2025,Q4,,80.64,data/raw/H-2A DATA/2025/H-2A_Disclosure_Data_FY2025_Q4.xlsx,skipped_same,True,only file for this FY,,True
-h2a_main,2026,,,,,MISSING,False,required input not on disk: see docs/handoffs/browser_tasks.md,,True
 nass,,,,0.0,data/raw/NASS_MI/mi_county_asd_crosswalk.csv,skipped_same,True,reference/input file,,True
 nass,,,,33.1,data/raw/NASS_MI/nass_census_county_mi.csv,skipped_same,True,reference/input file,,True
 nass,,,,28.08,data/raw/NASS_MI/nass_census_zip_mi.csv,skipped_same,True,reference/input file,,False
