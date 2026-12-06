@@ -1,0 +1,4 @@
+waterfall,step,rows_in,removed,rows_out,reason
+h2a_county_year,geocoded cases,3515,0,3515,no county
+h2a_county_year,crop year in panel window,3515,0,3515,crop year outside the panel
+h2a_county_year,spine x aggregates,830,0,830,left join on the spine
