@@ -84,7 +84,7 @@ Tasks:
 - rerun pipeline, models, scenarios; notebooks 01–11; H3 descriptive;
 - report builder (sections 1–4 from the outputs).
 
-## Sprint 6: Archetypes and figures (E8-1, E6-1)
+## Sprint 6: Archetypes and figures (E8-1, E6-1): DONE 2026-12-06, see `sprint_6_report.md`
 Tasks:
 - clustering with silhouette;
 - archetype profile table;

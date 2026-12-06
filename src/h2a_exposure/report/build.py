@@ -71,6 +71,11 @@ FILES = {
     "oews_chk": ("reports", "scenarios/oews_vs_wage_offers.csv"),
     "floors": ("reports", "scenarios/scenario_rates.csv"),
     "exposure": ("reports", "scenarios/exposure.csv"),
+    "bnd": ("reports", "geo/boundaries_check.csv"),
+    "k_sel": ("reports", "cluster/k_selection.csv"),
+    "arch_prof": ("reports", "cluster/archetype_profile.csv"),
+    "arch_cent": ("reports", "cluster/archetype_centroids.csv"),
+    "arch_feat": ("reports", "cluster/archetype_features.csv"),
 }
 
 
@@ -130,6 +135,11 @@ def table(df: pd.DataFrame, floatfmt: str = ",.1f") -> str:
         d[col] = [_cell(v, str(col), f) for v in d[col]]
     align = ["right" if pd.api.types.is_numeric_dtype(df[col]) else "left" for col in df.columns]
     return str(d.to_markdown(index=False, disable_numparse=True, colalign=align))
+
+
+def figure(name: str, caption: str) -> str:
+    """Markdown image link relative to reports/final/report.md (figures: viz.figures)."""
+    return f"![{caption}](../figures/{name})\n\n*{caption}*"
 
 
 def names(c: Ctx) -> pd.DataFrame:
@@ -253,6 +263,9 @@ def s1_intro(c: Ctx) -> str:
         f"${f['bill']['bill_C'] / 1e6:,.1f} M under C "
         f"({pct(f['bill']['bill_C'] / f['bill']['bill_A'] - 1)}): the new rule lowers the floor, "
         "most where entry-level (Skill I) hours dominate.",
+        f"- **Archetypes:** {int(c['k_sel'].loc[c['k_sel']['chosen'].astype(bool), 'k'].iloc[0])} "
+        "county archetypes from crop mix, H-2A use and the reliance gap (section 4.6, maps in "
+        "figures 2, 4, 5 and 7).",
     ]
     return "\n".join(lines)
 
@@ -376,6 +389,23 @@ def s2_methods(c: Ctx) -> str:
             "Michigan certified cases starting in that period, and every OEWS period (with enough "
             "cases) must equal the most frequent offer of cases *filed* in that period at that skill "
             "level. A disagreement stops the run.",
+            "",
+            "### 2.6 County archetypes (unsupervised)",
+            "",
+            f"Counties with FSA acres are described by the mean over the last "
+            f"{cfg.cluster.window_years} complete crop years of: the share of planted acres in each "
+            f"crop group ({', '.join(cfg.cluster.share_groups)}), log(1 + fruit and vegetable "
+            "acres), log(1 + certified H-2A workers), and asinh of the county's reliance gap "
+            f"({cfg.cluster.gap_model}, section 2.4; asinh keeps the sign and compresses the few "
+            "very large gaps). Features are standardised to z-scores. k-means "
+            f"({cfg.cluster.n_init} random starts) and Ward hierarchical clustering are fitted for "
+            f"k = 2 … {cfg.cluster.k_max}; k is the highest mean silhouette among "
+            f"k = {cfg.cluster.k_min} … {cfg.cluster.k_max} (k = 2 is reported but only separates "
+            "H-2A from non-H-2A counties). The two methods are compared with the adjusted Rand index "
+            "(ARI). Each archetype is named by code from its centroid: the features with "
+            f"|z| ≥ {cfg.cluster.label_z} (at most three). Wage-bill exposure is *described* per "
+            "archetype, not used to form them: a county with no H-2A hours has no percent change, "
+            "and inventing one would be imputation.",
         ]
     )
 
@@ -538,6 +568,16 @@ def s3_data(c: Ctx) -> str:
             floatfmt=",.2f",
         ),
         "",
+        figure(
+            "fig1_trend.png",
+            "Figure 1. Certified H-2A workers and counties using H-2A, by crop "
+            "year; the last year is partial.",
+        ),
+        "",
+        figure(
+            "fig3_map_workers.png", "Figure 2. Certified H-2A workers by county, base crop year."
+        ),
+        "",
         "### 3.3 Pre-processing FSA crop acreage",
         "",
         f"Each year's selected snapshot is filtered to Michigan (state code "
@@ -591,6 +631,12 @@ def s3_data(c: Ctx) -> str:
         "3. **Counts are conserved and checked:** the panel's certified workers equal the case "
         "table's, row count equals the spine, keys are unique and match `^26\\d{3}$`. These are "
         "asserts in `panel/spine.py` and pytest tests, so a broken join cannot produce a report.",
+        "",
+        "4. **Map geometry** comes from the Census cartographic county file (2023). It is an "
+        "external file, so it is checked against the data before any map is drawn: its Michigan "
+        f"features are {int(c['bnd'].set_index('check').loc['michigan features', 'value'])} "
+        "county FIPS codes, exactly the spine (no county missing, none extra). Only the geometry "
+        "is used.",
         "",
         "Join diagnostics (every source matches every spine row on the key):",
         "",
@@ -835,6 +881,13 @@ def s4_results(c: Ctx) -> str:
         "4.1: counties with similar crops rely on H-2A very differently, which is what the "
         "reliance gap measures.",
         "",
+        figure(
+            "fig2_acres_vs_workers.png",
+            "Figure 3. Fruit and vegetable acres against certified "
+            "H-2A workers per county (means of the cluster window); red = persistent reliance gap "
+            "in both gap models.",
+        ),
+        "",
         "### 4.3 H2: which counties use more H-2A labor than their crops explain?",
         "",
         "Reliance-gap ranking, nnls_loyo (mean workers per year above the crop-implied share):",
@@ -851,6 +904,12 @@ def s4_results(c: Ctx) -> str:
         "NNLS sees only FSA acres, while the GBM also sees Census crop sales and is never "
         "trained on the county it predicts. The counties both models flag are the robust "
         "result. H2 is supported; the headline ranking is nnls_loyo (PROVISIONAL, Q16).",
+        "",
+        figure(
+            "fig4_map_gap.png",
+            "Figure 4. Reliance gap by county (nnls_loyo mean residual); "
+            "outlined = persistent gap; hatched = no FSA acres.",
+        ),
         "",
         f"### 4.4 County forecast for crop year {fy} and H3",
         "",
@@ -910,7 +969,15 @@ def s4_results(c: Ctx) -> str:
         "claws back part of that saving. In practice many employers offer more than the floor (the offered bill "
         "is above A), so the realised change depends on whether offers follow the floor down.",
         "",
-        "### 4.6 Limitations",
+        figure(
+            "fig5_map_exposure.png",
+            "Figure 5. Fall in the H-2A wage bill at the floor, "
+            "scenario C vs A, base crop year hours; gray = no H-2A hours.",
+        ),
+        "",
+        *archetype_lines(c),
+        "",
+        "### 4.7 Limitations",
         "",
         "- One state, about 80 counties per year: models must stay small; results are county "
         "aggregates and say nothing about individual employers.",
@@ -922,18 +989,106 @@ def s4_results(c: Ctx) -> str:
         "constant within each Census period.",
         "- The wage-bill scenarios assume every certified hour at the floor; they isolate the rule, "
         "not the realised payroll.",
+        "- The archetypes describe a continuum (silhouette in 4.6); a county near the boundary of "
+        "two archetypes should be read with both.",
         "",
-        "### 4.7 Reproducing this report",
+        "### 4.8 Reproducing this report",
         "",
         "```bash",
         "uv sync --all-groups",
         "uv run python -m h2a_exposure.data.verify",
         "# pipeline: see README (harmonize -> geocode -> county_year -> features -> panel -> models -> scenarios)",
-        "uv run python notebooks/build_notebooks.py        # notebooks 01-11 with outputs",
+        "uv run python -m h2a_exposure.cluster.archetypes  # archetypes",
+        "uv run python -m h2a_exposure.viz.figures         # figures and maps",
+        "uv run python notebooks/build_notebooks.py <NN>   # notebooks 01-12 with outputs",
         "uv run python -m h2a_exposure.report.build        # this report",
         "```",
     ]
     return "\n".join(out)
+
+
+def archetype_lines(c: Ctx) -> list[str]:
+    sel, prof, cent, feat = c["k_sel"], c["arch_prof"], c["arch_cent"], c["arch_feat"]
+    ch = sel[sel["chosen"].astype(bool)].iloc[0]
+    k = int(ch["k"])
+    # agreement: each k-means archetype mapped to its most common Ward cluster
+    ct = pd.crosstab(feat["archetype"], feat["ward_cluster"])
+    agree = int(ct.max(axis=1).sum())
+    p = prof.copy()
+    top_share = p.loc[p["share_of_state_h2a"].idxmax()]
+    top_int = p.loc[p["workers_per_1000_fruit_veg_acres"].idxmax()]
+    top_gap = p.loc[p["persistent_gap_counties"].idxmax()]
+    ex = p.dropna(subset=["bill_change_C_vs_A_pct"])
+    lo, hi = (
+        ex.loc[ex["bill_change_C_vs_A_pct"].idxmin()],
+        ex.loc[ex["bill_change_C_vs_A_pct"].idxmax()],
+    )
+    worst = feat.nsmallest(3, "silhouette")
+    rho_skill = float(
+        ex["skill_i_share_of_hours"].corr(ex["bill_change_C_vs_A_pct"], method="spearman")
+    )
+    show = p[["archetype", "name", "counties", "largest_counties", "share_of_state_h2a",
+              "counties_using_h2a", "fruit_veg_share_of_acres", "workers_per_1000_fruit_veg_acres",
+              "persistent_gap_counties", "bill_change_C_vs_A_musd", "bill_change_C_vs_A_pct",
+              "skill_i_share_of_hours"]].rename(columns={
+        "share_of_state_h2a": "share of MI H-2A", "counties_using_h2a": "counties using H-2A",
+        "fruit_veg_share_of_acres": "fruit & veg share of acres",
+        "workers_per_1000_fruit_veg_acres": "workers per 1,000 F&V acres",
+        "persistent_gap_counties": "persistent-gap counties",
+        "bill_change_C_vs_A_musd": "C vs A ($ M)", "bill_change_C_vs_A_pct": "C vs A (%)",
+        "skill_i_share_of_hours": "Skill I share of hours"})  # fmt: skip
+    cen = cent.drop(columns=["name"]).rename(
+        columns=lambda x: x.replace("share_", "share ").replace("_", " ")
+    )
+    return [
+        "### 4.6 County archetypes",
+        "",
+        "Choosing k (mean silhouette; ARI = agreement between k-means and Ward):",
+        "",
+        table(sel, floatfmt=".3f"),
+        "",
+        f"k = {k} is chosen (silhouette {ch['silhouette_kmeans']:.3f}, ARI with Ward "
+        f"{ch['ari_kmeans_vs_ward']:.3f}; {agree} of {len(feat)} counties fall in the same group "
+        "under both methods). A silhouette of this size means the archetypes are real but "
+        "overlapping: counties sit on a continuum and the archetypes summarise it.",
+        "",
+        figure("fig7_k_selection.png", "Figure 6. Mean silhouette by number of archetypes."),
+        "",
+        "Archetype centroids (z-scores; the names are generated from these):",
+        "",
+        table(cen, floatfmt=".2f"),
+        "",
+        "Archetype profile (H-2A and acres: means over the cluster window; exposure: base crop year):",
+        "",
+        table(show, floatfmt=",.3f"),
+        "",
+        figure(
+            "fig6_map_archetypes.png",
+            "Figure 7. County archetypes (one panel each); hatched = no FSA acres, not clustered.",
+        ),
+        "",
+        "**Interpretation.**",
+        "",
+        f"- **Where the workers are:** archetype {int(top_share['archetype'])} "
+        f"(*{top_share['name']}*, {int(top_share['counties'])} counties) holds "
+        f"{pct(top_share['share_of_state_h2a'])} of Michigan's H-2A workers; its largest users "
+        f"are {top_share['largest_counties']}.",
+        f"- **Intensity:** archetype {int(top_int['archetype'])} (*{top_int['name']}*) uses the "
+        f"most H-2A workers per 1,000 fruit and vegetable acres "
+        f"({top_int['workers_per_1000_fruit_veg_acres']:,.0f}), so its H-2A use is the least "
+        "tied to fruit and vegetable acreage.",
+        f"- **Reliance gap:** archetype {int(top_gap['archetype'])} contains "
+        f"{int(top_gap['persistent_gap_counties'])} of the "
+        f"{int(p['persistent_gap_counties'].sum())} persistent-gap counties (nnls_loyo).",
+        f"- **Exposure:** the wage-bill change under C vs A ranges from "
+        f"{lo['bill_change_C_vs_A_pct']:.1f}% (archetype {int(lo['archetype'])}, Skill I share "
+        f"{pct(lo['skill_i_share_of_hours'])}) to {hi['bill_change_C_vs_A_pct']:.1f}% (archetype "
+        f"{int(hi['archetype'])}, Skill I share {pct(hi['skill_i_share_of_hours'])}); across "
+        f"archetypes the Skill I share and the percent change have Spearman {rho_skill:.2f}"
+        + (": more entry-level hours, larger fall." if rho_skill < -0.5 else "."),
+        f"- **Boundary counties:** {', '.join(worst['county_key'].str.title())} have the lowest "
+        "silhouettes and sit between archetypes.",
+    ]
 
 
 SECTIONS: dict[str, Callable[[Ctx], str]] = {
