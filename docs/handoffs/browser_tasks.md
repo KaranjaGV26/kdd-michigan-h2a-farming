@@ -48,3 +48,15 @@ Downloads for `data/external/` (BT-04 onward) go straight into that folder.
 - **Source:** USDA NASS Quick Stats web UI. Census, county level, Michigan, 2017 and 2022, short_desc `INCOME, NET CASH FARM, OF OPERATIONS - NET INCOME, MEASURED IN $`. Download as CSV.
 - **Save to:** `data/external/nass_income/nass_net_cash_income_mi.csv`.
 - **Check:** 2 years × up to 83 counties; suppression rate is reported by `discovery.nass_profile` after a config change.
+
+## BT-07: ZIP → county validation file (Should, Sprint 1 geocoding, D30)
+- **Source:** US Census Bureau, *2020 Census Relationship Files* page (census.gov → Geography → Reference Files → Relationship Files, 2020) → *ZIP Code Tabulation Areas* → **2020 ZCTA5 to 2020 County** national file `tab20_zcta520_county20_natl.txt` (pipe-delimited, UTF-8). Layout: the *2020 ZCTA record layout* page; explanation PDF `explanation_tab20_zcta520_county20_natl.pdf`. No account needed.
+- **Save to:** `data/external/zip_county/tab20_zcta520_county20_natl.txt` (original name) + the explanation PDF beside it.
+- **Check:** `GEOID_ZCTA5_20` and `GEOID_COUNTY_20` columns present; Michigan rows (`GEOID_COUNTY_20` starting `26`) cover 83 counties; most ZCTAs 48xxx–49xxx. Sprint 1 task S1-3 reads it via `configs/default.yaml`.
+- **Fallback (optional):** HUD-USPS ZIP–County crosswalk (huduser.gov, *USPS ZIP Code Crosswalk Files*, latest quarter, ZIP-COUNTY with `RES_RATIO`/`TOT_RATIO`). It needs a free HUD account, which you create; save to the same folder.
+
+## BT-08: Census Geocoder for the remaining conflicts (Could, after BT-07)
+- **Source:** geocoding.geo.census.gov → *Address Batch* (benchmark Public_AR_Current, vintage Current_Current, “Find Geographies”).
+- **Input:** the CSV Sprint 1 writes, `reports/harmonize/geo_conflicts_for_geocoder.csv` (id, street, city, state, ZIP; business worksite addresses only, at most 10,000 rows).
+- **Save to:** `data/external/zip_county/census_geocoder_conflicts_result.csv`.
+- **Check:** each row has a matched county FIPS or “No_Match”; Sprint 1 reports how many conflicts it settles.

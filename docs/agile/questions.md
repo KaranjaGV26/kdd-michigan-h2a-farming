@@ -13,6 +13,7 @@ Answer by number. Until an open question is answered, work uses its **default** 
 | Q7 | Target | **Certified workers per county × crop year** | D15 |
 | Q8 | Raw layout | **Keep the data in place**; no duplicate copy | D08 |
 | Q10 | Multi-worksite / addenda | "**The addenda provide further H-2A information**": Addendum A (crop activities, wages, piece rates) and Addendum B (worksites with workers, housing) become FY2020+ enrichment features and the worksite-allocation sensitivity. The target stays on the primary worksite so the 2016–2025 series is comparable | D19, D27 |
+| Q3 | 2026 Skill I wage | **$13.78**, the published DOL OFLC AEWR for Michigan (Skill II $17.47), with checkable references: flag.dol.gov AEWR table; Federal Register 91(147), Aug 3 2026; MSU Extension. MSU's $13.77 is the observed certified offer, one cent lower | D29 |
 | — | Data window | **Up to FY2025 for now.** FY2026 is deferred and BT-01 is no longer blocking | D26 |
 
 ## Open
@@ -20,10 +21,6 @@ Answer by number. Until an open question is answered, work uses its **default** 
 **Q1b. Report / documentation deadline.**
 - a) Dec 12, 2026 (end of instruction per the syllabus). **Default.**
 - b) Another date.
-
-**Q3. 2026 Skill I OEWS wage: $13.77 or $13.78?** The kickoff gives $13.78; the Labor Analysis doc gives $13.77.
-- a) **$13.78** from the DOL table; confirm with BT-04. **Default.**
-- b) $13.77.
 
 **Q5. County text vs ZIP when they disagree** (5–9% of MI cases; 245 cases).
 - a) **County text wins; ZIP is the fallback; `geo_conflict = 1`.** **Default.**
