@@ -78,6 +78,17 @@ Sources, retrieval dates and licences: [`data/README.md`](data/README.md).
 Column definitions: [`docs/data_dictionary.md`](docs/data_dictionary.md).
 Model documentation: [`docs/model_card.md`](docs/model_card.md).
 
+## Sprint 1 pipeline (H-2A)
+
+```bash
+uv run python -m h2a_exposure.harmonize.h2a           # Michigan certified cases, one row per case
+uv run python -m h2a_exposure.geo.geocode             # worksite county (text -> ZIP -> city)
+uv run python -m h2a_exposure.harmonize.county_year   # 83 counties x 2016-2025 target table
+uv run python -m h2a_exposure.harmonize.housing       # Addendum B Housing features (FY2020+)
+```
+
+Outputs go to `data/interim/h2a/` (git-ignored) and row-count waterfalls to `reports/harmonize/`.
+
 ## Known issues and open work
 
 Keep this table current: add a row when you find a problem or leave something
@@ -88,7 +99,9 @@ unfinished, remove it when fixed.
 | FY2026 deferred | Data window ends FY2025 (D26). FY2026 Q3 is on Drive only; crop year 2025 is flagged `h2a_year_truncated` | BT-01 (not blocking); `configs/default.yaml` |
 | Record layouts, legacy notebook + outputs not staged | Notebook audit is PROVISIONAL; FSA consolidated-CSV stacking check not run | BT-02, BT-03; `docs/notebook_audit.md` |
 | AEWR / OEWS table not collected | Needed for scenarios (Sprint 3); Skill I = $13.78 (D29), hand-typed in `presentation_eda.py` until BT-04 | BT-04 |
-| ZIP→county validation file not staged | County text vs ZIP conflicts can't be told apart from border ZIPs yet | BT-07; D30 |
+| ZIP→county validation file not staged | 245 text-vs-ZIP conflicts can't be told apart from border ZIPs until it is; `geo.geocode` picks it up automatically | BT-07; D30 |
+| Main-form housing site not in housing features | `harmonize.housing` counts Addendum B extra sites only | D32; Sprint 2 |
+| Addendum A / B Employment features not built | Loaders exist (`ingest.h2a`); crop shares and worksite allocation are Sprint 2 work | E2-5, E2-7 |
 | Template example stages still present | `tabular.py`, `geospatial.py`, `forecasting.py`, `pipeline.py` are scaffold demos on synthetic data (`data/interim/samples`) | replaced from Sprint 1 |
 | FSA missing counties | Crawford (26039) never in FSA; Keweenaw (26083) absent 2019+: treated as unobserved (NaN + flag) | D17; `reports/discovery/fsa_mi_year_summary.csv` |
 | FSA "Blank" intended use | Treatment undecided; provisional `_UNSPECIFIED` group | Q9; `docs/handoffs/ask_chat_01.md` |

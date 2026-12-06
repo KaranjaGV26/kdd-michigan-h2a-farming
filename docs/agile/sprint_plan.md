@@ -20,13 +20,13 @@ All validation commands assume the repo root and `PYTHONUTF8=1`. Commands use `u
 
 ---
 
-## Sprint 1: Harmonized H-2A case table and county-year target (E1, E2)
+## Sprint 1: Harmonized H-2A case table and county-year target (E1, E2): DONE 2026-12-06, see `sprint_1_report.md`
 **Branch:** `sprint-1-h2a-harmonize`.
 **Goal.** One MI certified case table FY2016–2025, geocoded, with crop_year, worker-hours and hourly wage, plus the county × crop-year target. Also an addendum profile for the FY2020+ enrichment.
 
 | Task | Story | Output |
 |---|---|---|
-| S1-0 | (if BT-03 done) re-check `notebook_audit.md` cell ranges | audit no longer PROVISIONAL |
+| S1-0 | *skipped: BT-03 not done* (if BT-03 done) re-check `notebook_audit.md` cell ranges | audit no longer PROVISIONAL |
 | S1-1 | E1-1 `ingest/h2a.py` thin loader over `ingest/raw.py` (main, Addendum A, Addendum B Employment + Housing) | loader + tests |
 | S1-2 | E2-1 `harmonize/h2a.py`: canonical table, master rows, MI/certified filters with waterfalls | `data/interim/h2a_cases.parquet`, `reports/harmonize/waterfall_*.csv` |
 | S1-3 | E2-2 `geo/geocode.py` cascade with `geo_method` / `geo_conflict`, checked against the Census ZCTA→county file when BT-07 is staged (`geo_border_zip`, D30) | geo report |
