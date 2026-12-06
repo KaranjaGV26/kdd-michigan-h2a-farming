@@ -18,8 +18,8 @@ import pandas as pd
 
 from ..config import Config, default_config_path, load_config
 from ..geo.county import clean_zip, load_county_dim, name_to_fips, norm_county, zip_to_county_norm
+from ..harmonize.fields import to_date, to_number
 from ..utils.logs import setup_logging
-from .h2a_fields import to_date, to_number
 from .h2a_profile import _crosswalk, build_profiles, load_h2a, upper
 
 log = logging.getLogger(__name__)
