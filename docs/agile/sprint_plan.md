@@ -77,18 +77,25 @@ Tasks:
 
 **DoD:** the model beats persistence or the report says it does not; time splits only.
 
-## Sprint 5: Archetypes and figures (E8-1, E6-1)
+## Sprint 5: FY2026 rerun and incremental report (D47–D49): DONE 2026-12-06, see `sprint_5_report.md`
+Tasks:
+- stage FY2026 H-2A and FSA 2026, extend the window, addenda observed-years rule;
+- FSA snapshot-timing check; OEWS rows vs offers by filing date;
+- rerun pipeline, models, scenarios; notebooks 01–11; H3 descriptive;
+- report builder (sections 1–4 from the outputs).
+
+## Sprint 6: Archetypes and figures (E8-1, E6-1)
 Tasks:
 - clustering with silhouette;
 - archetype profile table;
 - maps (exposure, reliance gap, archetype);
 - trend figures.
 
-## Sprint 6: Delivery (E10)
+## Sprint 7: Delivery (E10)
 Tasks:
 - run-all target;
 - README appendix;
-- report sections (KDD order, limitations);
+- report: add archetypes, figures and map to `report.build`; review;
 - slides (E10-3): last, only after the notebooks are reviewed; white background; every number traced to a notebook cell;
 - final stop report.
 

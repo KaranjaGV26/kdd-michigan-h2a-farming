@@ -1,0 +1,5 @@
+effective_date,end_date,skill_level,oews_file,aca_adjusted,cases_filed,modal_wage_offer,cases_at_rate_share,cases_at_aca_adjusted_share,tested,match
+2025-10-02,2026-08-02,I,13.78,12.46,405,13.78,0.713,0.0,True,True
+2026-08-03,,I,14.45,13.06,10,14.45,0.667,0.0,False,
+2025-10-02,2026-08-02,II,17.47,16.15,187,17.47,0.6,0.0,True,True
+2026-08-03,,II,17.64,16.25,2,17.64,0.5,0.0,False,

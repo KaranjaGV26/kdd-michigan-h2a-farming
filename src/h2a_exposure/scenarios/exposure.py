@@ -97,6 +97,8 @@ def run(config: Config) -> pd.DataFrame:
     rates = inputs.load_rates(inputs.rate_path(config))  # stops here until BT-04 is staged
     check = inputs.check_aewr(rates, cases)
     check.to_csv(rep / "aewr_vs_wage_offers.csv", index=False)
+    oews = inputs.check_oews(rates, cases, config.h2a.skill_ii_min_experience_months)
+    oews.to_csv(rep / "oews_vs_wage_offers.csv", index=False)
     floors = inputs.scenario_rates(rates, config)
     floors.to_csv(rep / "scenario_rates.csv", index=False)
     lab = panel[panel["crop_year"] == year].set_index("county_fips")["nass_hired_labor_expense"]

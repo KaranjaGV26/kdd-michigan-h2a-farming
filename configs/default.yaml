@@ -40,10 +40,10 @@ data:
   min_free_gb: 2.0
   make_read_only: true
   required:
-    # data window ends FY2025 for now (review 2026-12-06); add 2026 back once BT-01 is staged
-    h2a_main: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+    # FY2026 Q4 main file and FSA 2026 (Aug 1 snapshot) staged 2026-12-06 (D47); no FY2026 addenda
+    h2a_main: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
     h2a_addendum_a: [2020, 2021, 2022, 2023, 2024, 2025]
-    fsa_snapshot: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+    fsa_snapshot: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
   required_nass_files:
     - nass_census_county_mi.csv
     - nass_survey_state_mi.csv
@@ -52,7 +52,7 @@ data:
 
 # ── H-2A ──────────────────────────────────────────────────────────────────────
 h2a:
-  fiscal_years: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]   # 10-year window; FY2026 deferred
+  fiscal_years: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]   # FY2026 Q4 added (D47)
   michigan_values: [MI, MICHIGAN]     # compared after strip + upper-case; worksite state only
   certified_substring: CERTIFICATION  # every status containing it (PARTIAL, EXPIRED incl.)
   field_map: field_map.csv            # configs/field_map.csv (approved + proposed rows)
@@ -81,7 +81,7 @@ addenda:
 
 # ── FSA ───────────────────────────────────────────────────────────────────────
 fsa:
-  crop_years: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+  crop_years: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
   sheet: county_data
   michigan_state_code: "26"
   snapshot_check_year: 2019           # every staged snapshot of this year proves cumulativeness
@@ -112,15 +112,15 @@ nass:
     - vegetable_processing_acres
   census_for_crop_years:              # which Census describes which crop years (E4-1)
     2017: [2016, 2021]
-    2022: [2022, 2025]
+    2022: [2022, 2026]
 
 # ── models (Sprint 3+): time-based splits only ─────────────────────────────────
 models:
   target: workers_certified
-  train_end: 2022                     # fit on crop years <= 2022
-  val_year: 2023
-  test_year: 2024                     # crop year 2025 is truncated (FY2026 not loaded): never scored
-  backtest_origins: [2018, 2019, 2020, 2021, 2022, 2023]   # fit <= t, predict t + 1
+  train_end: 2023                     # D47: FY2026 loaded, so crop year 2025 is complete
+  val_year: 2024
+  test_year: 2025                     # crop year 2026 is truncated (FY2027 not loaded): never scored
+  backtest_origins: [2018, 2019, 2020, 2021, 2022, 2023, 2024]   # fit <= t, predict t + 1
   nnls_features:                      # FSA planted acres by crop group (panel columns)
     - fsa_fresh_fruit_acres
     - fsa_processed_fruit_acres
@@ -134,7 +134,7 @@ models:
     census_features: [nass_fruit_nut_sales, nass_vegetable_sales, nass_berry_sales, nass_horticulture_sales, nass_nursery_sales, nass_hired_workers, nass_hired_labor_expense, nass_migrant_workers, nass_cropland_acres, nass_farm_operations]
     gbm: {max_iter: 200, learning_rate: 0.05, max_leaf_nodes: 8, min_samples_leaf: 20, l2_regularization: 1.0}
     tweedie_power: 1.5
-    forecast_origin: 2024             # county forecast for crop year 2025 (truncated: not scored)
+    forecast_origin: 2025             # county forecast for crop year 2026 (truncated: not scored as a test)
     permutation_repeats: 20
     random_state: 0
   gap:                                # S4-2 (D46): crops only, no lagged workers, no labor columns
@@ -187,8 +187,8 @@ scenarios:
 # ── discovery anchors (S0-4/S0-5): a mismatch means the loader behaves differently ─
 discovery:
   anchors:
-    main_rows: {2019: 15877, 2020: 14063, 2021: 16334, 2022: 19088, 2023: 20881, 2024: 22621, 2025: 24526}
-    # deferred with FY2026: main_rows 2026 = 20638, addendum_a_rows 2026 = 65232
+    main_rows: {2019: 15877, 2020: 14063, 2021: 16334, 2022: 19088, 2023: 20881, 2024: 22621, 2025: 24526, 2026: 24259}
+    # 2026 = FY2026 Q4 file as read by the loader on 2026-12-06 (not hand-verified; Q17). No FY2026 addenda.
     addendum_a_rows: {"2020": 30075, "2021": 43291, "2022": 49665, "2023": 58860, "2024": 61622, "2025_old": 67783, "2025_new": 2313}
     fy2019_mi_rows: 273
     fy2019_mi_cases: 271

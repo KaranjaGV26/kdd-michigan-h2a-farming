@@ -83,3 +83,17 @@ fsa_processed_veg_acres,10.7664,2023,origin year only,81
 fsa_nursery_hort_acres,53.593,2023,origin year only,81
 fsa_field_crop_acres,0.0,2023,origin year only,81
 fsa_forage_pasture_acres,0.0,2023,origin year only,81
+fsa_fresh_fruit_acres,227.5635,2024,all years <= origin,732
+fsa_processed_fruit_acres,15.4424,2024,all years <= origin,732
+fsa_fresh_veg_acres,121.7137,2024,all years <= origin,732
+fsa_processed_veg_acres,11.1641,2024,all years <= origin,732
+fsa_nursery_hort_acres,37.3934,2024,all years <= origin,732
+fsa_field_crop_acres,0.0,2024,all years <= origin,732
+fsa_forage_pasture_acres,0.0,2024,all years <= origin,732
+fsa_fresh_fruit_acres,291.8063,2024,origin year only,81
+fsa_processed_fruit_acres,30.5868,2024,origin year only,81
+fsa_fresh_veg_acres,174.6913,2024,origin year only,81
+fsa_processed_veg_acres,15.7669,2024,origin year only,81
+fsa_nursery_hort_acres,87.1773,2024,origin year only,81
+fsa_field_crop_acres,0.0,2024,origin year only,81
+fsa_forage_pasture_acres,0.0,2024,origin year only,81

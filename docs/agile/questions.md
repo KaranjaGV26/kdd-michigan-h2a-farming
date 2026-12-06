@@ -18,16 +18,20 @@ Answer by number. Until an open question is answered, work uses its **default** 
 
 ## Open
 
-**Q16. Reliance-gap headline model** (D46). The two crop-only models agree on rank (Spearman 0.655) and on 5 persistent counties (Emmet, Kalamazoo, Lapeer, Monroe, St Joseph), but differ on Ottawa (NNLS only), Kent and Oceana (GBM only).
+**Q17. FY2026 anchor not hand-verified** (D47). `anchors.main_rows[2026] = 24259` was set from the file as loaded, not from an independent count (the other years were checked against the Sprint 0 profile). `data.verify` therefore only proves the file has not changed since staging.
+- a) **Open the FY2026 xlsx once and confirm the row count (24,259 data rows) and the Michigan worksite count (614); then mark the anchor verified.** **Default:** keep it, flagged PROVISIONAL.
+- b) Accept the load as the anchor.
+
+**Q16. Reliance-gap headline model** (D46). After the FY2026 rerun (complete years 2016–2025) the two crop-only models agree on rank at Spearman 0.636 and on 5 persistent counties (Emmet, Kalamazoo, Kent, Monroe, St Joseph); NNLS alone flags Charlevoix, Oakland, Ottawa; GBM alone Benzie, Branch, Lapeer, Lenawee, Luce, Oceana.
 - a) **nnls_loyo is the headline ranking (matches the plan and the H1 intensities); gbm_loco is the robustness check, and the report names the counties both flag.** **Default.**
 - b) gbm_loco as the headline (uses Census crop sales, so it explains more of each county).
 - c) Average the two ranks.
 
-**Q13. Hand-check of the BT-04 rates** (D43). The file was extracted by code from the official documents, and the AEWR rows agree with the data; the OEWS and minimum-wage rows cannot be checked against the H-2A data.
+**Q13. Hand-check of the BT-04 rates** (D43). The file was extracted by code from the official documents, and the AEWR rows agree with the data, and since the FY2026 rerun the October 2025 OEWS rows do too (modal offer of cases filed under them, D48). The August 2026 OEWS rows (10 and 2 filed cases) and the minimum-wage rows still cannot be checked against the H-2A data.
 - a) **Open `data/external/aewr/sources/` and tick the 7 OEWS / minimum-wage rows against the PDFs and workbook; then replace `auto:rate_sources` with your initials (add a `checked_by` override in the extractor or note it in this file).** **Default:** keep `auto:rate_sources` until then.
 - b) Accept the code extraction as the check.
 
-**Q14. Scenario B/C for H-2A workers with employer housing: base OEWS rates or the housing-adjusted ones?** The rule lets employers pay H-2A workers who get free housing the OEWS rate minus the adjustment (Michigan, from 2026-08-03: Skill I 14.45 − 1.39, Skill II 17.64 − 1.39; values in `aewr_mi.csv`).
+**Q14. Scenario B/C for H-2A workers with employer housing: base OEWS rates or the housing-adjusted ones?** Evidence (D48): of 592 MI certified cases filed under the October 2025 rows, 0 offer the adjusted rate; 71% (Skill I) and 60% (Skill II) offer the base rate. This supports a). The rule lets employers pay H-2A workers who get free housing the OEWS rate minus the adjustment (Michigan, from 2026-08-03: Skill I 14.45 − 1.39, Skill II 17.64 − 1.39; values in `aewr_mi.csv`).
 - a) **Base rates (what U.S. workers must be offered; the current config).** **Default.**
 - b) Adjusted rates for H-2A workers (bigger fall vs A; Skill I would then sit below the Michigan minimum wage, which C lifts).
 - c) Report both (adds B_adj and C_adj).

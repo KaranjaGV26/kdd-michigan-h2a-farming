@@ -105,13 +105,14 @@ unfinished, remove it when fixed.
 
 | Item | Detail | Where |
 |---|---|---|
-| BT-04 rates not hand-checked | `aewr_mi.csv` is extracted by code from 13 official documents; the AEWR rows match the data, the OEWS/minimum-wage rows need a human look | Q13; D43 |
+| BT-04 rates not hand-checked | `aewr_mi.csv` is extracted by code from 13 official documents; the AEWR and October 2025 OEWS rows match the data, the August 2026 OEWS and minimum-wage rows need a human look | Q13; D43; D48 |
 | Scenario B/C use base OEWS rates | The housing-adjusted H-2A rates are in the file but not used | Q14 |
 | Hand-typed rates in config | `h2a.wage_thresholds` (Sprint 0): all 8 values equal the official documents (D44); only notebook 02 uses one. Removal awaits Q15 | D44; Q15 |
-| Hurdle models do not beat persistence | Best on validation is delta_gbm 47.5 vs persistence 29.2; on test hurdle_gbm 31.1 vs 28.5. The county forecast is persistence | D45; notebook 10 |
-| Reliance-gap sign test is optimistic | It treats the 9 years as independent; use `persistent_gap` as a screen. Headline model pending | D46; Q16; notebook 11 |
-| NNLS acreage baseline | Worse than persistence (test MAE 97.7 vs 28.5) and under-predicts the total by 29%; it measures intensity (H1), not next year | notebook 08 |
-| FY2026 deferred | Data window ends FY2025 (D26). FY2026 Q3 is on Drive only; crop year 2025 is flagged `h2a_year_truncated` | BT-01 (not blocking); `configs/default.yaml` |
+| Hurdle models do not beat persistence | After the FY2026 rerun: validation 2024 best hurdle_gbm 31.1 vs persistence 28.5; test 2025 best hurdle_gbm 37.2 vs 27.1. The county forecast is persistence | D45; D47; notebook 10 |
+| Reliance-gap sign test is optimistic | It treats the 10 complete years as independent; use `persistent_gap` as a screen. Headline model pending | D46; Q16; notebook 11 |
+| NNLS acreage baseline | Worse than persistence (test 2025 MAE 112.7 vs 27.1) and under-predicts the total by 23%; it measures intensity (H1), not next year | notebook 08 |
+| FY2026 partial inputs | FY2026 main file has no addenda (crop year 2026 addenda features are NaN); crop year 2026 is truncated (FY2027 not loaded); FSA 2026 is the 2026-08-01 snapshot, which understates fresh fruit/veg acres (August/final 0.785–0.993); FY2026 row anchor not hand-verified | D47; Q17; `reports/features/fsa_snapshot_timing.csv` |
+| August 2026 OEWS rows untested against data | Only 10 (Skill I) and 2 (Skill II) MI cases filed after 2026-08-03 | D48; notebook 09 §3b |
 | Record layouts, legacy notebook + outputs not staged | Notebook audit is PROVISIONAL; FSA consolidated-CSV stacking check not run | BT-02, BT-03; `docs/notebook_audit.md` |
 | ZIP→county validation file not staged | 245 text-vs-ZIP conflicts can't be told apart from border ZIPs until it is; `geo.geocode` picks it up automatically | BT-07; D30 |
 | Main-form housing site not in housing features | `harmonize.housing` counts Addendum B extra sites only | D32; Sprint 2 |

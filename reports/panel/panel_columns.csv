@@ -4,67 +4,67 @@ county_key,str,spine (NASS county crosswalk),0.0,
 asd_code,str,spine (NASS county crosswalk),0.0,
 asd_desc,str,spine (NASS county crosswalk),0.0,
 crop_year,int64,key,0.0,0.0
-cases,Int64,US DOL OFLC H-2A (main file),0.0,0.464
-workers_certified,Int64,US DOL OFLC H-2A (main file),0.0,0.464
-workers_requested,Int64,US DOL OFLC H-2A (main file),0.0,0.464
-worker_hours,Float64,US DOL OFLC H-2A (main file),0.464,0.0
+cases,Int64,US DOL OFLC H-2A (main file),0.0,0.451
+workers_certified,Int64,US DOL OFLC H-2A (main file),0.0,0.451
+workers_requested,Int64,US DOL OFLC H-2A (main file),0.0,0.451
+worker_hours,Float64,US DOL OFLC H-2A (main file),0.451,0.0
 worker_hours_missing_cases,Int64,US DOL OFLC H-2A (main file),0.0,0.998
-flag_workers,Int64,US DOL OFLC H-2A (main file),0.647,0.0
-geo_conflict_cases,float64,US DOL OFLC H-2A (main file),0.0,0.861
+flag_workers,Int64,US DOL OFLC H-2A (main file),0.618,0.0
+geo_conflict_cases,float64,US DOL OFLC H-2A (main file),0.0,0.852
 geo_border_zip_cases,float64,US DOL OFLC H-2A (main file),0.0,1.0
-multi_worksite_cases,Int64,US DOL OFLC H-2A (main file),0.0,0.681
-wage_hourly_wmean,float64,US DOL OFLC H-2A (main file),0.464,0.0
-contractor_worker_share,Float64,US DOL OFLC H-2A (main file),0.647,0.399
-h2a_any,int8,US DOL OFLC H-2A (main file),0.0,0.464
-h2a_year_truncated,int8,US DOL OFLC H-2A (main file),0.0,0.9
-addb_housing_sites,float64,US DOL OFLC H-2A Addendum B Housing,0.4,0.314
-addb_housing_cases,float64,US DOL OFLC H-2A Addendum B Housing,0.4,0.314
-addb_housing_units,Int64,US DOL OFLC H-2A Addendum B Housing,0.714,0.0
-addb_housing_occupancy,Int64,US DOL OFLC H-2A Addendum B Housing,0.714,0.0
-addb_observed,int8,US DOL OFLC H-2A Addendum B Housing,0.0,0.4
-addb_extra_worksites,float64,US DOL OFLC H-2A Addenda A and B Employment,0.4,0.154
-addb_cases_with_extra_worksite,float64,US DOL OFLC H-2A Addenda A and B Employment,0.4,0.154
-workers_allocated,Float64,US DOL OFLC H-2A Addenda A and B Employment,0.4,0.229
-adda_nursery_hort_share,Float64,US DOL OFLC H-2A Addenda A and B Employment,0.775,0.765
-adda_fruit_share,Float64,US DOL OFLC H-2A Addenda A and B Employment,0.775,0.444
-adda_veg_share,Float64,US DOL OFLC H-2A Addenda A and B Employment,0.775,0.369
-adda_field_share,Float64,US DOL OFLC H-2A Addenda A and B Employment,0.775,0.941
-adda_unmatched_share,Float64,US DOL OFLC H-2A Addenda A and B Employment,0.775,0.278
-adda_case_coverage,float64,US DOL OFLC H-2A Addenda A and B Employment,0.648,0.127
-addenda_observed,int8,US DOL OFLC H-2A Addenda A and B Employment,0.0,0.4
-fsa_fresh_fruit_acres,float64,USDA FSA crop acreage,0.02,0.269
-fsa_processed_fruit_acres,float64,USDA FSA crop acreage,0.02,0.701
-fsa_fruit_unspecified_acres,float64,USDA FSA crop acreage,0.02,0.98
-fsa_fresh_veg_acres,float64,USDA FSA crop acreage,0.02,0.136
-fsa_processed_veg_acres,float64,USDA FSA crop acreage,0.02,0.472
-fsa_veg_unspecified_acres,float64,USDA FSA crop acreage,0.02,0.869
-fsa_nursery_hort_acres,float64,USDA FSA crop acreage,0.02,0.34
-fsa_field_crop_acres,float64,USDA FSA crop acreage,0.02,0.008
-fsa_forage_pasture_acres,float64,USDA FSA crop acreage,0.02,0.002
-fsa_other_acres,float64,USDA FSA crop acreage,0.02,0.036
-fsa_missing_county,int8,USDA FSA crop acreage,0.0,0.98
-fsa_fruit_acres,float64,USDA FSA crop acreage,0.02,0.263
-fsa_veg_acres,float64,USDA FSA crop acreage,0.02,0.127
-fsa_fruit_veg_acres,float64,USDA FSA crop acreage,0.02,0.095
-fsa_total_acres,float64,USDA FSA crop acreage,0.02,0.0
-fsa_fruit_veg_share,float64,USDA FSA crop acreage,0.02,0.095
+multi_worksite_cases,Int64,US DOL OFLC H-2A (main file),0.0,0.655
+wage_hourly_wmean,float64,US DOL OFLC H-2A (main file),0.452,0.0
+contractor_worker_share,Float64,US DOL OFLC H-2A (main file),0.618,0.407
+h2a_any,int8,US DOL OFLC H-2A (main file),0.0,0.451
+h2a_year_truncated,int8,US DOL OFLC H-2A (main file),0.0,0.909
+addb_housing_sites,float64,US DOL OFLC H-2A Addendum B Housing,0.455,0.286
+addb_housing_cases,float64,US DOL OFLC H-2A Addendum B Housing,0.455,0.286
+addb_housing_units,Int64,US DOL OFLC H-2A Addendum B Housing,0.74,0.0
+addb_housing_occupancy,Int64,US DOL OFLC H-2A Addendum B Housing,0.74,0.0
+addb_observed,int8,US DOL OFLC H-2A Addendum B Housing,0.0,0.455
+addb_extra_worksites,float64,US DOL OFLC H-2A Addenda A and B Employment,0.455,0.14
+addb_cases_with_extra_worksite,float64,US DOL OFLC H-2A Addenda A and B Employment,0.455,0.14
+workers_allocated,Float64,US DOL OFLC H-2A Addenda A and B Employment,0.455,0.229
+adda_nursery_hort_share,Float64,US DOL OFLC H-2A Addenda A and B Employment,0.795,0.765
+adda_fruit_share,Float64,US DOL OFLC H-2A Addenda A and B Employment,0.795,0.444
+adda_veg_share,Float64,US DOL OFLC H-2A Addenda A and B Employment,0.795,0.369
+adda_field_share,Float64,US DOL OFLC H-2A Addenda A and B Employment,0.795,0.941
+adda_unmatched_share,Float64,US DOL OFLC H-2A Addenda A and B Employment,0.795,0.278
+adda_case_coverage,float64,US DOL OFLC H-2A Addenda A and B Employment,0.68,0.115
+addenda_observed,int8,US DOL OFLC H-2A Addenda A and B Employment,0.0,0.455
+fsa_fresh_fruit_acres,float64,USDA FSA crop acreage,0.021,0.265
+fsa_processed_fruit_acres,float64,USDA FSA crop acreage,0.021,0.7
+fsa_fruit_unspecified_acres,float64,USDA FSA crop acreage,0.021,0.979
+fsa_fresh_veg_acres,float64,USDA FSA crop acreage,0.021,0.134
+fsa_processed_veg_acres,float64,USDA FSA crop acreage,0.021,0.473
+fsa_veg_unspecified_acres,float64,USDA FSA crop acreage,0.021,0.878
+fsa_nursery_hort_acres,float64,USDA FSA crop acreage,0.021,0.336
+fsa_field_crop_acres,float64,USDA FSA crop acreage,0.021,0.009
+fsa_forage_pasture_acres,float64,USDA FSA crop acreage,0.021,0.002
+fsa_other_acres,float64,USDA FSA crop acreage,0.021,0.043
+fsa_missing_county,int8,USDA FSA crop acreage,0.0,0.979
+fsa_fruit_acres,float64,USDA FSA crop acreage,0.021,0.258
+fsa_veg_acres,float64,USDA FSA crop acreage,0.021,0.125
+fsa_fruit_veg_acres,float64,USDA FSA crop acreage,0.021,0.094
+fsa_total_acres,float64,USDA FSA crop acreage,0.021,0.0
+fsa_fruit_veg_share,float64,USDA FSA crop acreage,0.021,0.094
 nass_census_year,int64,USDA NASS Census of Agriculture,0.0,0.0
-nass_ag_sales_total,float64,USDA NASS Census of Agriculture,0.01,0.0
+nass_ag_sales_total,float64,USDA NASS Census of Agriculture,0.011,0.0
 nass_berry_sales,float64,USDA NASS Census of Agriculture,0.349,0.0
-nass_contract_labor_expense,float64,USDA NASS Census of Agriculture,0.123,0.0
+nass_contract_labor_expense,float64,USDA NASS Census of Agriculture,0.122,0.0
 nass_cropland_acres,float64,USDA NASS Census of Agriculture,0.0,0.0
 nass_farm_operations,float64,USDA NASS Census of Agriculture,0.0,0.0
-nass_fruit_nut_sales,float64,USDA NASS Census of Agriculture,0.236,0.0
-nass_hired_labor_expense,float64,USDA NASS Census of Agriculture,0.046,0.0
-nass_hired_workers,float64,USDA NASS Census of Agriculture,0.034,0.0
-nass_hired_workers_lt150d,float64,USDA NASS Census of Agriculture,0.101,0.0
+nass_fruit_nut_sales,float64,USDA NASS Census of Agriculture,0.232,0.0
+nass_hired_labor_expense,float64,USDA NASS Census of Agriculture,0.047,0.0
+nass_hired_workers,float64,USDA NASS Census of Agriculture,0.032,0.0
+nass_hired_workers_lt150d,float64,USDA NASS Census of Agriculture,0.099,0.0
 nass_horticulture_sales,float64,USDA NASS Census of Agriculture,0.217,0.0
-nass_migrant_workers,float64,USDA NASS Census of Agriculture,0.504,0.0
-nass_nursery_sales,float64,USDA NASS Census of Agriculture,0.672,0.0
+nass_migrant_workers,float64,USDA NASS Census of Agriculture,0.495,0.0
+nass_nursery_sales,float64,USDA NASS Census of Agriculture,0.67,0.0
 nass_operating_expense,float64,USDA NASS Census of Agriculture,0.0,0.0
-nass_vegetable_fresh_acres,float64,USDA NASS Census of Agriculture,0.395,0.0
-nass_vegetable_processing_acres,float64,USDA NASS Census of Agriculture,0.523,0.0
-nass_vegetable_sales,float64,USDA NASS Census of Agriculture,0.188,0.0
+nass_vegetable_fresh_acres,float64,USDA NASS Census of Agriculture,0.4,0.0
+nass_vegetable_processing_acres,float64,USDA NASS Census of Agriculture,0.533,0.0
+nass_vegetable_sales,float64,USDA NASS Census of Agriculture,0.194,0.0
 nass_ag_sales_total_flag,string,USDA NASS Census of Agriculture,0.0,
 nass_berry_sales_flag,string,USDA NASS Census of Agriculture,0.0,
 nass_contract_labor_expense_flag,string,USDA NASS Census of Agriculture,0.0,
