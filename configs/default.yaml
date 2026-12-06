@@ -67,6 +67,11 @@ h2a:
     skill_ii_base_aug2026: 17.64
   skill_ii_min_experience_months: 3
 
+# ── worksite geocoding (S1-3, D30) ───────────────────────────────────────────
+geo:
+  precedence: county_text             # PROVISIONAL (Q5): county text wins, ZIP is the fallback
+  zcta_county_file: zip_county/tab20_zcta520_county20_natl.txt   # under paths.external (BT-07); optional
+
 # ── FSA ───────────────────────────────────────────────────────────────────────
 fsa:
   crop_years: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]

@@ -1,0 +1,3 @@
+waterfall,step,rows_in,removed,rows_out,reason
+h2a_mi_cases_geo,cases,3515,0,3515,geocoding never drops rows
+h2a_mi_cases_geo,resolved to a county,3515,0,3515,"no county text, ZIP or unique city"
