@@ -1,0 +1,24 @@
+file_label,kind,fiscal_year,form,file,sheet,all_sheets,header_row,rows,columns,empty_rows_dropped,engine
+main_FY2016,h2a_main,2016,updated,H-2A_Disclosure_Data_FY16_updated.xlsx,H-2A_FY2016,H-2A_FY2016 | Pivot Table 1,0,11597,59,0,calamine
+main_FY2017,h2a_main,2017,,H-2A_Disclosure_Data_FY17.xlsx,H-2A_FY2017,H-2A_FY2017,0,12930,62,0,calamine
+main_FY2018,h2a_main,2018,eoy,H-2A_Disclosure_Data_FY2018_EOY.xlsx,H-2A_FY2018,H-2A_FY2018,0,14452,62,0,calamine
+main_FY2019,h2a_main,2019,,H-2A_Disclosure_Data_FY2019.xlsx,H-2A_FY2019Q4,H-2A_FY2019Q4,0,15877,62,0,calamine
+main_FY2020,h2a_main,2020,,H-2A_Disclosure_Data_FY2020.xlsx,H-2A_FY2020Q4,H-2A_FY2020Q4,0,14063,138,0,calamine
+main_FY2021,h2a_main,2021,,H-2A_Disclosure_Data_FY2021.xlsx,H-2A_Disclosure_FY2021Q4,H-2A_Disclosure_FY2021Q4,0,16334,139,0,calamine
+main_FY2022,h2a_main,2022,,H-2A_Disclosure_Data_FY2022_Q4.xlsx,H-2A_Disclosure_Data_FY2022_Q4,H-2A_Disclosure_Data_FY2022_Q4,0,19088,139,0,calamine
+main_FY2023,h2a_main,2023,,H-2A_Disclosure_Data_FY2023_Q4.xlsx,H-2A_Disclsosure_Data_FY2023_Q4,H-2A_Disclsosure_Data_FY2023_Q4,0,20881,139,0,calamine
+main_FY2024,h2a_main,2024,,H-2A_Disclosure_Data_FY2024_Q4.xlsx,H-2A_Disclosure_FY2024_Q4,H-2A_Disclosure_FY2024_Q4,0,22621,154,0,calamine
+main_FY2025,h2a_main,2025,,H-2A_Disclosure_Data_FY2025_Q4.xlsx,H-2A_Disclosure_Data_FY2025_Q4,H-2A_Disclosure_Data_FY2025_Q4,0,24526,156,0,calamine
+adda_FY2020,h2a_addendum_a,2020,,H-2A_FY2020_AddendumA.xlsx,H-2A_FY2020_Q4_AddendumA,H-2A_FY2020_Q4_AddendumA,0,30075,7,0,calamine
+adda_FY2021,h2a_addendum_a,2021,,H-2A_Addendum_A_FY2021.xlsx,H-2A_Addendum_A_FY2021Q4,H-2A_Addendum_A_FY2021Q4,0,43291,7,0,calamine
+adda_FY2022,h2a_addendum_a,2022,,H-2A_Addendum_A_Disclosure_Data_FY2022_Q4.xlsx,H-2A_Addendum_A_FY2022_Q4,H-2A_Addendum_A_FY2022_Q4,0,49665,7,0,calamine
+adda_FY2023,h2a_addendum_a,2023,,H-2A_Addendum_A_Disclosure_Data_FY2023_Q4.xlsx,H-2A_Addendum_A_Disclosure_Data,H-2A_Addendum_A_Disclosure_Data,0,58860,7,0,calamine
+adda_FY2024,h2a_addendum_a,2024,,H-2A_Addendum_A_Disclosure_Data_FY2024_Q4.xlsx,H-2A_Disclosure_Add_A_v2,H-2A_Disclosure_Add_A_v2,0,61622,7,0,calamine
+adda_FY2025_new,h2a_addendum_a,2025,new,H-2A_Addendum_A_FY2025_Q4_New_Form.xlsx,H2A_Add_A_FY2025_Q4_New,H2A_Add_A_FY2025_Q4_New,0,2313,8,0,calamine
+adda_FY2025_old,h2a_addendum_a,2025,old,H-2A_Addendum_A_FY2025_Q4_old_form.xlsx,H2A_Add_A_FY2025_Q4_Old,H2A_Add_A_FY2025_Q4_Old,0,67783,7,0,calamine
+addb_emp_FY2020,h2a_addendum_b_employment,2020,,H-2A_FY2020_AddendumB_Employment.xlsx,H-2A_FY2020Q4_Addend_Employment,H-2A_FY2020Q4_Addend_Employment,0,83095,12,0,calamine
+addb_emp_FY2021,h2a_addendum_b_employment,2021,,H-2A_Addendum_B_Employment_FY2021.xlsx,H-2A_FY2021Q4_Add_B_Employment,H-2A_FY2021Q4_Add_B_Employment,0,123373,12,0,calamine
+addb_emp_FY2022,h2a_addendum_b_employment,2022,,H-2A_Addendum_B_Employment_Record_FY2022_Q4.xlsx,H-2A_Add_B_Employment_FY2022_Q4,H-2A_Add_B_Employment_FY2022_Q4,0,156114,12,0,calamine
+addb_emp_FY2023,h2a_addendum_b_employment,2023,,H-2A_Addendum_B_Employment_Record_FY2023_Q4.xlsx,H-2A_Addendum_B_Employment_Reco,H-2A_Addendum_B_Employment_Reco,0,180362,12,0,calamine
+addb_emp_FY2024,h2a_addendum_b_employment,2024,,H-2A_Addendum_B_Employment_Record_FY2024_Q4.xlsx,H-2A_Disclosure_Add_B_Employ_v2,H-2A_Disclosure_Add_B_Employ_v2,0,216444,12,0,calamine
+addb_emp_FY2025,h2a_addendum_b_employment,2025,,H-2A_Addendum_B_Employ_FY2025_Q4.xlsx,H-2A_Add_B_Employ_FY2025_Q4,H-2A_Add_B_Employ_FY2025_Q4,0,240094,13,0,calamine

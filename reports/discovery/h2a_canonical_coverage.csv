@@ -1,0 +1,441 @@
+canonical_field,fiscal_year,raw_columns_used,null_rate_all,null_rate_mi_certified
+case_number,2016,CASE_NUMBER,0.0,0.0
+case_status,2016,CASE_STATUS,0.0,0.0
+decision_date,2016,DECISION_DATE,0.0,0.0
+received_date,2016,CASE_RECEIVED_DATE,0.0,0.0
+employment_start_date,2016,REQUESTED_START_DATE_OF_NEED,0.0001,0.0
+employment_end_date,2016,REQUESTED_END_DATE_OF_NEED,0.0003,0.0
+employer_name,2016,EMPLOYER_NAME,0.0,0.0
+employer_state,2016,EMPLOYER_STATE,0.0014,0.0
+worksite_state,2016,WORKSITE_STATE,0.0004,0.0
+worksite_county,2016,NOT AVAILABLE,1.0,1.0
+worksite_city,2016,WORKSITE_CITY,0.0006,0.0
+worksite_postal_code,2016,WORKSITE_POSTAL_CODE,0.0009,0.0
+n_worksite_records,2016,NOT AVAILABLE,1.0,1.0
+workers_requested,2016,NBR_WORKERS_REQUESTED,0.0012,0.0
+workers_needed,2016,NOT AVAILABLE,1.0,1.0
+workers_certified,2016,NBR_WORKERS_CERTIFIED,0.0012,0.0
+job_title,2016,JOB_TITLE,0.0003,0.0
+primary_crop_text,2016,PRIMARY_CROP,0.0,0.0
+soc_code,2016,SOC_CODE,0.0009,0.0
+soc_title,2016,SOC_TITLE,0.0009,0.0
+basic_wage_rate,2016,BASIC_RATE_OF_PAY,0.0003,0.0
+basic_wage_unit,2016,BASIC_UNIT_OF_PAY,0.0001,0.0
+piece_rate_offer,2016,NOT AVAILABLE,1.0,1.0
+master_sub_indicator,2016,PRIMARY/SUB,0.0,0.0
+joint_employer_flag,2016,NOT AVAILABLE,1.0,1.0
+labor_contractor_flag,2016,NOT AVAILABLE,1.0,1.0
+association_status,2016,ORGANIZATION_FLAG,0.2514,0.0
+n_addendum_a_records,2016,NOT AVAILABLE,1.0,1.0
+job_order_number,2016,NOT AVAILABLE,1.0,1.0
+swa_job_id,2016,JOB_IDNUMBER,0.0392,0.012
+weekly_hours,2016,BASIC_NUMBER_OF_HOURS,0.0008,0.0
+experience_months,2016,EMP_EXP_NUM_MONTHS,0.2139,0.0843
+experience_required_flag,2016,EMP_EXPERIENCE_REQD,0.0002,0.0
+employment_begin_date,2016,NOT AVAILABLE,1.0,1.0
+employment_finish_date,2016,NOT AVAILABLE,1.0,1.0
+employer_application_type,2016,NOT AVAILABLE,1.0,1.0
+naics_code,2016,NAIC_CODE,0.8488,0.8434
+full_time_flag,2016,FULL_TIME_POSITION,0.0003,0.0
+other_worksite_text,2016,OTHER_WORKSITE_LOCATION,0.0005,0.0
+worksite_address,2016,NOT AVAILABLE,1.0,1.0
+housing_county,2016,NOT AVAILABLE,1.0,1.0
+housing_type,2016,NOT AVAILABLE,1.0,1.0
+housing_units,2016,NOT AVAILABLE,1.0,1.0
+housing_occupancy,2016,NOT AVAILABLE,1.0,1.0
+case_number,2017,CASE_NUMBER,0.0,0.0
+case_status,2017,CASE_STATUS,0.0,0.0
+decision_date,2017,DECISION_DATE,0.0,0.0
+received_date,2017,CASE_RECEIVED_DATE,0.0,0.0
+employment_start_date,2017,REQUESTED_START_DATE_OF_NEED,0.0023,0.0
+employment_end_date,2017,REQUESTED_END_DATE_OF_NEED,0.0025,0.0
+employer_name,2017,EMPLOYER_NAME,0.0,0.0
+employer_state,2017,EMPLOYER_STATE,0.0029,0.0
+worksite_state,2017,WORKSITE_STATE,0.0002,0.0
+worksite_county,2017,WORKSITE_COUNTY,0.0002,0.0
+worksite_city,2017,WORKSITE_CITY,0.0005,0.0
+worksite_postal_code,2017,WORKSITE_POSTAL_CODE,0.0004,0.0
+n_worksite_records,2017,NOT AVAILABLE,1.0,1.0
+workers_requested,2017,NBR_WORKERS_REQUESTED,0.0043,0.0
+workers_needed,2017,NOT AVAILABLE,1.0,1.0
+workers_certified,2017,NBR_WORKERS_CERTIFIED,0.0043,0.0
+job_title,2017,JOB_TITLE,0.0002,0.0
+primary_crop_text,2017,PRIMARY_CROP,0.0,0.0
+soc_code,2017,SOC_CODE,0.0004,0.0
+soc_title,2017,SOC_TITLE,0.0004,0.0
+basic_wage_rate,2017,BASIC_RATE_OF_PAY,0.0001,0.0
+basic_wage_unit,2017,BASIC_UNIT_OF_PAY,0.0019,0.0
+piece_rate_offer,2017,NOT AVAILABLE,1.0,1.0
+master_sub_indicator,2017,PRIMARY/SUB,0.0,0.0
+joint_employer_flag,2017,NOT AVAILABLE,1.0,1.0
+labor_contractor_flag,2017,NOT AVAILABLE,1.0,1.0
+association_status,2017,ORGANIZATION_FLAG,0.2193,0.0
+n_addendum_a_records,2017,NOT AVAILABLE,1.0,1.0
+job_order_number,2017,NOT AVAILABLE,1.0,1.0
+swa_job_id,2017,JOB_IDNUMBER,0.0061,0.0
+weekly_hours,2017,BASIC_NUMBER_OF_HOURS,0.0005,0.0
+experience_months,2017,EMP_EXP_NUM_MONTHS,0.1761,0.0878
+experience_required_flag,2017,EMP_EXPERIENCE_REQD,0.0005,0.0
+employment_begin_date,2017,NOT AVAILABLE,1.0,1.0
+employment_finish_date,2017,NOT AVAILABLE,1.0,1.0
+employer_application_type,2017,NOT AVAILABLE,1.0,1.0
+naics_code,2017,NAICS_CODE,0.221,0.0
+full_time_flag,2017,FULL_TIME_POSITION,0.0002,0.0
+other_worksite_text,2017,OTHER_WORKSITE_LOCATION,0.0003,0.0
+worksite_address,2017,NOT AVAILABLE,1.0,1.0
+housing_county,2017,NOT AVAILABLE,1.0,1.0
+housing_type,2017,NOT AVAILABLE,1.0,1.0
+housing_units,2017,NOT AVAILABLE,1.0,1.0
+housing_occupancy,2017,NOT AVAILABLE,1.0,1.0
+case_number,2018,CASE_NO,0.0,0.0
+case_status,2018,CASE_STATUS,0.0,0.0
+decision_date,2018,DECISION_DATE,0.0,0.0
+received_date,2018,CASE_RECEIVED_DATE,0.0,0.0
+employment_start_date,2018,REQUESTED_START_DATE_OF_NEED,0.0003,0.0
+employment_end_date,2018,REQUESTED_END_DATE_OF_NEED,0.0003,0.0
+employer_name,2018,EMPLOYER_NAME,0.0,0.0
+employer_state,2018,EMPLOYER_STATE,0.0022,0.0
+worksite_state,2018,WORKSITE_STATE,0.0003,0.0
+worksite_county,2018,WORKSITE_COUNTY,0.001,0.0
+worksite_city,2018,WORKSITE_CITY,0.0003,0.0
+worksite_postal_code,2018,WORKSITE_POSTAL_CODE,0.0004,0.0
+n_worksite_records,2018,NOT AVAILABLE,1.0,1.0
+workers_requested,2018,NBR_WORKERS_REQUESTED,0.0019,0.0
+workers_needed,2018,NOT AVAILABLE,1.0,1.0
+workers_certified,2018,NBR_WORKERS_CERTIFIED,0.0019,0.0
+job_title,2018,JOB_TITLE,0.0004,0.0
+primary_crop_text,2018,PRIMARY_CROP,0.0,0.0
+soc_code,2018,SOC_CODE,0.0005,0.0
+soc_title,2018,SOC_TITLE,0.0005,0.0
+basic_wage_rate,2018,BASIC_RATE_OF_PAY,0.0002,0.0
+basic_wage_unit,2018,BASIC_UNIT_OF_PAY,0.0005,0.0046
+piece_rate_offer,2018,NOT AVAILABLE,1.0,1.0
+master_sub_indicator,2018,PRIMARY_SUB,0.0,0.0
+joint_employer_flag,2018,NOT AVAILABLE,1.0,1.0
+labor_contractor_flag,2018,NOT AVAILABLE,1.0,1.0
+association_status,2018,ORGANIZATION_FLAG,0.1908,0.0
+n_addendum_a_records,2018,NOT AVAILABLE,1.0,1.0
+job_order_number,2018,NOT AVAILABLE,1.0,1.0
+swa_job_id,2018,JOB_IDNUMBER,0.0075,0.0
+weekly_hours,2018,BASIC_NUMBER_OF_HOURS,0.0086,0.0
+experience_months,2018,EMP_EXP_NUM_MONTHS,0.1719,0.0734
+experience_required_flag,2018,EMP_EXPERIENCE_REQD,0.0003,0.0
+employment_begin_date,2018,NOT AVAILABLE,1.0,1.0
+employment_finish_date,2018,NOT AVAILABLE,1.0,1.0
+employer_application_type,2018,NOT AVAILABLE,1.0,1.0
+naics_code,2018,NAICS_CODE,0.1946,0.0092
+full_time_flag,2018,FULL_TIME,0.0001,0.0
+other_worksite_text,2018,OTHER_WORKSITE_LOCATION,0.0004,0.0
+worksite_address,2018,NOT AVAILABLE,1.0,1.0
+housing_county,2018,NOT AVAILABLE,1.0,1.0
+housing_type,2018,NOT AVAILABLE,1.0,1.0
+housing_units,2018,NOT AVAILABLE,1.0,1.0
+housing_occupancy,2018,NOT AVAILABLE,1.0,1.0
+case_number,2019,CASE_NUMBER,0.0,0.0
+case_status,2019,CASE_STATUS,0.0,0.0
+decision_date,2019,DECISION_DATE,0.0,0.0
+received_date,2019,CASE_RECEIVED_DATE,0.0,0.0
+employment_start_date,2019,REQUESTED_START_DATE_OF_NEED,0.0009,0.0
+employment_end_date,2019,REQUESTED_END_DATE_OF_NEED,0.001,0.0
+employer_name,2019,EMPLOYER_NAME,0.0003,0.0
+employer_state,2019,EMPLOYER_STATE,0.0047,0.0
+worksite_state,2019,WORKSITE_STATE,0.0003,0.0
+worksite_county,2019,WORKSITE_COUNTY,0.0008,0.0
+worksite_city,2019,WORKSITE_CITY,0.0001,0.0
+worksite_postal_code,2019,WORKSITE_POSTAL_CODE,0.0002,0.0
+n_worksite_records,2019,NOT AVAILABLE,1.0,1.0
+workers_requested,2019,NBR_WORKERS_REQUESTED,0.0011,0.0
+workers_needed,2019,NOT AVAILABLE,1.0,1.0
+workers_certified,2019,NBR_WORKERS_CERTIFIED,0.0011,0.0
+job_title,2019,JOB_TITLE,0.0002,0.0
+primary_crop_text,2019,PRIMARY_CROP,0.0,0.0
+soc_code,2019,SOC_CODE,0.0004,0.0
+soc_title,2019,SOC_TITLE,0.0004,0.0
+basic_wage_rate,2019,BASIC_RATE_OF_PAY,0.0002,0.0
+basic_wage_unit,2019,BASIC_UNIT_OF_PAY,0.0001,0.0
+piece_rate_offer,2019,NOT AVAILABLE,1.0,1.0
+master_sub_indicator,2019,PRMARY/SUB,0.0,0.0
+joint_employer_flag,2019,NOT AVAILABLE,1.0,1.0
+labor_contractor_flag,2019,NOT AVAILABLE,1.0,1.0
+association_status,2019,ORGANIZATION_FLAG,0.1753,0.0
+n_addendum_a_records,2019,NOT AVAILABLE,1.0,1.0
+job_order_number,2019,NOT AVAILABLE,1.0,1.0
+swa_job_id,2019,JOB_IDNUMBER,0.0064,0.0
+weekly_hours,2019,BASIC_NUMBER_OF_HOURS,0.0174,0.0
+experience_months,2019,EMP_EXP_NUM_MONTHS,0.1592,0.0462
+experience_required_flag,2019,EMP_EXPERIENCE_REQD,0.0004,0.0
+employment_begin_date,2019,NOT AVAILABLE,1.0,1.0
+employment_finish_date,2019,NOT AVAILABLE,1.0,1.0
+employer_application_type,2019,NOT AVAILABLE,1.0,1.0
+naics_code,2019,NAICS_CODE,0.1766,0.0
+full_time_flag,2019,FULL_TIME_POSITION,0.0004,0.0
+other_worksite_text,2019,OTHER_WORKSITE_LOCATION,0.0004,0.0
+worksite_address,2019,NOT AVAILABLE,1.0,1.0
+housing_county,2019,NOT AVAILABLE,1.0,1.0
+housing_type,2019,NOT AVAILABLE,1.0,1.0
+housing_units,2019,NOT AVAILABLE,1.0,1.0
+housing_occupancy,2019,NOT AVAILABLE,1.0,1.0
+case_number,2020,CASE_NUMBER,0.0,0.0
+case_status,2020,CASE_STATUS,0.0,0.0
+decision_date,2020,DECISION_DATE,0.0,0.0
+received_date,2020,RECEIVED_DATE,0.0,0.0
+employment_start_date,2020,REQUESTED_BEGIN_DATE,0.0,0.0
+employment_end_date,2020,REQUESTED_END_DATE,0.0,0.0
+employer_name,2020,EMPLOYER_NAME,0.0,0.0
+employer_state,2020,EMPLOYER_STATE,0.0011,0.0
+worksite_state,2020,WORKSITE_STATE,0.0,0.0
+worksite_county,2020,WORKSITE_COUNTY,0.0,0.0
+worksite_city,2020,WORKSITE_CITY,0.0,0.0
+worksite_postal_code,2020,WORKSITE_POSTAL_CODE,0.0,0.0
+n_worksite_records,2020,TOTAL_WORKSITE_RECORDS,0.0444,0.0034
+workers_requested,2020,TOTAL_WORKERS_H2A_REQUESTED,0.0,0.0
+workers_needed,2020,TOTAL_WORKERS_NEEDED,0.0444,0.0034
+workers_certified,2020,TOTAL_WORKERS_H2A_CERTIFIED,0.0348,0.0
+job_title,2020,JOB_TITLE,0.0,0.0
+primary_crop_text,2020,NOT AVAILABLE,1.0,1.0
+soc_code,2020,SOC_CODE,0.0,0.0
+soc_title,2020,SOC_TITLE,0.0,0.0
+basic_wage_rate,2020,WAGE_OFFER,0.0,0.0
+basic_wage_unit,2020,PER,0.0,0.0
+piece_rate_offer,2020,PIECE_RATE_OFFER | PIECE_RATE_UNIT,0.607,0.5777
+master_sub_indicator,2020,NOT AVAILABLE,1.0,1.0
+joint_employer_flag,2020,JOINT_EMPLOYER_APPENDIX_A_ATTACHED,0.0449,0.0034
+labor_contractor_flag,2020,H2A_LABOR_CONTRACTOR,0.0444,0.0034
+association_status,2020,NOT AVAILABLE,1.0,1.0
+n_addendum_a_records,2020,TOTAL_ADDENDUM_A_RECORDS,0.0444,0.0034
+job_order_number,2020,JOB_ORDER_NUMBER,0.0444,0.0034
+swa_job_id,2020,NOT AVAILABLE,1.0,1.0
+weekly_hours,2020,ANTICIPATED_NUMBER_OF_HOURS,0.0706,0.0
+experience_months,2020,WORK_EXPERIENCE_MONTHS,0.0098,0.0
+experience_required_flag,2020,NOT AVAILABLE,1.0,1.0
+employment_begin_date,2020,EMPLOYMENT_BEGIN_DATE,0.0,0.0
+employment_finish_date,2020,EMPLOYMENT_END_DATE,0.0,0.0
+employer_application_type,2020,TYPE_OF_EMPLOYER_APPLICATION,0.0,0.0
+naics_code,2020,NAICS_CODE,0.0001,0.0
+full_time_flag,2020,NOT AVAILABLE,1.0,1.0
+other_worksite_text,2020,NOT AVAILABLE,1.0,1.0
+worksite_address,2020,WORKSITE_ADDRESS,0.0001,0.0
+housing_county,2020,HOUSING_COUNTY,0.0444,0.0034
+housing_type,2020,TYPE_OF_HOUSING,0.0444,0.0034
+housing_units,2020,TOTAL_UNITS,0.0444,0.0034
+housing_occupancy,2020,TOTAL_OCCUPANCY,0.0444,0.0034
+case_number,2021,CASE_NUMBER,0.0,0.0
+case_status,2021,CASE_STATUS,0.0,0.0
+decision_date,2021,DECISION_DATE,0.0,0.0
+received_date,2021,RECEIVED_DATE,0.0,0.0
+employment_start_date,2021,REQUESTED_BEGIN_DATE,0.0,0.0
+employment_end_date,2021,REQUESTED_END_DATE,0.0,0.0
+employer_name,2021,EMPLOYER_NAME,0.0,0.0
+employer_state,2021,EMPLOYER_STATE,0.001,0.0
+worksite_state,2021,WORKSITE_STATE,0.0,0.0
+worksite_county,2021,WORKSITE_COUNTY,0.0,0.0
+worksite_city,2021,WORKSITE_CITY,0.0,0.0
+worksite_postal_code,2021,WORKSITE_POSTAL_CODE,0.0,0.0
+n_worksite_records,2021,TOTAL_WORKSITES_RECORDS,0.0,0.0
+workers_requested,2021,TOTAL_WORKERS_H2A_REQUESTED,0.0,0.0
+workers_needed,2021,TOTAL_WORKERS_NEEDED,0.0,0.0
+workers_certified,2021,TOTAL_WORKERS_H2A_CERTIFIED,0.0438,0.0
+job_title,2021,JOB_TITLE,0.0,0.0
+primary_crop_text,2021,NOT AVAILABLE,1.0,1.0
+soc_code,2021,SOC_CODE,0.0,0.0
+soc_title,2021,SOC_TITLE,0.0,0.0
+basic_wage_rate,2021,WAGE_OFFER,0.0,0.0
+basic_wage_unit,2021,PER,0.0,0.0
+piece_rate_offer,2021,PIECE_RATE_OFFER | PIECE_RATE_UNIT,0.603,0.6356
+master_sub_indicator,2021,NOT AVAILABLE,1.0,1.0
+joint_employer_flag,2021,JNT_EMPLOYER_APPEND_A_ATTACHED,0.0001,0.0
+labor_contractor_flag,2021,H2A_LABOR_CONTRACTOR,0.0,0.0
+association_status,2021,NOT AVAILABLE,1.0,1.0
+n_addendum_a_records,2021,TOTAL_ADDENDUM_A_RECORDS,0.0,0.0
+job_order_number,2021,JOB_ORDER_NUMBER,0.0,0.0
+swa_job_id,2021,NOT AVAILABLE,1.0,1.0
+weekly_hours,2021,ANTICIPATED_NUMBER_OF_HOURS,0.0757,0.0
+experience_months,2021,WORK_EXPERIENCE_MONTHS,0.0,0.0
+experience_required_flag,2021,NOT AVAILABLE,1.0,1.0
+employment_begin_date,2021,EMPLOYMENT_BEGIN_DATE,0.0,0.0
+employment_finish_date,2021,EMPLOYMENT_END_DATE,0.0,0.0
+employer_application_type,2021,TYPE_OF_EMPLOYER_APPLICATION,0.0,0.0
+naics_code,2021,NAICS_CODE,0.0,0.0
+full_time_flag,2021,NOT AVAILABLE,1.0,1.0
+other_worksite_text,2021,NOT AVAILABLE,1.0,1.0
+worksite_address,2021,WORKSITE_ADDRESS,0.0001,0.0
+housing_county,2021,HOUSING_COUNTY,0.0,0.0
+housing_type,2021,TYPE_OF_HOUSING,0.0,0.0
+housing_units,2021,TOTAL_UNITS,0.0,0.0
+housing_occupancy,2021,TOTAL_OCCUPANCY,0.0,0.0
+case_number,2022,CASE_NUMBER,0.0,0.0
+case_status,2022,CASE_STATUS,0.0,0.0
+decision_date,2022,DECISION_DATE,0.0,0.0
+received_date,2022,RECEIVED_DATE,0.0,0.0
+employment_start_date,2022,REQUESTED_BEGIN_DATE,0.0,0.0
+employment_end_date,2022,REQUESTED_END_DATE,0.0,0.0
+employer_name,2022,EMPLOYER_NAME,0.0,0.0
+employer_state,2022,EMPLOYER_STATE,0.0007,0.0
+worksite_state,2022,WORKSITE_STATE,0.0,0.0
+worksite_county,2022,WORKSITE_COUNTY,0.0,0.0
+worksite_city,2022,WORKSITE_CITY,0.0,0.0
+worksite_postal_code,2022,WORKSITE_POSTAL_CODE,0.0,0.0
+n_worksite_records,2022,TOTAL_WORKSITES_RECORDS,0.0,0.0
+workers_requested,2022,TOTAL_WORKERS_H2A_REQUESTED,0.0,0.0
+workers_needed,2022,TOTAL_WORKERS_NEEDED,0.0,0.0
+workers_certified,2022,TOTAL_WORKERS_H2A_CERTIFIED,0.0265,0.0
+job_title,2022,JOB_TITLE,0.0,0.0
+primary_crop_text,2022,NOT AVAILABLE,1.0,1.0
+soc_code,2022,SOC_CODE,0.0,0.0
+soc_title,2022,SOC_TITLE,0.0,0.0
+basic_wage_rate,2022,WAGE_OFFER,0.0,0.0
+basic_wage_unit,2022,PER,0.0,0.0
+piece_rate_offer,2022,PIECE_RATE_OFFER | PIECE_RATE_UNIT,0.6063,0.5548
+master_sub_indicator,2022,NOT AVAILABLE,1.0,1.0
+joint_employer_flag,2022,JOINT_EMPLOYER_APPENDIX_A_ATTACHED,0.0001,0.0
+labor_contractor_flag,2022,H2A_LABOR_CONTRACTOR,0.0,0.0
+association_status,2022,NOT AVAILABLE,1.0,1.0
+n_addendum_a_records,2022,TOTAL_ADDENDUM_A_RECORDS,0.0,0.0
+job_order_number,2022,JOB_ORDER_NUMBER,0.0,0.0
+swa_job_id,2022,NOT AVAILABLE,1.0,1.0
+weekly_hours,2022,ANTICIPATED_NUMBER_OF_HOURS,0.0576,0.0
+experience_months,2022,WORK_EXPERIENCE_MONTHS,0.0,0.0
+experience_required_flag,2022,NOT AVAILABLE,1.0,1.0
+employment_begin_date,2022,EMPLOYMENT_BEGIN_DATE,0.0,0.0
+employment_finish_date,2022,EMPLOYMENT_END_DATE,0.0,0.0
+employer_application_type,2022,TYPE_OF_EMPLOYER_APPLICATION,0.0,0.0
+naics_code,2022,NAICS_CODE,0.0,0.0
+full_time_flag,2022,NOT AVAILABLE,1.0,1.0
+other_worksite_text,2022,NOT AVAILABLE,1.0,1.0
+worksite_address,2022,WORKSITE_ADDRESS,0.0001,0.0
+housing_county,2022,HOUSING_COUNTY,0.0,0.0
+housing_type,2022,TYPE_OF_HOUSING,0.0,0.0
+housing_units,2022,TOTAL_UNITS,0.0,0.0
+housing_occupancy,2022,TOTAL_OCCUPANCY,0.0,0.0
+case_number,2023,CASE_NUMBER,0.0,0.0
+case_status,2023,CASE_STATUS,0.0,0.0
+decision_date,2023,DECISION_DATE,0.0,0.0
+received_date,2023,RECEIVED_DATE,0.0,0.0
+employment_start_date,2023,REQUESTED_BEGIN_DATE,0.0,0.0
+employment_end_date,2023,REQUESTED_END_DATE,0.0,0.0
+employer_name,2023,EMPLOYER_NAME,0.0,0.0
+employer_state,2023,EMPLOYER_STATE,0.0008,0.0
+worksite_state,2023,WORKSITE_STATE,0.0,0.0
+worksite_county,2023,WORKSITE_COUNTY,0.0,0.0
+worksite_city,2023,WORKSITE_CITY,0.0,0.0
+worksite_postal_code,2023,WORKSITE_POSTAL_CODE,0.0,0.0
+n_worksite_records,2023,TOTAL_WORKSITES_RECORDS,0.0,0.0
+workers_requested,2023,TOTAL_WORKERS_H2A_REQUESTED,0.0,0.0
+workers_needed,2023,TOTAL_WORKERS_NEEDED,0.0,0.0
+workers_certified,2023,TOTAL_WORKERS_H2A_CERTIFIED,0.024,0.0
+job_title,2023,JOB_TITLE,0.0,0.0
+primary_crop_text,2023,NOT AVAILABLE,1.0,1.0
+soc_code,2023,SOC_CODE,0.0,0.0
+soc_title,2023,SOC_TITLE,0.0,0.0
+basic_wage_rate,2023,WAGE_OFFER,0.0,0.0
+basic_wage_unit,2023,PER,0.0,0.0
+piece_rate_offer,2023,PIECE_RATE_OFFER | PIECE_RATE_UNIT,0.6391,0.5448
+master_sub_indicator,2023,NOT AVAILABLE,1.0,1.0
+joint_employer_flag,2023,JOINT_EMPLOYER_APPENDIX_A_ATTACHED,0.7987,0.9257
+labor_contractor_flag,2023,H2A_LABOR_CONTRACTOR,0.0,0.0
+association_status,2023,NOT AVAILABLE,1.0,1.0
+n_addendum_a_records,2023,TOTAL_ADDENDUM_A_RECORDS,0.0,0.0
+job_order_number,2023,JOB_ORDER_NUMBER,0.0,0.0
+swa_job_id,2023,NOT AVAILABLE,1.0,1.0
+weekly_hours,2023,ANTICIPATED_NUMBER_OF_HOURS,0.0464,0.0
+experience_months,2023,WORK_EXPERIENCE_MONTHS,0.0,0.0
+experience_required_flag,2023,NOT AVAILABLE,1.0,1.0
+employment_begin_date,2023,EMPLOYMENT_BEGIN_DATE,0.0,0.0
+employment_finish_date,2023,EMPLOYMENT_END_DATE,0.0,0.0
+employer_application_type,2023,TYPE_OF_EMPLOYER_APPLICATION,0.0009,0.0
+naics_code,2023,NAICS_CODE,0.0,0.0
+full_time_flag,2023,NOT AVAILABLE,1.0,1.0
+other_worksite_text,2023,NOT AVAILABLE,1.0,1.0
+worksite_address,2023,WORKSITE_ADDRESS,0.0,0.0
+housing_county,2023,HOUSING_COUNTY,0.0,0.0
+housing_type,2023,TYPE_OF_HOUSING,0.0017,0.0019
+housing_units,2023,TOTAL_UNITS,0.0,0.0
+housing_occupancy,2023,TOTAL_OCCUPANCY,0.0,0.0
+case_number,2024,CASE_NUMBER,0.0,0.0
+case_status,2024,CASE_STATUS,0.0,0.0
+decision_date,2024,DECISION_DATE,0.0,0.0
+received_date,2024,RECEIVED_DATE,0.0,0.0
+employment_start_date,2024,REQUESTED_BEGIN_DATE,0.0,0.0
+employment_end_date,2024,REQUESTED_END_DATE,0.0,0.0
+employer_name,2024,EMPLOYER_NAME,0.0,0.0
+employer_state,2024,EMPLOYER_STATE,0.0007,0.0
+worksite_state,2024,WORKSITE_STATE,0.0,0.0
+worksite_county,2024,WORKSITE_COUNTY,0.0,0.0
+worksite_city,2024,WORKSITE_CITY,0.0,0.0
+worksite_postal_code,2024,WORKSITE_POSTAL_CODE,0.0,0.0
+n_worksite_records,2024,TOTAL_WORKSITE_RECORDS,0.0,0.0
+workers_requested,2024,TOTAL_WORKERS_H2A_REQUESTED,0.0,0.0
+workers_needed,2024,TOTAL_WORKERS_NEEDED,0.0,0.0
+workers_certified,2024,TOTAL_WORKERS_H2A_CERTIFIED,0.0198,0.0
+job_title,2024,JOB_TITLE,0.0,0.0
+primary_crop_text,2024,NOT AVAILABLE,1.0,1.0
+soc_code,2024,SOC_CODE,0.0,0.0
+soc_title,2024,SOC_TITLE,0.0,0.0
+basic_wage_rate,2024,WAGE_OFFER,0.0,0.0
+basic_wage_unit,2024,PER,0.0,0.0
+piece_rate_offer,2024,PIECE_RATE_OFFER | PIECE_RATE_UNIT,0.6463,0.6139
+master_sub_indicator,2024,NOT AVAILABLE,1.0,1.0
+joint_employer_flag,2024,JOINT_EMPLOYER_APPENDIX_A_ATTACHED,0.995,0.9982
+labor_contractor_flag,2024,H2A_LABOR_CONTRACTOR,0.0,0.0
+association_status,2024,AG_ASSN_OR_AGENCY_STATUS,0.8558,0.9698
+n_addendum_a_records,2024,TOTAL_ADDENDUM_A_RECORDS,0.0,0.0
+job_order_number,2024,JOB_ORDER_NUMBER,0.0,0.0
+swa_job_id,2024,NOT AVAILABLE,1.0,1.0
+weekly_hours,2024,ANTICIPATED_NUMBER_OF_HOURS,0.0434,0.0
+experience_months,2024,WORK_EXPERIENCE_MONTHS,0.0,0.0
+experience_required_flag,2024,NOT AVAILABLE,1.0,1.0
+employment_begin_date,2024,EMPLOYMENT_BEGIN_DATE,0.0,0.0
+employment_finish_date,2024,EMPLOYMENT_END_DATE,0.0,0.0
+employer_application_type,2024,TYPE_OF_EMPLOYER_APPLICATION,0.0,0.0
+naics_code,2024,NAICS_CODE,0.0,0.0
+full_time_flag,2024,NOT AVAILABLE,1.0,1.0
+other_worksite_text,2024,NOT AVAILABLE,1.0,1.0
+worksite_address,2024,WORKSITE_ADDRESS,0.0,0.0
+housing_county,2024,HOUSING_COUNTY,0.0,0.0
+housing_type,2024,TYPE_OF_HOUSING,0.0,0.0
+housing_units,2024,TOTAL_UNITS,0.0,0.0
+housing_occupancy,2024,TOTAL_OCCUPANCY,0.0,0.0
+case_number,2025,CASE_NUMBER,0.0,0.0
+case_status,2025,CASE_STATUS,0.0,0.0
+decision_date,2025,DECISION_DATE,0.0001,0.0
+received_date,2025,RECEIVED_DATE,0.0,0.0
+employment_start_date,2025,REQUESTED_BEGIN_DATE,0.0,0.0
+employment_end_date,2025,REQUESTED_END_DATE,0.0,0.0
+employer_name,2025,EMPLOYER_NAME,0.0,0.0
+employer_state,2025,EMPLOYER_STATE,0.0013,0.0
+worksite_state,2025,WORKSITE_STATE,0.0,0.0
+worksite_county,2025,WORKSITE_COUNTY,0.0844,0.0563
+worksite_city,2025,WORKSITE_CITY,0.0,0.0
+worksite_postal_code,2025,WORKSITE_POSTAL_CODE,0.0,0.0
+n_worksite_records,2025,TOTAL_WORKSITE_RECORDS,0.0,0.0
+workers_requested,2025,TOTAL_WORKERS_H2A_REQUESTED,0.0,0.0
+workers_needed,2025,TOTAL_WORKERS_NEEDED,0.0,0.0
+workers_certified,2025,TOTAL_WORKERS_H2A_CERTIFIED,0.0453,0.0017
+job_title,2025,JOB_TITLE,0.0,0.0
+primary_crop_text,2025,NOT AVAILABLE,1.0,1.0
+soc_code,2025,SOC_CODE,0.0,0.0
+soc_title,2025,SOC_TITLE,0.0,0.0
+basic_wage_rate,2025,WAGE_OFFER,0.0,0.0
+basic_wage_unit,2025,PER,0.0,0.0
+piece_rate_offer,2025,PIECE_RATE_OFFER | PIECE_RATE_UNIT,0.6417,0.5166
+master_sub_indicator,2025,NOT AVAILABLE,1.0,1.0
+joint_employer_flag,2025,JOINT_EMPLOYER_APPENDIX_A_ATTACHED,0.9956,0.9983
+labor_contractor_flag,2025,H2A_LABOR_CONTRACTOR,0.0,0.0
+association_status,2025,AG_ASSN_OR_AGENCY_STATUS,0.8588,0.9652
+n_addendum_a_records,2025,TOTAL_ADDENDUM_A_RECORDS,0.0,0.0
+job_order_number,2025,JOB_ORDER_NUMBER,0.0,0.0
+swa_job_id,2025,NOT AVAILABLE,1.0,1.0
+weekly_hours,2025,ANTICIPATED_NUMBER_OF_HOURS,0.0433,0.0
+experience_months,2025,WORK_EXPERIENCE_MONTHS,0.0,0.0
+experience_required_flag,2025,NOT AVAILABLE,1.0,1.0
+employment_begin_date,2025,EMPLOYMENT_BEGIN_DATE,0.0,0.0
+employment_finish_date,2025,EMPLOYMENT_END_DATE,0.0,0.0
+employer_application_type,2025,TYPE_OF_EMPLOYER_APPLICATION,0.0,0.0
+naics_code,2025,NAICS_CODE,0.0,0.0
+full_time_flag,2025,NOT AVAILABLE,1.0,1.0
+other_worksite_text,2025,NOT AVAILABLE,1.0,1.0
+worksite_address,2025,WORKSITE_ADDRESS,0.0,0.0
+housing_county,2025,HOUSING_COUNTY,0.0846,0.0563
+housing_type,2025,TYPE_OF_HOUSING,0.0,0.0
+housing_units,2025,TOTAL_UNITS,0.0,0.0
+housing_occupancy,2025,TOTAL_OCCUPANCY,0.0,0.0

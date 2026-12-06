@@ -1,0 +1,27 @@
+kind,year,expected_files,selected_files,pass,files
+h2a_main,2016,1,1,True,H-2A_Disclosure_Data_FY16_updated.xlsx
+h2a_main,2017,1,1,True,H-2A_Disclosure_Data_FY17.xlsx
+h2a_main,2018,1,1,True,H-2A_Disclosure_Data_FY2018_EOY.xlsx
+h2a_main,2019,1,1,True,H-2A_Disclosure_Data_FY2019.xlsx
+h2a_main,2020,1,1,True,H-2A_Disclosure_Data_FY2020.xlsx
+h2a_main,2021,1,1,True,H-2A_Disclosure_Data_FY2021.xlsx
+h2a_main,2022,1,1,True,H-2A_Disclosure_Data_FY2022_Q4.xlsx
+h2a_main,2023,1,1,True,H-2A_Disclosure_Data_FY2023_Q4.xlsx
+h2a_main,2024,1,1,True,H-2A_Disclosure_Data_FY2024_Q4.xlsx
+h2a_main,2025,1,1,True,H-2A_Disclosure_Data_FY2025_Q4.xlsx
+h2a_addendum_a,2020,1,1,True,H-2A_FY2020_AddendumA.xlsx
+h2a_addendum_a,2021,1,1,True,H-2A_Addendum_A_FY2021.xlsx
+h2a_addendum_a,2022,1,1,True,H-2A_Addendum_A_Disclosure_Data_FY2022_Q4.xlsx
+h2a_addendum_a,2023,1,1,True,H-2A_Addendum_A_Disclosure_Data_FY2023_Q4.xlsx
+h2a_addendum_a,2024,1,1,True,H-2A_Addendum_A_Disclosure_Data_FY2024_Q4.xlsx
+h2a_addendum_a,2025,2,2,True,H-2A_Addendum_A_FY2025_Q4_New_Form.xlsx; H-2A_Addendum_A_FY2025_Q4_old_form.xlsx
+fsa_snapshot,2016,1,1,True,2016_fsa_acres_010417.xlsx
+fsa_snapshot,2017,1,1,True,2017_fsa_acres_010418.xlsx
+fsa_snapshot,2018,1,1,True,2018_fsa_acres_012819.xlsx
+fsa_snapshot,2019,1,1,True,2019_fsa_acres_web_010220.xlsx
+fsa_snapshot,2020,1,1,True,2020_fsa_acres_web_010521.xlsx
+fsa_snapshot,2021,1,1,True,2021_fsa_acres_web_010322.xlsx
+fsa_snapshot,2022,1,1,True,2022_fsa_acres_web_010323.xlsx
+fsa_snapshot,2023,1,1,True,2023_fsa_acres_web_010224.xlsx
+fsa_snapshot,2024,1,1,True,2024_fsa_acres_010225.xlsx
+fsa_snapshot,2025,1,1,True,2025_fsa_acres_web_010526.xlsx

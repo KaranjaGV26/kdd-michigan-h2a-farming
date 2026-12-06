@@ -1,0 +1,9 @@
+{
+  "generator": "ds-project-scaffold",
+  "name": "kdd-michigan-h2a-farming",
+  "package": "h2a_exposure",
+  "python": "3.12",
+  "profiles": ["tabular", "geospatial", "forecasting"],
+  "modules": [],
+  "license": "mit"
+}

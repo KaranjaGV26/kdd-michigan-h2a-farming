@@ -1,0 +1,36 @@
+# Install once per clone: make install (runs `pre-commit install`).
+# Ruff and nbstripout run from the project environment (uv run), so the versions
+# match uv.lock and there is nothing to keep in sync here.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: detect-private-key
+      - id: check-added-large-files
+        args: [--maxkb=5120]
+      # Uncomment once the project works through branches and pull requests:
+      # - id: no-commit-to-branch
+      #   args: [--branch=main]
+
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: uv run --no-sync ruff check --fix
+        language: system
+        types_or: [python, pyi, jupyter]
+      - id: ruff-format
+        name: ruff format
+        entry: uv run --no-sync ruff format
+        language: system
+        types_or: [python, pyi, jupyter]
+      - id: nbstripout
+        name: strip notebook outputs
+        entry: uv run --no-sync nbstripout
+        language: system
+        types: [jupyter]

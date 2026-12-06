@@ -1,0 +1,14 @@
+fiscal_year,form,rows,columns,used_columns,mi_certified_cases,mi_cases_with_addendum_a,mi_case_share,mi_addendum_a_rows,mi_expected_rows_from_main,mi_cases_expecting_rows,mi_workers_on_cases_with_addendum_a,mi_workers_total
+2020,only,30075,7.0,case_number=CASE_NUMBER; job_order_number=JO_ORDER_NUMBER; crop_id=CROP_ID; crop_activity_text=CROP_AGRICULTURAL_ACTIVITY; wage_offer=WAGE_OFFER; wage_unit=PER; piece_rate_text=PIECE_RATE_UNITS_SPECIAL_PAY,,,,,,,,
+2020,ALL,30075,,,296.0,139.0,0.4696,708.0,689.0,139.0,6087.0,9912.0
+2021,only,43291,7.0,case_number=CASE_NUMBER; job_order_number=JO_ORDER_NUMBER; crop_id=CROP_ID; crop_activity_text=CROP_AGRICULTURAL_ACTIVITY; wage_offer=WAGE_OFFER; wage_unit=PER; piece_rate_text=PIECE_RATE_UNITS_SPECIAL_PAY,,,,,,,,
+2021,ALL,43291,,,354.0,173.0,0.4887,1044.0,957.0,173.0,7370.0,11376.0
+2022,only,49665,7.0,case_number=CASE_NUMBER; job_order_number=JO_ORDER_NUMBER; crop_id=CROP_ID; crop_activity_text=CROP_AGRICULTURAL_ACTIVITY; wage_offer=WAGE_OFFER; wage_unit=PER; piece_rate_text=PIECE_RATE_UNITS_SPECIAL_PAY,,,,,,,,
+2022,ALL,49665,,,465.0,177.0,0.3806,1126.0,1043.0,177.0,7915.0,15524.0
+2023,only,58860,7.0,case_number=CASE_NUMBER; job_order_number=JOB_ORDER_NUMBER; crop_id=CROP_ID; crop_activity_text=CROP_AGRICULTURAL_ACTIVITY; wage_offer=WAGE_OFFER; wage_unit=PER; piece_rate_text=PIECE_RATE_UNITS_SPECIAL_PAY,,,,,,,,
+2023,ALL,58860,,,525.0,179.0,0.341,1196.0,1113.0,179.0,6823.0,15094.0
+2024,only,61622,7.0,case_number=CASE_NUMBER; job_order_number=JO_ORDER_NUMBER; crop_id=CROP_ID; crop_activity_text=CROP_AGRICULTURAL_ACTIVITY; wage_offer=WAGE_OFFER; wage_unit=PER; piece_rate_text=PIECE_RATE_UNITS_SPECIAL_PAY,,,,,,,,
+2024,ALL,61622,,,562.0,194.0,0.3452,1293.0,1157.0,194.0,7913.0,15015.0
+2025,new,2313,8.0,case_number=CASE_NUMBER; job_order_number=JO_ORDER_NUMBER; crop_activity_text=CROP_AGRICULTURAL_ACTIVITY; wage_offer=WAGE_OFFER; wage_unit=PER; piece_rate_text=PIECE_RATE_UNITS_SPECIAL_PAY; piece_rate_offer=PIECE_RATE_OFFER; work_state=WORK_STATE,,,,,,,,
+2025,old,67783,7.0,case_number=CASE_NUMBER; job_order_number=JOB_ORDER_NUMBER; crop_id=CROP_ID; crop_activity_text=CROP_AGRICULTURAL_ACTIVITY; wage_offer=WAGE_OFFER; wage_unit=PER; piece_rate_text=PIECE_RATE_UNITS_SPECIAL_PAY,,,,,,,,
+2025,ALL,70096,,,604.0,200.0,0.3311,1326.0,1235.0,200.0,7876.0,15984.0

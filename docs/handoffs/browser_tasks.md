@@ -1,0 +1,50 @@
+# Browser task cards
+
+Run these with Claude in your browser (Brave/Chrome), signed in with **your** GVSU account where Drive is involved; the SSO sign-in is yours to do.
+Save downloads into a staging folder **outside** the repo, e.g. `C:\dev\school\h2a_downloads\`. Then register them with the staging script, which copies, hashes and locks:
+
+```bash
+uv run python -m h2a_exposure.data.stage_raw --source "C:/dev/school/h2a_downloads"
+uv run python -m h2a_exposure.data.verify
+```
+
+Never save directly into `data/raw/` (it is read-only).
+Downloads for `data/external/` (BT-04 onward) go straight into that folder.
+
+---
+
+## BT-01: FY2026 Q3 H-2A files (deferred, Could: the data window ends FY2025, D26)
+- **Source:** team Google Drive, folder `H-2A DATA/2026/` (owner of the team Drive).
+  - `H-2A_Disclosure_Data_FY2026_Q3.xlsx`: 77.5 MB, Drive id `161poHZBg7iVeAU55cvs_FFrVh-NlrZdb`.
+  - `H-2A_Addendum_A_FY2026_Q3.xlsx`: 3.6 MB, Drive id `1AnyZCp7HtPsSv5XWbWmGN4FsmbXDvbro`.
+  - Fallback, if Drive fails: DOL OFLC Performance Data page (flag.dol.gov → Programs → Performance Data → H-2A FY2026 Q3).
+- **Save to:** `C:\dev\school\h2a_downloads\` with the original file names.
+- **Check:** add 2026 back to `data.required` / `h2a.fiscal_years` and the two anchors kept as a comment in `configs/default.yaml`. Then `verify` gives all PASS, and `uv run python -m h2a_exposure.discovery.anchors` gives 38 PASS (main 20,638 rows; Addendum A 65,232 rows).
+
+## BT-02: DOL record layouts (Should)
+- **Source:** team Drive `H-2A DATA/<FY>/` record layout PDFs (FY2016–FY2019 main, FY2020–FY2026 main and Addendum A). Skip the FY2015 docx.
+- **Save to:** `C:\dev\school\h2a_downloads\layouts\`, original names (the catalog classifies `*Record_Layout*`).
+- **Check:** `reports/discovery/file_catalog.csv` lists `h2a_record_layout` rows for each FY.
+
+## BT-03: Legacy notebook + outputs (Should; finishes the S0-7 audit)
+- **Source:** team Drive. Notebook `Wage Impact analysis of specialty crops.ipynb` (Drive id `1ReglgMlq9tBCezhnK9CKzL_UBVP8eo5o`, about 3 MB; *File → Download → .ipynb* from Colab). The teammate's `h2a_fsa_master_dataset.ipynb`. Folders `processed/raw_cache`, `preprocessed_h2a`, `preprocessed_acreage`, `final_merged`, `h2a_workers_per_crop`.
+- **Save to:**
+  - notebooks → `notebooks/legacy/` (unchanged; outputs stripped by pre-commit is fine);
+  - output folders → `data/legacy/<same folder name>/`.
+  - Check free disk first: these may be several hundred MB, and only about 6 GB is free.
+- **Check:** `data/legacy/preprocessed_acreage/FSA_MI_2016_2025_Consolidated.csv` exists, so the S0-5 stacking check can run.
+
+## BT-04: Michigan AEWR and OEWS tiers (Must, before Sprint 3)
+- **Source:** DOL OFLC, *Adverse Effect Wage Rates* page on flag.dol.gov (yearly AEWR tables 2016–2025; the 2026 OEWS-based Skill I / Skill II table and the Aug 3 2026 update, ACA adjustment).
+- **Save to:** `data/external/aewr/aewr_mi.csv`, hand-checked, with the columns `effective_date,end_date,rate_type,skill_level,wage_usd,aca_adjustment_usd,source_url,checked_by`, plus the source page saved as PDF in the same folder.
+- **Check:** values match the kickoff: 2023 17.34; 2024 18.50; 2025 18.15; 2026 Skill I 13.78 (Q3: doc says 13.77) / II 17.47 → 14.45 / 17.64 from 2026-08-03; ACA 1.32 → 1.39.
+
+## BT-05: County boundaries (Could, before Sprint 5)
+- **Source:** US Census cartographic boundary files, `cb_2023_us_county_500k.zip`.
+- **Save to:** `data/external/boundaries/`.
+- **Check:** 83 features with STATEFP 26.
+
+## BT-06: Net cash farm income (Could)
+- **Source:** USDA NASS Quick Stats web UI. Census, county level, Michigan, 2017 and 2022, short_desc `INCOME, NET CASH FARM, OF OPERATIONS - NET INCOME, MEASURED IN $`. Download as CSV.
+- **Save to:** `data/external/nass_income/nass_net_cash_income_mi.csv`.
+- **Check:** 2 years × up to 83 counties; suppression rate is reported by `discovery.nass_profile` after a config change.

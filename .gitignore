@@ -1,27 +1,57 @@
-﻿# Python environments
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
 .venv/
 venv/
-__pycache__/
-*.pyc
 
-# Jupyter
-.ipynb_checkpoints/
-
-# Secrets
+# ── secrets / local settings ──────────────────────────────────────────────────
 .env
 .env.*
+!.env.example
 *.pem
 *.key
 credentials*.json
+*api_key*
+*apikey*
 
-# Data (keep raw and large files out of Git)
-data/raw/
-data/external/
+# ── tool caches ───────────────────────────────────────────────────────────────
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# ── notebooks ─────────────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+
+# ── data: folders are kept, contents are not (see data/README.md) ─────────────
+# Only data/README.md, data/MANIFEST.csv and .gitkeep files are tracked.
+/data/**
+!/data/**/
+!/data/**/.gitkeep
+!/data/README.md
+!/data/MANIFEST.csv
+
+# ── large / binary data anywhere in the repo ──────────────────────────────────
 *.parquet
+*.xlsx
+*.xls
 *.sqlite
 *.zip
 
-# OS and editor
+# ── artifacts produced by runs ────────────────────────────────────────────────
+/models/*
+!/models/.gitkeep
+/reports/metrics.json
+
+# ── editors / OS ──────────────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
 .DS_Store
 Thumbs.db
-.vscode/

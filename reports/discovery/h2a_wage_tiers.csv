@@ -1,0 +1,7 @@
+fiscal_year,tier,cases,workers,case_share,worker_share
+2025,= 18.15,481.0,14022.0,0.7964,0.8773
+2025,> 18.15,121.0,1952.0,0.2003,0.1221
+2025,non-hourly or missing,2.0,10.0,0.0033,0.0006
+2025,experience < 3 months (share of cases / workers),171.0,4681.0,0.2831,0.2929
+2025,experience missing,0.0,,,
+2026,FILE NOT STAGED,,,,

@@ -1,0 +1,109 @@
+kind,year,quarter,form,size_mb,path,status,selected,selected_reason,flag,required
+api_cache_json,,,,0.0,data/raw/NASS_MI/cache/counts.json,skipped_same,False,,in data/raw but NASS API JSON caches are not needed (CSV pulls are kept),False
+api_cache_json,,,,0.09,data/raw/NASS_MI/cache/param_values.json,skipped_same,False,,in data/raw but NASS API JSON caches are not needed (CSV pulls are kept),False
+fsa_doc,,,,0.0,data/raw/USDA Crop Acreage Data/Data_Source.txt,skipped_same,True,reference/input file,,False
+fsa_snapshot,2016,,,23.05,data/raw/USDA Crop Acreage Data/2016/2016_fsa_acres_010417.xlsx,skipped_same,True,latest snapshot for crop year 2016 (dated 2017-01-04),,True
+fsa_snapshot,2016,,,22.46,data/raw/USDA Crop Acreage Data/2016/2016_fsa_acres_080116.xlsx,skipped_same,False,not the final snapshot (unused; never stack snapshots),,False
+fsa_snapshot,2016,,,22.77,data/raw/USDA Crop Acreage Data/2016/2016_fsa_acres_090116.xlsx,skipped_same,False,not the final snapshot (unused; never stack snapshots),,False
+fsa_snapshot,2016,,,22.86,data/raw/USDA Crop Acreage Data/2016/2016_fsa_acres_1003016.xlsx,skipped_same,False,not the final snapshot (unused; never stack snapshots),snapshot_date:ambiguous,False
+fsa_snapshot,2016,,,22.84,data/raw/USDA Crop Acreage Data/2016/2016_fsa_acres_110116.xlsx,skipped_same,False,not the final snapshot (unused; never stack snapshots),,False
+fsa_snapshot,2016,,,23.21,data/raw/USDA Crop Acreage Data/2016/2016_fsa_acres_120216.xlsx,skipped_same,False,not the final snapshot (unused; never stack snapshots),,False
+fsa_snapshot,2017,,,31.37,data/raw/USDA Crop Acreage Data/2017/2017_fsa_acres_010418.xlsx,skipped_same,True,latest snapshot for crop year 2017 (dated 2018-01-04),,True
+fsa_snapshot,2017,,,22.62,data/raw/USDA Crop Acreage Data/2017/2017_fsa_acres_080117.xlsx,skipped_same,False,not the final snapshot (unused; never stack snapshots),,False
+fsa_snapshot,2017,,,28.13,data/raw/USDA Crop Acreage Data/2017/2017_fsa_acres_090117.xlsx,skipped_same,False,not the final snapshot (unused; never stack snapshots),,False
+fsa_snapshot,2017,,,32.33,data/raw/USDA Crop Acreage Data/2017/2017_fsa_acres_100217.xlsx,skipped_same,False,not the final snapshot (unused; never stack snapshots),,False
+fsa_snapshot,2017,,,31.35,data/raw/USDA Crop Acreage Data/2017/2017_fsa_acres_110117.xlsx,skipped_same,False,not the final snapshot (unused; never stack snapshots),,False
+fsa_snapshot,2017,,,31.35,data/raw/USDA Crop Acreage Data/2017/2017_fsa_acres_120117.xlsx,skipped_same,False,not the final snapshot (unused; never stack snapshots),,False
+fsa_snapshot,2018,,,21.08,data/raw/USDA Crop Acreage Data/2018/2018_fsa_acres_012819.xlsx,skipped_same,True,latest snapshot for crop year 2018 (dated 2019-01-28),,True
+fsa_snapshot,2018,,,21.6,data/raw/USDA Crop Acreage Data/2018/2018_fsa_acres_080118.xlsx,skipped_same,False,not the final snapshot (unused; never stack snapshots),,False
+fsa_snapshot,2018,,,21.84,data/raw/USDA Crop Acreage Data/2018/2018_fsa_acres_100118.xlsx,skipped_same,False,not the final snapshot (unused; never stack snapshots),,False
+fsa_snapshot,2018,,,22.1,data/raw/USDA Crop Acreage Data/2018/2018_fsa_acres_110118.xlsx,skipped_same,False,not the final snapshot (unused; never stack snapshots),,False
+fsa_snapshot,2018,,,22.14,data/raw/USDA Crop Acreage Data/2018/2018_fsa_acres_120318.xlsx,skipped_same,False,not the final snapshot (unused; never stack snapshots),,False
+fsa_snapshot,2018,,checked,20.83,data/raw/USDA Crop Acreage Data/2018/2018_fsa_acres_090618.checked.xlsx,skipped_same,False,not the final snapshot (unused; never stack snapshots),,False
+fsa_snapshot,2019,,,22.68,data/raw/USDA Crop Acreage Data/2019/2019_fsa_acres_080119.xlsx,skipped_same,False,not the final snapshot; kept for the cumulative check,,False
+fsa_snapshot,2019,,,24.17,data/raw/USDA Crop Acreage Data/2019/2019_fsa_acres_082219.xlsx,skipped_same,False,not the final snapshot; kept for the cumulative check,,False
+fsa_snapshot,2019,,,23.28,data/raw/USDA Crop Acreage Data/2019/2019_fsa_acres_web_010220.xlsx,skipped_same,True,latest snapshot for crop year 2019 (dated 2020-01-02),,True
+fsa_snapshot,2019,,,22.97,data/raw/USDA Crop Acreage Data/2019/2019_fsa_acres_web_090419.xlsx,skipped_same,False,not the final snapshot; kept for the cumulative check,,False
+fsa_snapshot,2019,,,23.22,data/raw/USDA Crop Acreage Data/2019/2019_fsa_acres_web_100119.xlsx,skipped_same,False,not the final snapshot; kept for the cumulative check,,False
+fsa_snapshot,2019,,,23.2,data/raw/USDA Crop Acreage Data/2019/2019_fsa_acres_web_110119.xlsx,skipped_same,False,not the final snapshot; kept for the cumulative check,,False
+fsa_snapshot,2019,,,23.27,data/raw/USDA Crop Acreage Data/2019/2019_fsa_acres_web_120219.xlsx,skipped_same,False,not the final snapshot; kept for the cumulative check,,False
+fsa_snapshot,2020,,,23.43,data/raw/USDA Crop Acreage Data/2020/2020_fsa_acres_web_010521.xlsx,skipped_same,True,latest snapshot for crop year 2020 (dated 2021-01-05),,True
+fsa_snapshot,2020,,,22.37,data/raw/USDA Crop Acreage Data/2020/2020_fsa_acres_web_073120.xlsx,skipped_same,False,not the final snapshot (unused; never stack snapshots),,False
+fsa_snapshot,2020,,,22.83,data/raw/USDA Crop Acreage Data/2020/2020_fsa_acres_web_090120.xlsx,skipped_same,False,not the final snapshot (unused; never stack snapshots),,False
+fsa_snapshot,2020,,,23.07,data/raw/USDA Crop Acreage Data/2020/2020_fsa_acres_web_100120.xlsx,skipped_same,False,not the final snapshot (unused; never stack snapshots),,False
+fsa_snapshot,2020,,,23.27,data/raw/USDA Crop Acreage Data/2020/2020_fsa_acres_web_110220.xlsx,skipped_same,False,not the final snapshot (unused; never stack snapshots),,False
+fsa_snapshot,2020,,,23.26,data/raw/USDA Crop Acreage Data/2020/2020_fsa_acres_web_120120.xlsx,skipped_same,False,not the final snapshot (unused; never stack snapshots),,False
+fsa_snapshot,2021,,,22.5,data/raw/USDA Crop Acreage Data/2021/2021_fsa_acres_web_010322.xlsx,skipped_same,True,latest snapshot for crop year 2021 (dated 2022-01-03),,True
+fsa_snapshot,2021,,,22.77,data/raw/USDA Crop Acreage Data/2021/2021_fsa_acres_web_080221.xlsx,skipped_same,False,not the final snapshot (unused; never stack snapshots),,False
+fsa_snapshot,2021,,,23.4,data/raw/USDA Crop Acreage Data/2021/2021_fsa_acres_web_090121.xlsx,skipped_same,False,not the final snapshot (unused; never stack snapshots),,False
+fsa_snapshot,2021,,,22.3,data/raw/USDA Crop Acreage Data/2021/2021_fsa_acres_web_110921.xlsx,skipped_same,False,not the final snapshot (unused; never stack snapshots),,False
+fsa_snapshot,2021,,,22.48,data/raw/USDA Crop Acreage Data/2021/2021_fsa_acres_web_120121.xlsx,skipped_same,False,not the final snapshot (unused; never stack snapshots),,False
+fsa_snapshot,2022,,,22.26,data/raw/USDA Crop Acreage Data/2022/2022_fsa_acres_web_010323.xlsx,skipped_same,True,latest snapshot for crop year 2022 (dated 2023-01-03),,True
+fsa_snapshot,2022,,,21.78,data/raw/USDA Crop Acreage Data/2022/2022_fsa_acres_web_082222.xlsx,skipped_same,False,not the final snapshot (unused; never stack snapshots),,False
+fsa_snapshot,2022,,,21.7,data/raw/USDA Crop Acreage Data/2022/2022_fsa_acres_web_090222.xlsx,skipped_same,False,not the final snapshot (unused; never stack snapshots),,False
+fsa_snapshot,2022,,,21.83,data/raw/USDA Crop Acreage Data/2022/2022_fsa_acres_web_100322.xlsx,skipped_same,False,not the final snapshot (unused; never stack snapshots),,False
+fsa_snapshot,2022,,,22.15,data/raw/USDA Crop Acreage Data/2022/2022_fsa_acres_web_110122.xlsx,skipped_same,False,not the final snapshot (unused; never stack snapshots),,False
+fsa_snapshot,2022,,,22.02,data/raw/USDA Crop Acreage Data/2022/2022_fsa_acres_web_120122.xlsx,skipped_same,False,not the final snapshot (unused; never stack snapshots),,False
+fsa_snapshot,2023,,,22.08,data/raw/USDA Crop Acreage Data/2023/2023_fsa_acres_web_010224.xlsx,skipped_same,True,latest snapshot for crop year 2023 (dated 2024-01-02),,True
+fsa_snapshot,2023,,,21.74,data/raw/USDA Crop Acreage Data/2023/2023_fsa_acres_web_080923.xlsx,skipped_same,False,not the final snapshot (unused; never stack snapshots),,False
+fsa_snapshot,2023,,,22.02,data/raw/USDA Crop Acreage Data/2023/2023_fsa_acres_web_090123.xlsx,skipped_same,False,not the final snapshot (unused; never stack snapshots),,False
+fsa_snapshot,2023,,,22.1,data/raw/USDA Crop Acreage Data/2023/2023_fsa_acres_web_100223.xlsx,skipped_same,False,not the final snapshot (unused; never stack snapshots),,False
+fsa_snapshot,2023,,,22.27,data/raw/USDA Crop Acreage Data/2023/2023_fsa_acres_web_110123.xlsx,skipped_same,False,not the final snapshot (unused; never stack snapshots),,False
+fsa_snapshot,2023,,,22.0,data/raw/USDA Crop Acreage Data/2023/2023_fsa_acres_web_120123.xlsx,skipped_same,False,not the final snapshot (unused; never stack snapshots),,False
+fsa_snapshot,2024,,,22.06,data/raw/USDA Crop Acreage Data/2024/2024_fsa_acres_010225.xlsx,skipped_same,True,latest snapshot for crop year 2024 (dated 2025-01-02),,True
+fsa_snapshot,2024,,,21.65,data/raw/USDA Crop Acreage Data/2024/2024_fsa_acres_web_080924.xlsx,skipped_same,False,not the final snapshot (unused; never stack snapshots),,False
+fsa_snapshot,2024,,,22.05,data/raw/USDA Crop Acreage Data/2024/2024_fsa_acres_web_090324.xlsx,skipped_same,False,not the final snapshot (unused; never stack snapshots),,False
+fsa_snapshot,2024,,,21.78,data/raw/USDA Crop Acreage Data/2024/2024_fsa_acres_web_100124.xlsx,skipped_same,False,not the final snapshot (unused; never stack snapshots),,False
+fsa_snapshot,2024,,,21.91,data/raw/USDA Crop Acreage Data/2024/2024_fsa_acres_web_110124.xlsx,skipped_same,False,not the final snapshot (unused; never stack snapshots),,False
+fsa_snapshot,2024,,,21.68,data/raw/USDA Crop Acreage Data/2024/2024_fsa_acres_web_120224.xlsx,skipped_same,False,not the final snapshot (unused; never stack snapshots),,False
+fsa_snapshot,2025,,,22.7,data/raw/USDA Crop Acreage Data/2025/2025_fsa_acres_web_010526.xlsx,skipped_same,True,latest snapshot for crop year 2025 (dated 2026-01-05),,True
+fsa_snapshot,2025,,,21.95,data/raw/USDA Crop Acreage Data/2025/2025_fsa_acres_web_080125.xlsx,skipped_same,False,not the final snapshot (unused; never stack snapshots),,False
+fsa_snapshot,2025,,,22.46,data/raw/USDA Crop Acreage Data/2025/2025_fsa_acres_web_090225.xlsx,skipped_same,False,not the final snapshot (unused; never stack snapshots),,False
+fsa_snapshot,2025,,,22.52,data/raw/USDA Crop Acreage Data/2025/2025_fsa_acres_web_120125.xlsx,skipped_same,False,not the final snapshot (unused; never stack snapshots),,False
+h2a_addendum_a,2020,,,1.5,data/raw/H-2A DATA/2020/H-2A_FY2020_AddendumA.xlsx,skipped_same,True,only Addendum A file for this FY,,True
+h2a_addendum_a,2021,,,2.14,data/raw/H-2A DATA/2021/H-2A_Addendum_A_FY2021.xlsx,skipped_same,True,only Addendum A file for this FY,,True
+h2a_addendum_a,2022,Q4,,2.57,data/raw/H-2A DATA/2022/H-2A_Addendum_A_Disclosure_Data_FY2022_Q4.xlsx,skipped_same,True,only Addendum A file for this FY,,True
+h2a_addendum_a,2023,Q4,,3.14,data/raw/H-2A DATA/2023/H-2A_Addendum_A_Disclosure_Data_FY2023_Q4.xlsx,skipped_same,True,only Addendum A file for this FY,,True
+h2a_addendum_a,2024,Q4,,3.24,data/raw/H-2A DATA/2024/H-2A_Addendum_A_Disclosure_Data_FY2024_Q4.xlsx,skipped_same,True,only Addendum A file for this FY,,True
+h2a_addendum_a,2025,Q4,new,0.16,data/raw/H-2A DATA/2025/H-2A_Addendum_A_FY2025_Q4_New_Form.xlsx,skipped_same,True,FY2025 has two Addendum A forms: both are used by design,,True
+h2a_addendum_a,2025,Q4,old,3.4,data/raw/H-2A DATA/2025/H-2A_Addendum_A_FY2025_Q4_old_form.xlsx,skipped_same,True,FY2025 has two Addendum A forms: both are used by design,,True
+h2a_addendum_b_employment,2020,,,6.5,data/raw/H-2A DATA/2020/H-2A_FY2020_AddendumB_Employment.xlsx,skipped_same,True,only file for this FY,,False
+h2a_addendum_b_employment,2021,,,9.12,data/raw/H-2A DATA/2021/H-2A_Addendum_B_Employment_FY2021.xlsx,skipped_same,True,only file for this FY,,False
+h2a_addendum_b_employment,2022,Q4,,9.97,data/raw/H-2A DATA/2022/H-2A_Addendum_B_Employment_Record_FY2022_Q4.xlsx,skipped_same,True,only file for this FY,,False
+h2a_addendum_b_employment,2023,Q4,,11.58,data/raw/H-2A DATA/2023/H-2A_Addendum_B_Employment_Record_FY2023_Q4.xlsx,skipped_same,True,only file for this FY,,False
+h2a_addendum_b_employment,2024,Q4,,13.72,data/raw/H-2A DATA/2024/H-2A_Addendum_B_Employment_Record_FY2024_Q4.xlsx,skipped_same,True,only file for this FY,,False
+h2a_addendum_b_employment,2025,Q4,,16.04,data/raw/H-2A DATA/2025/H-2A_Addendum_B_Employ_FY2025_Q4.xlsx,skipped_same,True,only file for this FY,,False
+h2a_addendum_b_housing,2020,,,1.6,data/raw/H-2A DATA/2020/H-2A_FY2020_AddendumB_Housing.xlsx,skipped_same,True,only file for this FY,,False
+h2a_addendum_b_housing,2021,,,2.01,data/raw/H-2A DATA/2021/H-2A_Addendum_B_Housing_FY2021.xlsx,skipped_same,True,only file for this FY,,False
+h2a_addendum_b_housing,2022,Q4,,2.18,data/raw/H-2A DATA/2022/H-2A_Addendum_B_Housing_FY2022_Q4.xlsx,skipped_same,True,only file for this FY,,False
+h2a_addendum_b_housing,2023,Q4,,2.19,data/raw/H-2A DATA/2023/H-2A_Addendum_B_Housing_FY2023_Q4.xlsx,skipped_same,True,only file for this FY,,False
+h2a_addendum_b_housing,2024,Q4,,2.65,data/raw/H-2A DATA/2024/H-2A_Addendum_B_Housing_FY2024_Q4.xlsx,skipped_same,True,only file for this FY,,False
+h2a_addendum_b_housing,2025,Q4,,2.85,data/raw/H-2A DATA/2025/H-2A_Addendum_B_Housing_FY2025_Q4.xlsx,skipped_same,True,only file for this FY,,False
+h2a_doc,,,,0.0,data/raw/H-2A DATA/Website.txt,skipped_same,True,reference/input file,,False
+h2a_main,2016,,updated,3.94,data/raw/H-2A DATA/2016/H-2A_Disclosure_Data_FY16_updated.xlsx,skipped_same,True,only file for this FY,,True
+h2a_main,2017,,,3.86,data/raw/H-2A DATA/2017/H-2A_Disclosure_Data_FY17.xlsx,skipped_same,True,only file for this FY,,True
+h2a_main,2018,,eoy,4.54,data/raw/H-2A DATA/2018/H-2A_Disclosure_Data_FY2018_EOY.xlsx,skipped_same,True,only file for this FY,,True
+h2a_main,2019,,,4.11,data/raw/H-2A DATA/2019/H-2A_Disclosure_Data_FY2019.xlsx,skipped_same,True,only file for this FY,,True
+h2a_main,2020,,,10.65,data/raw/H-2A DATA/2020/H-2A_Disclosure_Data_FY2020.xlsx,skipped_same,True,only file for this FY,,True
+h2a_main,2021,,,12.92,data/raw/H-2A DATA/2021/H-2A_Disclosure_Data_FY2021.xlsx,skipped_same,True,only file for this FY,,True
+h2a_main,2022,Q4,,16.54,data/raw/H-2A DATA/2022/H-2A_Disclosure_Data_FY2022_Q4.xlsx,skipped_same,True,only file for this FY,,True
+h2a_main,2023,Q4,,80.99,data/raw/H-2A DATA/2023/H-2A_Disclosure_Data_FY2023_Q4.xlsx,skipped_same,True,only file for this FY,,True
+h2a_main,2024,Q4,,20.7,data/raw/H-2A DATA/2024/H-2A_Disclosure_Data_FY2024_Q4.xlsx,skipped_same,True,only file for this FY,,True
+h2a_main,2025,Q4,,80.64,data/raw/H-2A DATA/2025/H-2A_Disclosure_Data_FY2025_Q4.xlsx,skipped_same,True,only file for this FY,,True
+nass,,,,0.0,data/raw/NASS_MI/mi_county_asd_crosswalk.csv,skipped_same,True,reference/input file,,True
+nass,,,,33.1,data/raw/NASS_MI/nass_census_county_mi.csv,skipped_same,True,reference/input file,,True
+nass,,,,28.08,data/raw/NASS_MI/nass_census_zip_mi.csv,skipped_same,True,reference/input file,,False
+nass,,,,2.12,data/raw/NASS_MI/nass_survey_county_mi.csv,skipped_same,True,reference/input file,,True
+nass,,,,1.53,data/raw/NASS_MI/nass_survey_state_mi.csv,skipped_same,True,reference/input file,,True
+nass_cache,,,,4.76,data/raw/NASS_MI/cache/census_county_crops_field.csv,skipped_same,True,reference/input file,,False
+nass_cache,,,,6.31,data/raw/NASS_MI/cache/census_county_crops_fruit.csv,skipped_same,True,reference/input file,,False
+nass_cache,,,,3.18,data/raw/NASS_MI/cache/census_county_crops_horticulture.csv,skipped_same,True,reference/input file,,False
+nass_cache,,,,8.62,data/raw/NASS_MI/cache/census_county_crops_vegetables.csv,skipped_same,True,reference/input file,,False
+nass_cache,,,,1.06,data/raw/NASS_MI/cache/census_county_economics.csv,skipped_same,True,reference/input file,,False
+nass_cache,,,,3.97,data/raw/NASS_MI/cache/census_county_farms_land.csv,skipped_same,True,reference/input file,,False
+nass_cache,,,,0.78,data/raw/NASS_MI/cache/census_county_labor.csv,skipped_same,True,reference/input file,,False
+nass_cache,,,,26.24,data/raw/NASS_MI/cache/census_zip.csv,skipped_same,True,reference/input file,,False
+nass_cache,,,,1.82,data/raw/NASS_MI/cache/survey_county_fieldcrops.csv,skipped_same,True,reference/input file,,False
+nass_cache,,,,0.06,data/raw/NASS_MI/cache/survey_state_farm_counts.csv,skipped_same,True,reference/input file,,False
+nass_cache,,,,1.1,data/raw/NASS_MI/cache/survey_state_fieldcrops.csv,skipped_same,True,reference/input file,,False
+nass_cache,,,,0.19,data/raw/NASS_MI/cache/survey_state_specialty.csv,skipped_same,True,reference/input file,,False

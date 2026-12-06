@@ -1,0 +1,6 @@
+window,crop_years,county_years_spine,county_years_with_h2a,share_county_years_positive,counties_ever_active,counties_active_every_year,active_counties_per_year_min,active_counties_per_year_max,counties_mean_ge_100_workers,workers_total
+2016-2025,10,830,445,0.536,62,29,34,57,24,110640.0
+2017-2025,9,747,411,0.55,62,34,37,57,24,106738.0
+2019-2025,7,581,333,0.573,61,38,41,57,24,91640.0
+2016-2024 (complete crop years only),9,747,388,0.519,58,29,34,51,22,94935.0
+2019-2024 (complete crop years only),6,498,276,0.554,56,38,41,51,23,75935.0

@@ -1,0 +1,55 @@
+canonical_field,FY2019_column,FY2020plus_column,notes,status,source,FY2016_2018_column,fy2016_2018_status,review_note
+case_number,CASE_NUMBER,CASE_NUMBER,,approved,Main,CASE_NUMBER | CASE_NO,proposed,FY2018 names it CASE_NO (S0-4 schema scan)
+case_status,CASE_STATUS,CASE_STATUS,"Upper-case before comparing (FY2019 'DETERMINATION ISSUED - CERTIFICATION', FY2020+ 'Determination Issued - Certification'). AG_ASSN_OR_AGENCY_STATUS is NOT a case status (proposal was wrong). FY2019 includes 'CERTIFICATION EXPIRED' and 'PARTIAL CERTIFICATION EXPIRED' variants.",approved_with_check,Main,CASE_STATUS,proposed,
+decision_date,DECISION_DATE,DECISION_DATE,,approved,Main,DECISION_DATE,proposed,
+received_date,CASE_RECEIVED_DATE,RECEIVED_DATE,,approved,Main,CASE_RECEIVED_DATE,proposed,
+employment_start_date,REQUESTED_START_DATE_OF_NEED,REQUESTED_BEGIN_DATE,Fallback EMPLOYMENT_BEGIN_DATE (FY2020+). REJECTED: JOB_START_DATE (precedes requested start by >30 days in 260 of ~271 FY2019 Michigan rows) and all HOURLY_* time-of-day columns. Check agreement rate REQUESTED_BEGIN_DATE vs EMPLOYMENT_BEGIN_DATE.,approved_with_check,Main,REQUESTED_START_DATE_OF_NEED,proposed,
+employment_end_date,REQUESTED_END_DATE_OF_NEED,REQUESTED_END_DATE,Fallback EMPLOYMENT_END_DATE (FY2020+). REJECTED: all *_ATTACHED flags and HOURLY_* columns the proposal listed.,approved_with_check,Main,REQUESTED_END_DATE_OF_NEED,proposed,
+employer_name,EMPLOYER_NAME,EMPLOYER_NAME,,approved,Main,EMPLOYER_NAME,proposed,
+employer_state,EMPLOYER_STATE,EMPLOYER_STATE,,approved,Main,EMPLOYER_STATE,proposed,
+worksite_state,WORKSITE_STATE,WORKSITE_STATE,,approved,Main,WORKSITE_STATE,proposed,
+worksite_county,WORKSITE_COUNTY,WORKSITE_COUNTY,"Primary worksite only. REJECTED: HOUSING_COUNTY. Free text: mixed case, typos ('Iona'), township names ('Whitewater Township') seen in FY2019 Michigan rows.",approved,Main,WORKSITE_COUNTY,proposed,FY2016 has no WORKSITE_COUNTY (ZIP/city only); FY2017 and FY2018 DO have it (contradicts the notebook note)
+worksite_city,WORKSITE_CITY,WORKSITE_CITY,,approved,Main,WORKSITE_CITY,proposed,
+worksite_postal_code,WORKSITE_POSTAL_CODE,WORKSITE_POSTAL_CODE,,approved,Main,WORKSITE_POSTAL_CODE,proposed,
+n_worksite_records,NOT AVAILABLE,TOTAL_WORKSITE_RECORDS | TOTAL_WORKSITES_RECORDS,"Name varies by year (TOTAL_WORKSITES_RECORDS in FY2021-FY2023, TOTAL_WORKSITE_RECORDS in FY2020 and FY2024+): coalesce. >1 means extra worksites live in Addendum B (Worksite), not in this row.",approved,Main,NOT AVAILABLE,proposed,FY2016-19 carry OTHER_WORKSITE_LOCATION (free text) instead: see other_worksite_text
+workers_requested,NBR_WORKERS_REQUESTED,TOTAL_WORKERS_H2A_REQUESTED,Proposal said NOT FOUND for FY2020+; the column exists.,approved,Main,NBR_WORKERS_REQUESTED,proposed,
+workers_needed,NOT AVAILABLE,TOTAL_WORKERS_NEEDED,Total workers needed (may include non-H-2A). Keep separate from workers_requested.,approved,Main,NOT AVAILABLE,proposed,
+workers_certified,NBR_WORKERS_CERTIFIED,TOTAL_WORKERS_H2A_CERTIFIED,Spec writes TOTAL_WORKERS_H-2A_CERTIFIED; actual column has no hyphen. REJECTED: CERTIFICATION_REQUIREMENTS.,approved,Main,NBR_WORKERS_CERTIFIED,proposed,
+job_title,JOB_TITLE,JOB_TITLE,"Generic (e.g. 'Farm Workers and Laborers, Crop'). REJECTED: EMPLOYER_POC_JOB_TITLE (the employer contact's title).",approved,Main,JOB_TITLE,proposed,
+primary_crop_text,PRIMARY_CROP,NOT AVAILABLE,PRIMARY_CROP exists in FY2019 ONLY. FY2020+ main files have no crop column: crop comes from Addendum A.,approved,Main,PRIMARY_CROP,proposed,PRIMARY_CROP also exists in FY2016-FY2018 (approved note says FY2019 only)
+soc_code,SOC_CODE,SOC_CODE,Format differs ('45-2092' vs '45-2092.02'): keep raw and add a 7-character base code.,approved,Main,SOC_CODE,proposed,
+soc_title,SOC_TITLE,SOC_TITLE,,approved,Main,SOC_TITLE,proposed,
+basic_wage_rate,BASIC_RATE_OF_PAY,WAGE_OFFER,Proposal said NOT FOUND for FY2020+; WAGE_OFFER is in the main file.,approved,Main,BASIC_RATE_OF_PAY,proposed,
+basic_wage_unit,BASIC_UNIT_OF_PAY,PER,"FY2019 value 'Select Pay Range' is a form placeholder -> UNKNOWN. REJECTED: SUPERVISE_*, EMP_EXPERIENCE_REQD, WORK_EXPERIENCE_MONTHS, EXPOSURE_TO_TEMPERATURES.",approved_with_check,Main,BASIC_UNIT_OF_PAY,proposed,
+piece_rate_offer,NOT AVAILABLE,PIECE_RATE_OFFER | PIECE_RATE_UNIT,,approved,Main,NOT AVAILABLE,proposed,
+master_sub_indicator,PRMARY/SUB,NOT AVAILABLE,FY2019 values PRI/SUB. FY2020+ has no master/sub column: JOINT_EMPLOYER_APPENDIX_A_ATTACHED is NOT one. Use first-row rule for FY2020+ and REPORT duplicate CASE_NUMBER counts per year (likely 0).,approved_with_check,Main,PRIMARY/SUB | PRIMARY_SUB,proposed,FY2016-17 PRIMARY/SUB; FY2018 PRIMARY_SUB; FY2019 PRMARY/SUB (DOL typo)
+joint_employer_flag,NOT AVAILABLE,JOINT_EMPLOYER_APPENDIX_A_ATTACHED | JNT_EMPLOYER_APPEND_A_ATTACHED,FY2021 uses the JNT_ spelling; FY2020 and FY2022+ use JOINT_EMPLOYER_APPENDIX_A_ATTACHED: coalesce.,approved,Main,NOT AVAILABLE,proposed,
+labor_contractor_flag,NOT AVAILABLE,H2A_LABOR_CONTRACTOR,Useful: contractor's address may differ from the worksite.,approved,Main,NOT AVAILABLE,proposed,
+association_status,ORGANIZATION_FLAG,AG_ASSN_OR_AGENCY_STATUS,AG_ASSN_OR_AGENCY_STATUS exists FY2024+ only. TYPE_OF_EMPLOYER_APPLICATION (FY2020+) is a related field. Inspect values before use. REJECTED: all ATTORNEY_AGENT_* / AGENT_ATTORNEY_* columns.,needs_inspection,Main,ORGANIZATION_FLAG,proposed,
+n_addendum_a_records,NOT AVAILABLE,TOTAL_ADDENDUM_A_RECORDS,Expected number of Addendum A rows per case: use to measure missing Addendum A data (FY2025). Also 790A_ADDENDUM_A_ATTACHED (Y/N).,approved,Main,NOT AVAILABLE,proposed,
+job_order_number,NOT AVAILABLE,JOB_ORDER_NUMBER,"FY2019 JOB_IDNUMBER is a state job-order id with a different format (e.g. 'MI9509558'): keep as swa_job_id, not as job_order_number.",approved,Main,NOT AVAILABLE,proposed,
+swa_job_id,JOB_IDNUMBER,NOT AVAILABLE,,approved,Main,JOB_IDNUMBER,proposed,
+overtime_rate,DROPPED,DROPPED,Not needed for the project; not available in FY2020+.,dropped,Main,DROPPED,proposed,
+case_number,n/a,CASE_NUMBER,,approved,Addendum A,n/a,proposed,
+job_order_number,n/a,JO_ORDER_NUMBER (FY2020-FY2024) | JOB_ORDER_NUMBER (new form),Proposal said NOT FOUND (keyword missed JO_ORDER_NUMBER). Confirm per year with an Addendum A presence matrix.,approved_with_check,Addendum A,n/a,proposed,FY2025 is the other way round: old_form has JOB_ORDER_NUMBER and New_Form has JO_ORDER_NUMBER; coalescing both names handles it (see h2a_schema_presence.csv)
+crop_id,n/a,CROP_ID,Employer-assigned; can hold text (e.g. 'Sod') as well as numbers: use as a secondary crop-text source.,approved,Addendum A,n/a,proposed,FY2025 New_Form has no CROP_ID
+crop_activity_text,n/a,CROP_AGRICULTURAL_ACTIVITY,Primary crop text. CROP_ID is a secondary source (not part of this field).,approved,Addendum A,n/a,proposed,
+wage_offer,n/a,WAGE_OFFER,REJECTED: PIECE_RATE_UNITS_SPECIAL_PAY (free text).,approved,Addendum A,n/a,proposed,
+wage_unit,n/a,PER,"Values seen: Hour, Month, Piece Rate (also 'HR','MO','PR' in layout docs). REJECTED: PIECE_RATE_UNITS_SPECIAL_PAY.",approved_with_check,Addendum A,n/a,proposed,
+piece_rate_text,n/a,PIECE_RATE_UNITS_SPECIAL_PAY,,approved,Addendum A,n/a,proposed,
+piece_rate_offer,n/a,PIECE_RATE_OFFER,Present in at least some years (seen in the combined load).,approved_with_check,Addendum A,n/a,proposed,
+work_state,n/a,WORK_STATE,"Proposal said NOT FOUND, but WORK_STATE appeared in the combined Addendum A load (empty for FY2020). Confirm which years have it.",approved_with_check,Addendum A,n/a,proposed,
+weekly_hours,BASIC_NUMBER_OF_HOURS,ANTICIPATED_NUMBER_OF_HOURS,Weekly hours offered; input to worker-hours. Daily SUNDAY_HOURS..SATURDAY_HOURS (FY2020+) are a cross-check.,proposed,Main,BASIC_NUMBER_OF_HOURS,proposed,new row (S0-4)
+experience_months,EMP_EXP_NUM_MONTHS,WORK_EXPERIENCE_MONTHS,Months of experience required; < 3 vs >= 3 separates Skill I / Skill II under the 2025 rule.,proposed,Main,EMP_EXP_NUM_MONTHS,proposed,new row (S0-4)
+experience_required_flag,EMP_EXPERIENCE_REQD,NOT AVAILABLE,Y/N flag (pre-2020 form only).,proposed,Main,EMP_EXPERIENCE_REQD,proposed,new row (S0-4)
+employment_begin_date,NOT AVAILABLE,EMPLOYMENT_BEGIN_DATE,Fallback for employment_start_date (FY2020+).,proposed,Main,NOT AVAILABLE,proposed,new row (S0-4)
+employment_finish_date,NOT AVAILABLE,EMPLOYMENT_END_DATE,Fallback for employment_end_date (FY2020+).,proposed,Main,NOT AVAILABLE,proposed,new row (S0-4)
+employer_application_type,NOT AVAILABLE,TYPE_OF_EMPLOYER_APPLICATION,"Individual / association / joint employer; with H2A_LABOR_CONTRACTOR gives contractor share.",proposed,Main,NOT AVAILABLE,proposed,new row (S0-4)
+naics_code,NAICS_CODE,NAICS_CODE,,proposed,Main,NAIC_CODE | NAICS_CODE,proposed,new row; FY2016 spells it NAIC_CODE
+full_time_flag,FULL_TIME_POSITION,NOT AVAILABLE,,proposed,Main,FULL_TIME_POSITION | FULL_TIME,proposed,new row; FY2018 spells it FULL_TIME
+other_worksite_text,OTHER_WORKSITE_LOCATION,NOT AVAILABLE,Free-text list of extra worksites (pre-2020 form).,proposed,Main,OTHER_WORKSITE_LOCATION,proposed,new row (S0-4)
+worksite_address,NOT AVAILABLE,WORKSITE_ADDRESS,,proposed,Main,NOT AVAILABLE,proposed,new row (S0-4)
+housing_county,NOT AVAILABLE,HOUSING_COUNTY,Diagnostic only (never the worksite county).,proposed,Main,NOT AVAILABLE,proposed,new row (S0-4)
+housing_type,NOT AVAILABLE,TYPE_OF_HOUSING,,proposed,Main,NOT AVAILABLE,proposed,new row (S0-4)
+housing_units,NOT AVAILABLE,TOTAL_UNITS,,proposed,Main,NOT AVAILABLE,proposed,new row (S0-4)
+housing_occupancy,NOT AVAILABLE,TOTAL_OCCUPANCY,,proposed,Main,NOT AVAILABLE,proposed,new row (S0-4)
