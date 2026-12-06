@@ -1,0 +1,6 @@
+archetype,name,share_fresh_fruit,share_processed_fruit,share_fresh_veg,share_processed_veg,share_nursery_hort,share_field_crop,share_forage_pasture,log_fruit_veg_acres,log_h2a_workers,gap_asinh
+1,high field crops,-0.297,-0.25,-0.037,0.013,-0.259,0.765,-0.66,0.426,0.175,-0.108
+2,"high fresh fruit, high processed fruit, high H-2A workers",2.657,1.942,0.145,-0.083,-0.176,-0.232,-0.371,1.091,1.252,-0.482
+3,"high fresh vegetables, high processed vegetables, high H-2A workers",0.282,0.78,4.757,3.873,0.253,-0.568,-0.391,1.062,1.128,0.593
+4,"high nursery, high processed vegetables",0.057,0.035,-0.094,0.903,4.226,-0.705,0.315,-0.126,0.286,0.455
+5,"high forage/pasture, low fruit & veg acres, low field crops",-0.383,-0.27,-0.349,-0.449,-0.205,-1.052,1.208,-1.13,-0.831,0.215

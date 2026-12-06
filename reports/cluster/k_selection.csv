@@ -1,0 +1,8 @@
+k,silhouette_kmeans,silhouette_ward,ari_kmeans_vs_ward,smallest_cluster,eligible,chosen
+2,0.2642,0.2276,0.7634,27,False,False
+3,0.3012,0.2714,0.793,11,True,False
+4,0.316,0.2997,0.7195,7,True,False
+5,0.3394,0.3175,0.8718,2,True,True
+6,0.3331,0.3143,0.874,2,True,False
+7,0.3377,0.3295,0.5853,2,True,False
+8,0.3287,0.301,0.5464,2,True,False

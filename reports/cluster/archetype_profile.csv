@@ -1,0 +1,6 @@
+archetype,name,counties,largest_counties,h2a_workers_mean,share_of_state_h2a,counties_using_h2a,fruit_veg_acres_mean,fruit_veg_share_of_acres,workers_per_1000_fruit_veg_acres,persistent_gap_counties,gap_mean_residual_sum,bill_change_C_vs_A_musd,bill_change_C_vs_A_pct,skill_i_share_of_hours
+1,high field crops,42,"Ottawa, St Joseph, Monroe, Allegan, Lenawee",6887.0,0.4479,34,95528.0359,0.0174,72.094,5,-66.9445,-8.5287,-7.4692,0.3203
+2,"high fresh fruit, high processed fruit, high H-2A workers",8,"Kent, Berrien, Van Buren, Grand Traverse, Leelanau",5777.3333,0.3757,8,54060.6335,0.143,106.8677,1,-469.4029,-4.9076,-7.4108,0.3163
+3,"high fresh vegetables, high processed vegetables, high H-2A workers",2,"Oceana, Kalkaska",1849.0,0.1202,2,19353.41,0.3373,95.5387,0,475.9233,-1.4129,-5.0493,0.154
+4,"high nursery, high processed vegetables",4,"Missaukee, Manistee, Luce, Wexford",577.3333,0.0375,4,3123.83,0.037,184.8159,0,75.5989,-0.3459,-2.8994,0.0062
+5,"high forage/pasture, low fruit & veg acres, low field crops",25,"Emmet, Charlevoix, Osceola, Cheboygan, Houghton",285.6667,0.0186,9,1349.2236,0.0034,211.7267,2,-15.1747,-0.3398,-5.1914,0.1637
