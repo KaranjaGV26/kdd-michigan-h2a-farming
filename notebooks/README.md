@@ -10,7 +10,10 @@ attached data in `data/raw/` through the project package and **keep their output
 | `02_h2a_preprocessing.ipynb` | preprocessing | field map per era, MI → certified → one row per case waterfall, derived columns, missing values, crop vs fiscal year, wage check |
 | `03_worksite_geocoding.ipynb` | preprocessing | county text → ZIP → city cascade, validation of the external ZIP/city lookup, conflicts |
 | `04_county_year_target_and_joins.ipynb` | transformation / integration | 830-row spine, worker conservation, statewide trend, top counties, Addendum B Housing join |
-| 05+ (Sprint 2–4) | integration, mining | FSA/NASS features, full panel join, models (planned) |
+| `05_crop_and_farm_features.ipynb` | transformation | FSA crop-group acres (Q9 rule, missing counties), NASS Census features and suppression |
+| `06_h2a_addenda_features.ipynb` | transformation | Addendum A crop shares and match rate, Addendum B listed workers vs requested, allocation conservation |
+| `07_panel_join_and_hypotheses.ipynb` | integration, EDA | 830-row panel from DOL + FSA + NASS, join diagnostics, H1 correlations and scatter, H2 descriptive gap |
+| 08+ (Sprints 3–4) | mining | baselines, models, reliance gap (planned) |
 
 ## Run
 

@@ -104,3 +104,20 @@ Long format. Standard Quick Stats columns (`short_desc`, `unit_desc`, `domain_de
 Missing-value rule for every planned table: no imputation.
 - **0** means the year was observed and nothing happened.
 - **NaN** means not observed or suppressed, with a `*_flag` column.
+
+## Panel (Sprint 2): `data/processed/panel.parquet`
+
+One row per `county_fips × crop_year` (83 × 10 = 830). The full column list with dtype, source
+dataset, missing share and zero share is generated on every run:
+`reports/panel/panel_columns.csv`. Column families:
+
+| Prefix / column | Source | Meaning |
+|---|---|---|
+| `county_key`, `asd_code`, `asd_desc` | NASS county crosswalk | county name and agricultural statistics district |
+| `cases`, `workers_certified` (target), `workers_requested`, `worker_hours`, `wage_hourly_wmean`, `contractor_worker_share`, `geo_*`, `h2a_any`, `h2a_year_truncated` | DOL H-2A main file | Sprint 1 county-year table |
+| `addb_housing_*`, `addb_observed` | DOL Addendum B Housing | extra housing sites by site county, FY2020+ |
+| `addb_extra_worksites`, `addb_cases_with_extra_worksite`, `workers_allocated`, `adda_<group>_share`, `adda_case_coverage`, `addenda_observed` | DOL Addenda A and B Employment | FY2020+ (D36, D37) |
+| `fsa_<group>_acres`, `fsa_fruit_acres`, `fsa_veg_acres`, `fsa_fruit_veg_acres`, `fsa_total_acres`, `fsa_fruit_veg_share`, `fsa_missing_county` | USDA FSA | planted acres by crop group (D39) |
+| `nass_<feature>`, `nass_<feature>_flag`, `nass_census_year` | USDA NASS Census | 16 county features, (D)/(Z) = NaN + flag (D38) |
+
+NaN means unobserved; 0 means observed and none. See notebooks 05–07.
