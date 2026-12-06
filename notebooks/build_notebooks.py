@@ -935,7 +935,7 @@ Next: **09 · Wage-bill exposure inputs**.
 # ── 09 exposure ───────────────────────────────────────────────────────────────
 NB09 = [
     md("""
-# 09 · Wage-bill exposure: inputs from the data, rates from the staged file
+# 09 · Wage-bill exposure: hours from the data, rates from official documents
 
 **KDD step: transformation → deployment (scenarios).** The question: how much would a county's
 H-2A wage bill change under (A) the AEWR, (B) the 2026 OEWS Skill I / II rule, (C) B with
@@ -944,17 +944,31 @@ Michigan's minimum wage from 2027?
 - **From the H-2A data (this notebook):** certified worker-hours per county in the base crop
   year, split by skill level (Skill I = fewer than 3 months of required experience), and the
   wage actually offered.
-- **From the staged file `data/external/aewr/aewr_mi.csv` only (BT-04):** the rates. No rate is
-  typed into code or config. The AEWR rows are checked against the wage offers in the data; the
-  run stops if they disagree.
+- **From official documents saved in `data/external/aewr/sources/` (BT-04, D43):** the rates.
+  `scenarios.rate_sources` reads each rate out of the Federal Register notices, the DOL FLAG
+  workbook and the Michigan statute (section 0) and writes `data/external/aewr/aewr_mi.csv`.
+  No rate is typed into code or config. The AEWR rows are then checked against the wage offers
+  in the data; the run stops if they disagree.
 
 Wage bill under a scenario = Skill I hours × its floor + Skill II hours × its floor (D40,
 PROVISIONAL). Code: `src/h2a_exposure/scenarios/`.
 """),
     code(SETUP),
-    code("""
-from h2a_exposure.scenarios import exposure, inputs
+    md("""
+## 0. Where the rates come from
 
+Every row below is read by code from the saved source file in `source_file` (SHA-256 kept).
+The FLAG workbook for the October 2025 rule is cross-checked against the Federal Register table.
+"""),
+    code("""
+from h2a_exposure.scenarios import exposure, inputs, rate_sources
+
+src = rate_sources.run(config)
+print(src[["effective_date", "end_date", "rate_type", "skill_level", "wage_usd", "aca_adjustment_usd", "source_file", "citation"]].to_string(index=False))
+print()
+print(pd.read_csv(config.paths.reports / "scenarios" / "rate_cross_checks.csv").to_string(index=False))
+"""),
+    code("""
 rate_file = inputs.rate_path(config)
 print("rate file:", rate_file, "| staged:", rate_file.exists())
 try:
@@ -992,15 +1006,40 @@ mode = w.groupby("fiscal_year").agg(cases=("w", "size"), modal_offer=("w", lambd
 mode["cases_at_mode_share"] = w.groupby("fiscal_year").apply(lambda d: (d["w"] == d["w"].mode().iloc[0]).mean()).round(3)
 mode
 """),
-    md("## 3. Scenario wage bills (needs BT-04)"),
+    md("""
+## 3. AEWR check against the data
+
+Each AEWR row of the rates file vs the wage offers of Michigan certified cases that start while
+it is in force. `match` must be True for every tested period, or the run stops.
+"""),
     code("""
-if exp is None:
-    print("Not computed: the rates file is not staged (browser task BT-04). Nothing is estimated in its place.")
-else:
-    print(pd.read_csv(config.paths.reports / "scenarios" / "aewr_vs_wage_offers.csv").to_string(index=False))
-    print(pd.read_csv(config.paths.reports / "scenarios" / "scenario_rates.csv")[["scenario", "skill_level", "floor_usd", "from"]].to_string(index=False))
-    top = exp.merge(names, on="county_fips").nlargest(15, "bill_A")
-    display(top[["county_key", "bill_A", "bill_B", "bill_C", "change_B_vs_A_pct", "change_C_vs_A_pct", "change_C_vs_A_share_of_labor_expense"]].round(3))
+assert exp is not None, "rates file not staged (BT-04)"
+chk = pd.read_csv(config.paths.reports / "scenarios" / "aewr_vs_wage_offers.csv")
+assert chk.loc[chk["tested"], "match"].all()
+chk
+"""),
+    md("## 4. Scenario floors and wage bills (base crop year)"),
+    code("""
+print(pd.read_csv(config.paths.reports / "scenarios" / "scenario_rates.csv")[["scenario", "skill_level", "floor_usd", "from"]].to_string(index=False))
+e = exp.merge(names, on="county_fips")
+tot = e[["bill_offered", "bill_A", "bill_B", "bill_C"]].sum()
+print()
+print("state total, $M:", (tot / 1e6).round(2).to_dict())
+print(f"B vs A: {tot['bill_B'] - tot['bill_A']:,.0f} $ ({(tot['bill_B'] / tot['bill_A'] - 1):.1%}); "
+      f"C vs A: {tot['bill_C'] - tot['bill_A']:,.0f} $ ({(tot['bill_C'] / tot['bill_A'] - 1):.1%})")
+"""),
+    md("""
+## 5. Exposure ranking
+
+Counties ranked by the change in their H-2A wage bill under C vs A, as a share of their NASS
+hired-labor expense (the Census-year value mapped to the base crop year). The dollar change and
+the percent change are shown too; counties without NASS hired-labor expense have NaN share.
+"""),
+    code("""
+cols = ["county_key", "workers_certified", "bill_A", "bill_B", "bill_C", "change_B_vs_A_pct", "change_C_vs_A", "change_C_vs_A_pct", "change_C_vs_A_share_of_labor_expense"]
+rank = e.sort_values("change_C_vs_A_share_of_labor_expense")[cols]
+print("counties:", len(rank), "| with NASS labor expense:", rank["change_C_vs_A_share_of_labor_expense"].notna().sum())
+rank.head(15).round(3)
 """),
 ]
 
