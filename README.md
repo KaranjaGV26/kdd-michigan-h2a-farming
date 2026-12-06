@@ -8,16 +8,16 @@ Task type: **tabular, geospatial, forecasting** · Optional modules: **none**
 
 ## Quickstart
 
-Requires [uv](https://docs.astral.sh/uv/); `make` is optional (Windows: `winget install ezwinports.make`).
-Set `PYTHONUTF8=1` on Windows.
+Requires [uv](https://docs.astral.sh/uv/). On Windows set `PYTHONUTF8=1`. The Makefile mirrors these commands, but `make` is optional.
 
 ```bash
-make setup          # uv sync --all-groups + hooks + print resolved paths   [uv sync --all-groups && uv run python -m h2a_exposure.config]
-make stage-data     # register data/raw in place, write data/MANIFEST.csv, lock raw   [uv run python -m h2a_exposure.data.stage_raw]
-make verify-data    # re-hash raw vs MANIFEST, check required inputs                 [uv run python -m h2a_exposure.data.verify]
-make discovery      # Sprint 0 reports → reports/discovery/                          [uv run python -m h2a_exposure.discovery.<catalog|h2a_profile|anchors|fsa_profile|nass_profile|feasibility>]
-make test           # all tests                                                       [uv run pytest]
-make help           # every target
+uv sync --all-groups                                   # environment
+uv run python -m h2a_exposure.config                   # print resolved paths
+uv run python -m h2a_exposure.data.stage_raw           # register data/raw in place, write data/MANIFEST.csv, lock raw
+uv run python -m h2a_exposure.data.verify              # re-hash raw vs MANIFEST, check required inputs
+uv run python -m h2a_exposure.discovery.anchors        # team anchor counts (expected / observed / pass)
+uv run python -m h2a_exposure.discovery.<catalog|h2a_profile|fsa_profile|nass_profile|feasibility>
+uv run pytest -q                                       # tests
 ```
 
 Project status, plan and decisions: `docs/agile/` (start with `sprint_0_report.md`).
@@ -59,13 +59,14 @@ version, git commit (and whether the tree was dirty), and inputs.
 ## Development
 
 ```bash
-make check          # ruff lint + ruff format --check + mypy
-make fmt            # format
-make test           # all tests
-make test-unit      # unit tests only
-make test-cov       # coverage (threshold in pyproject.toml)
-make lock           # after editing dependencies in pyproject.toml
+uv run ruff check . && uv run ruff format --check . && uv run mypy src   # lint + format + types
+uv run ruff format .                # format
+uv run pytest -q                    # all tests
+uv run pytest -q tests/unit         # unit tests only
+uv lock                             # after editing dependencies in pyproject.toml
 ```
+
+Git: one branch per sprint (`sprint-<n>-<slug>`) and one per task (`s<n>/<task-slug>`, merged into the sprint branch with `--no-ff`). `main` changes only through PRs. See `CLAUDE.md`.
 
 Add a dependency with `uv add <pkg>` (or `uv add --group dev <pkg>`), which updates
 `pyproject.toml` and `uv.lock` together. Commit both.
@@ -83,13 +84,14 @@ unfinished, remove it when fixed.
 
 | Item | Detail | Where |
 |---|---|---|
-| FY2026 Q3 not staged | H-2A main + Addendum A FY2026 Q3 are on Drive only; 2 anchors PENDING, crop year 2025 truncated | BT-01 in `docs/handoffs/browser_tasks.md` |
+| FY2026 deferred | Data window ends FY2025 (D26). FY2026 Q3 is on Drive only; crop year 2025 is flagged `h2a_year_truncated` | BT-01 (not blocking); `configs/default.yaml` |
 | Record layouts, legacy notebook + outputs not staged | Notebook audit is PROVISIONAL; FSA consolidated-CSV stacking check not run | BT-02, BT-03; `docs/notebook_audit.md` |
 | AEWR / OEWS table not collected | Needed for scenarios (Sprint 3); Skill I $13.77 vs $13.78 open | BT-04; `docs/agile/questions.md` Q3 |
 | Template example stages still present | `tabular.py`, `geospatial.py`, `forecasting.py`, `pipeline.py` are scaffold demos on synthetic data (`data/interim/samples`) | replaced from Sprint 1 |
-| FSA missing counties | Crawford (26039) never in FSA; Keweenaw (26083) absent 2019+ | Q4; `reports/discovery/fsa_mi_year_summary.csv` |
+| FSA missing counties | Crawford (26039) never in FSA; Keweenaw (26083) absent 2019+: treated as unobserved (NaN + flag) | D17; `reports/discovery/fsa_mi_year_summary.csv` |
+| FSA "Blank" intended use | Treatment undecided; provisional `_UNSPECIFIED` group | Q9; `docs/handoffs/ask_chat_01.md` |
 | Net cash farm income not in NASS pull | Exposure denominator uses labor expense | D20; optional BT-06 |
-| Raw layout differs from kickoff §4.6 | Drive mirror registered in place (disk ~6 GB free) | D08 / Q8 |
+| Raw layout differs from kickoff §4.6 | Drive mirror registered in place by decision, no duplicate copy | D08 |
 
 ## License
 

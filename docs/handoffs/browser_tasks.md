@@ -13,13 +13,13 @@ Downloads for `data/external/` (BT-04 onward) go straight into that folder.
 
 ---
 
-## BT-01: FY2026 Q3 H-2A files (Must; blocks anchors, H3, crop year 2025)
+## BT-01: FY2026 Q3 H-2A files (deferred, Could: the data window ends FY2025, D26)
 - **Source:** team Google Drive, folder `H-2A DATA/2026/` (owner of the team Drive).
   - `H-2A_Disclosure_Data_FY2026_Q3.xlsx`: 77.5 MB, Drive id `161poHZBg7iVeAU55cvs_FFrVh-NlrZdb`.
   - `H-2A_Addendum_A_FY2026_Q3.xlsx`: 3.6 MB, Drive id `1AnyZCp7HtPsSv5XWbWmGN4FsmbXDvbro`.
   - Fallback, if Drive fails: DOL OFLC Performance Data page (flag.dol.gov → Programs → Performance Data → H-2A FY2026 Q3).
 - **Save to:** `C:\dev\school\h2a_downloads\` with the original file names.
-- **Check:** after `stage_raw --source`, `verify` gives all PASS and `uv run python -m h2a_exposure.discovery.anchors` gives 38 PASS (main 20,638 rows; Addendum A 65,232 rows).
+- **Check:** add 2026 back to `data.required` / `h2a.fiscal_years` and the two anchors kept as a comment in `configs/default.yaml`. Then `verify` gives all PASS, and `uv run python -m h2a_exposure.discovery.anchors` gives 38 PASS (main 20,638 rows; Addendum A 65,232 rows).
 
 ## BT-02: DOL record layouts (Should)
 - **Source:** team Drive `H-2A DATA/<FY>/` record layout PDFs (FY2016–FY2019 main, FY2020–FY2026 main and Addendum A). Skip the FY2015 docx.

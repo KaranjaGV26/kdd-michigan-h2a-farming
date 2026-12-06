@@ -22,8 +22,8 @@ Grain: FY2016–19 one row per case × worksite (`PRMARY/SUB`, FY2018 `PRIMARY_S
 Key: `CASE_NUMBER` (FY2018: `CASE_NO`).
 
 Staged files:
-- FY2016–FY2025 Q4;
-- **FY2026 Q3 missing** (BT-01).
+- FY2016–FY2025 Q4 (the data window, D26);
+- FY2026 Q3 deferred (BT-01).
 
 National rows: FY16 11,597 · FY17 12,930 · FY18 14,452 · FY19 15,877 · FY20 14,063 · FY21 16,334 · FY22 19,088 · FY23 20,881 · FY24 22,621 · FY25 24,526.
 
@@ -42,7 +42,7 @@ National rows: FY16 11,597 · FY17 12,930 · FY18 14,452 · FY19 15,877 · FY20 
 | primary_crop_text | `PRIMARY_CROP` | `PRIMARY_CROP` | — | FY16–19 only |
 | experience_months | `EMP_EXP_NUM_MONTHS` | same | `WORK_EXPERIENCE_MONTHS` | Skill I/II proxy (< 3 months) |
 
-### H-2A Addendum A (`.../<FY>/`), FY2020–FY2025 (FY2025 = old + new form; FY2026 missing)
+### H-2A Addendum A (`.../<FY>/`), FY2020–FY2025 (FY2025 = old + new form)
 
 Grain: one row per case × crop/activity (many per case).
 Columns:
@@ -58,7 +58,9 @@ Columns:
 
 Grain: one row per case × place of employment.
 Key: `CASE_NUMBER` + `PLACE_OF_EMPLOYMENT_*`.
-Has `TOTAL_WORKERS` per worksite. `PLACE_OF_EMPLOYMENT_COUNTY` exists only in FY2025; other years have city/ZIP only. Housing files are staged but not profiled yet.
+Has `TOTAL_WORKERS` per worksite. `PLACE_OF_EMPLOYMENT_COUNTY` exists only in FY2025; other years have city/ZIP only.
+
+Addendum B Housing (FY2020–2025) is staged but not profiled yet (S1-6). All addenda are used as FY2020+ enrichment (D27).
 
 ### FSA crop acreage (`data/raw/USDA Crop Acreage Data/<year>/`), USDA FSA FOIA
 
@@ -94,7 +96,8 @@ Long format. Standard Quick Stats columns (`short_desc`, `unit_desc`, `domain_de
 | `dim_county` | `data/processed/dim_county.parquet` | `county_fips` (83) | Sprint 1 | `county_fips`, `county_name`, `county_norm`, `asd_code` |
 | `h2a_cases` | `data/interim/h2a_cases.parquet` | `fiscal_year`, `case_number` (master rows, MI worksite) | Sprint 1 | canonical fields + `certified`, `crop_year`, `county_fips`, `geo_method` (county_text / zip / city / unresolved), `geo_conflict`, `weeks`, `worker_hours`, `wage_hourly`, `wage_unit_flag` |
 | `h2a_county_year` | `data/interim/h2a_county_year.parquet` | `county_fips`, `crop_year` | Sprint 1 | `cases`, `workers_certified`, `worker_hours`, `h2a_year_truncated` |
-| `fsa_county_year` | `data/interim/fsa_county_year.parquet` | `county_fips`, `crop_year` | Sprint 2 | `acres_<group>` per crop group, `acres_net`, `failed_acres`, `prevented_acres`, `fsa_missing_county` |
+| `fsa_county_year` | `data/interim/fsa_county_year.parquet` | `county_fips`, `crop_year` | Sprint 2 | `acres_<group>` per crop group, `acres_net`, `failed_acres`, `prevented_acres`, `fsa_missing_county` (1 → all acres NaN, unobserved: Crawford; Keweenaw 2019+) |
+| `h2a_addendum_county_year` | `data/interim/h2a_addendum_county_year.parquet` | `county_fips`, `crop_year` (FY2020+; earlier = NaN) | Sprint 2 | `n_worksites`, `addb_workers_allocated`, `share_multi_worksite`, `adda_share_<activity group>`, `adda_coverage`, `housing_capacity`, `addenda_era` |
 | `nass_county_period` | `data/interim/nass_county_period.parquet` | `county_fips`, `census_year` → mapped to crop years | Sprint 2 | `hired_workers`, `hired_labor_expense`, `contract_labor_expense`, `horticulture_sales`, … plus `<col>_flag` (`D`/`Z`) |
 | `panel` | `data/processed/panel.parquet` | `county_fips` × `crop_year` (83 × 10 = 830) | Sprint 2 | spine + all of the above; zero vs NaN kept apart (`h2a_observed`) |
 

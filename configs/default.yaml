@@ -40,8 +40,9 @@ data:
   min_free_gb: 2.0
   make_read_only: true
   required:
-    h2a_main: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
-    h2a_addendum_a: [2020, 2021, 2022, 2023, 2024, 2025, 2026]
+    # data window ends FY2025 for now (review 2026-12-06); add 2026 back once BT-01 is staged
+    h2a_main: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+    h2a_addendum_a: [2020, 2021, 2022, 2023, 2024, 2025]
     fsa_snapshot: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
   required_nass_files:
     - nass_census_county_mi.csv
@@ -51,7 +52,7 @@ data:
 
 # ── H-2A ──────────────────────────────────────────────────────────────────────
 h2a:
-  fiscal_years: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
+  fiscal_years: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]   # 10-year window; FY2026 deferred
   michigan_values: [MI, MICHIGAN]     # compared after strip + upper-case; worksite state only
   certified_substring: CERTIFICATION  # every status containing it (PARTIAL, EXPIRED incl.)
   field_map: field_map.csv            # configs/field_map.csv (approved + proposed rows)
@@ -81,8 +82,9 @@ nass:
 # ── discovery anchors (S0-4/S0-5): a mismatch means the loader behaves differently ─
 discovery:
   anchors:
-    main_rows: {2019: 15877, 2020: 14063, 2021: 16334, 2022: 19088, 2023: 20881, 2024: 22621, 2025: 24526, 2026: 20638}
-    addendum_a_rows: {"2020": 30075, "2021": 43291, "2022": 49665, "2023": 58860, "2024": 61622, "2025_old": 67783, "2025_new": 2313, "2026": 65232}
+    main_rows: {2019: 15877, 2020: 14063, 2021: 16334, 2022: 19088, 2023: 20881, 2024: 22621, 2025: 24526}
+    # deferred with FY2026: main_rows 2026 = 20638, addendum_a_rows 2026 = 65232
+    addendum_a_rows: {"2020": 30075, "2021": 43291, "2022": 49665, "2023": 58860, "2024": 61622, "2025_old": 67783, "2025_new": 2313}
     fy2019_mi_rows: 273
     fy2019_mi_cases: 271
     fy2019_mi_status: {"CERTIFICATION": 216, "CERTIFICATION EXPIRED": 43, "DENIED": 8, "WITHDRAWN": 3, "PARTIAL CERTIFICATION": 2, "PARTIAL CERTIFICATION EXPIRED": 1}

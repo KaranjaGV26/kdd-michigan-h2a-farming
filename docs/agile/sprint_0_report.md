@@ -7,6 +7,22 @@
 
 **Sprint 0 goal.** Stage the data locally and reproducibly, and answer from the data everything later sprints need. Then plan. No modelling code.
 
+## 0. Review outcomes (2026-12-06, applied on branch `s0/apply-review-decisions`)
+
+| Item | Outcome |
+|---|---|
+| Commit trailer | The Claude co-author line was removed from the Sprint 0 commit (message reworded; it had not been pushed). Commits carry no AI co-author trailers from now on (D28). |
+| Deadline | Presentation **Dec 7, 2026** (D24). Report date still open (Q1b; assumed Dec 12). |
+| Commands | **`uv run`** everywhere (D25); `make` stays optional. |
+| Missing FSA counties | **Unobserved**: NaN + `fsa_missing_county` (D17). |
+| Panel window | **10 crop years, 2016–2025** (D14). |
+| Data window | **Up to FY2025 for now** (D26). FY2026 is removed from `data.required`/`h2a.fiscal_years`, and its anchors are kept as a comment. **verify now passes everything; anchors 36/36 PASS.** BT-01 is no longer blocking. |
+| Target | **Certified workers** per county × crop year (D15). |
+| Raw data | **Kept in place**, no duplicate copy (D08). |
+| FSA "Blank" | Undecided. The provisional `_UNSPECIFIED` default stays, and the question went to `ask_chat_01.md` Q7 (Q9). |
+| Addenda | Used as additional H-2A information (FY2020+): Addendum A activity shares and offers; Addendum B worksites, worker allocation and housing (D27; backlog E2-7; tasks S1-6, S2-5). |
+| Git | Branch per sprint and per task, merged with `--no-ff`; `main` only through PRs (D28; `CLAUDE.md`). |
+
 ## 1. Summary
 
 | Task | Status | Notes |
@@ -53,18 +69,18 @@ data/         README.md  MANIFEST.csv  .gitkeep (raw/ interim/ processed/ legacy
 
 ## 3. How to validate
 
-Bash (Git Bash). Set `export PYTHONUTF8=1` first. With `make` installed, use the targets on the left; otherwise use the commands on the right.
+Bash (Git Bash), from the repo root:
 
 ```bash
 cd /c/dev/school/kdd-michigan-h2a-farming && export PYTHONUTF8=1
-make test         # uv run pytest -q                                   → 66 passed
-make check        # uv run ruff check . && uv run ruff format --check . && uv run mypy src   → all clean
-make setup        # uv run python -m h2a_exposure.config               → prints resolved paths (raw … field_map; source "(in place: data/raw)")
-make stage-data   # uv run python -m h2a_exposure.data.stage_raw       → "copied 0 file(s)"; 108 rows, all skipped_same
-make verify-data  # uv run python -m h2a_exposure.data.verify          → 108 hash PASS; FAIL only required h2a_main 2026 + h2a_addendum_a 2026 (exit 1 until BT-01)
-make anchors      # uv run python -m h2a_exposure.discovery.anchors    → {'PASS': 36, 'PENDING': 2} (the 2 are FY2026)
-make discovery    # catalog, h2a_profile, anchors, fsa_profile, nass_profile, feasibility (a few minutes; reads parquet caches)
-du -sh data/raw/*  # → H-2A DATA 320M · NASS_MI 118M · USDA Crop Acreage Data 1.3G
+uv run pytest -q                                          # → 66 passed
+uv run ruff check . && uv run ruff format --check . && uv run mypy src   # → all clean
+uv run python -m h2a_exposure.config                      # → resolved paths; source "(in place: data/raw)"
+uv run python -m h2a_exposure.data.stage_raw              # → "copied 0 file(s)"; 108 rows, all skipped_same
+uv run python -m h2a_exposure.data.verify                 # → exit 0: 108 hash PASS, 30/30 required inputs PASS (window FY2016–2025)
+uv run python -m h2a_exposure.discovery.anchors           # → {'PASS': 36}
+uv run python -m h2a_exposure.discovery.feasibility       # → panel-window table (2016–2025: 830 county-years, 62 active counties)
+du -sh data/raw/*                                         # → H-2A DATA 320M · NASS_MI 118M · USDA Crop Acreage Data 1.3G
 ```
 
 **Open these 5 files:**
@@ -72,16 +88,16 @@ du -sh data/raw/*  # → H-2A DATA 320M · NASS_MI 118M · USDA Crop Acreage Dat
 2. `reports/discovery/anchors_check.csv`: expected / observed / result for every team anchor.
 3. `docs/feasibility_matrix.md`: status of every target, feature and scenario input; the panel-window table and recommendation.
 4. `reports/discovery/fsa_mi_profile.md` + `configs/fsa_crop_group_map.csv`: review the proposed crop groups (Q9).
-5. `docs/agile/questions.md`: answer Q1–Q10.
+5. `docs/agile/questions.md`: the open questions Q1b, Q3, Q5, Q9.
 
 ## 4. Anchor and invariant results
 
 | Check | Expected | Observed | Result |
 |---|---|---|---|
 | Main rows FY2019–FY2025 | 15,877 / 14,063 / 16,334 / 19,088 / 20,881 / 22,621 / 24,526 | same | PASS ×7 |
-| Main rows FY2026 Q3 | 20,638 | — | **PENDING (BT-01)** |
+| Main rows FY2026 Q3 | 20,638 | — | deferred (window ends FY2025, D26) |
 | Addendum A rows FY2020–24, FY2025 old / new | 30,075 / 43,291 / 49,665 / 58,860 / 61,622 / 67,783 / 2,313 | same | PASS ×7 |
-| Addendum A rows FY2026 | 65,232 | — | **PENDING (BT-01)** |
+| Addendum A rows FY2026 | 65,232 | — | deferred (window ends FY2025, D26) |
 | FY2019 MI worksite rows / cases | 273 / 271 | 273 / 271 | PASS |
 | FY2019 MI statuses (6) and certified-type rows | 216/43/8/3/2/1; 262 | same | PASS ×7 |
 | FY2020–25 national / MI / MI certified rows | 117,513 / 2,880 / 2,806 | same | PASS |
@@ -89,21 +105,15 @@ du -sh data/raw/*  # → H-2A DATA 320M · NASS_MI 118M · USDA Crop Acreage Dat
 | MI case share with Addendum A FY2020–25 | .47 .49 .38 .34 .35 .33 | same | PASS ×6 |
 | FSA 2019 MI rows (010220 / 080119): cumulative | 6,206 / 5,996 | same | PASS |
 | Every raw file vs MANIFEST SHA-256 | 108 | 108 | PASS |
-| Required inputs present | 32 | 30 | FAIL ×2 (FY2026) |
+| Required inputs present (FY2016–2025) | 30 | 30 | PASS |
 | `src/` never reads the source root (test) | 0 hits | 0 | PASS |
 | FIPS `^26\d{3}$` in the county dimension; 83 unique | 83 | 83 | PASS |
 
 ## 5. Decisions and questions
 
-All 23 decisions are in `docs/agile/decisions_log.md`. **PROVISIONAL**:
-- **D08** in-place raw layout;
-- **D13** text-over-ZIP precedence;
-- **D14** window 2016–2025;
-- **D15** target = certified workers;
-- **D16** MI-only scope;
-- **D17** missing FSA counties = 0 + flag;
-- **D18** "Blank" use → UNSPECIFIED;
-- **D19** primary worksite main, Addendum B sensitivity.
+All 28 decisions are in `docs/agile/decisions_log.md`.
+- **Decided by you on 2026-12-06:** D08 data in place; D14 window 2016–2025; D15 target = certified workers; D17 missing FSA counties = unobserved; D19 primary worksite + Addendum B sensitivity; D24 presentation Dec 7; D25 `uv run`; D26 data to FY2025; D27 addenda as H-2A enrichment; D28 git branching, no co-author trailers.
+- **Still PROVISIONAL:** D13 text-over-ZIP precedence (Q5); D16 Michigan-only scope (kickoff); D18 "Blank" use → UNSPECIFIED (Q9); the report date in D24 (Q1b).
 
 Notable TAKEN decisions:
 - **D09** `configs/default.yaml` and `python -m h2a_exposure.config`, which stand in for `config.yaml` and `utils.config` (skill naming);
@@ -111,28 +121,23 @@ Notable TAKEN decisions:
 
 No data contradicts a fixed §3 decision.
 
-**Questions** (details and options in `questions.md`; defaults in **bold**):
-1. FINAL_DEADLINE: **presentation in the week of Dec 7, report by Dec 12** · other date · no deadline.
-2. Install make: **`winget install ezwinports.make`** · keep `uv run`.
-3. Skill I 2026: **$13.78** · $13.77.
-4. FSA-missing counties (Crawford; Keweenaw 2019+): **0 acres + flag** · NaN.
-5. County text vs ZIP conflict: **text wins + `geo_conflict`** · ZIP wins · drop.
-6. Panel window: **2016–2025** · 2019–2025.
-7. Target: **certified workers** · worker-hours.
-8. Raw layout: **keep in place** · re-copy to the §4.6 layout.
-9. FSA "Blank" intended use: **UNSPECIFIED group** · pro-rata (imputation).
-10. Multi-worksite: **primary main + Addendum B sensitivity** · Addendum B main for FY2020+.
+**Questions.** Answered on 2026-12-06: Q1 (presentation Dec 7), Q2, Q4, Q6, Q7, Q8, Q10 (see section 0).
+Still open (defaults in **bold**; details in `questions.md`):
+- Q1b. Report deadline: **Dec 12** · other date.
+- Q3. Skill I 2026: **$13.78** · $13.77.
+- Q5. County text vs ZIP conflict: **text wins + `geo_conflict`** · ZIP wins · drop.
+- Q9. FSA "Blank" intended use: **UNSPECIFIED group** · treat as fresh · pro-rata (imputation). Also sent to the domain chat.
 
 ## 6. Handoffs
 
 - `docs/handoffs/browser_tasks.md`:
-  - **BT-01 (Must, now):** FY2026 Q3 main + Addendum A from Drive, then `stage_raw --source`.
+  - BT-01 (deferred, D26): FY2026 Q3 main + Addendum A from Drive, then `stage_raw --source`.
   - BT-02: record layouts.
   - BT-03: legacy notebook + outputs (finishes S0-7).
   - **BT-04 (Must before Sprint 3):** AEWR/OEWS CSV.
   - BT-05: county boundaries.
   - BT-06: net cash farm income (optional).
-- `docs/handoffs/ask_chat_01.md`: 6 domain questions (Skill I/II assignment, binding wage, ACA direction, reversal rate, certified vs admitted, horticulture proxy).
+- `docs/handoffs/ask_chat_01.md`: 7 domain questions (Skill I/II assignment, binding wage, ACA direction, reversal rate, certified vs admitted, horticulture proxy, FSA "Blank" intended use).
 - **Inputs that are not staged (on Drive, not on this disk):**
   - FY2026 Q3 main (77.5 MB) and Addendum A (3.6 MB);
   - all record layouts;
@@ -142,22 +147,27 @@ No data contradicts a fixed §3 decision.
 
 ## 7. Git
 
-Committed locally on `sprint-0-discovery` (conventional message, below). **Not pushed.**
+Branches (nothing pushed):
+- `sprint-0-discovery`: the Sprint 0 commit, reworded without the co-author line, plus a `--no-ff` merge of the task branch below.
+- `s0/apply-review-decisions`: this review's changes.
 
 ```bash
-git status                     # nothing under data/ except README.md, MANIFEST.csv, .gitkeep; no *.parquet/*.xlsx/.env
-git log --oneline -5
-ssh -T git@github-school       # check SSH auth (remote git@github-school:KaranjaGV26/kdd-michigan-h2a-farming.git)
+git status                                  # nothing under data/ except README.md, MANIFEST.csv, .gitkeep; no *.parquet/*.xlsx/.env
+git log --oneline --graph -6
+ssh -T git@github-school                    # check SSH auth (remote git@github-school:KaranjaGV26/kdd-michigan-h2a-farming.git)
 git push -u origin sprint-0-discovery
-# then open a PR sprint-0-discovery -> main (or merge after review)
+git push -u origin s0/apply-review-decisions   # optional: keeps the task branch visible on GitHub
+# then open a PR sprint-0-discovery -> main, review, merge
 ```
+
+Sprint 1 starts on `sprint-1-h2a-harmonize`. Cut it from `main` once the Sprint 0 PR is merged, or from `sprint-0-discovery` until then.
 
 ## Next sprint
 
 **Sprint 1: harmonized H-2A case table and county-year target.**
-**Goal:** one MI certified case table FY2016–2025 (+FY2026 after BT-01), geocoded with `geo_method`/`geo_conflict`, with `crop_year`, worker-hours and hourly wage, aggregated to `county_fips × crop_year` with `h2a_year_truncated`. Anchors are reproduced from the harmonized table.
+**Branch:** `sprint-1-h2a-harmonize`. **Goal:** one MI certified case table FY2016–2025, geocoded with `geo_method`/`geo_conflict`, with `crop_year`, worker-hours and hourly wage, aggregated to `county_fips × crop_year` with `h2a_year_truncated`. Anchors are reproduced from the harmonized table.
 
 First three tasks:
-- **S1-1:** `ingest/h2a.py` loader (+ stage FY2026 if BT-01 is done).
-- **S1-2:** `harmonize/h2a.py`, the canonical table with master-row and MI/certified waterfalls.
-- **S1-3:** `geo/geocode.py`, the text → ZIP → city cascade with conflict flags.
+- **S1-1:** `ingest/h2a.py` loader for main + Addendum A + Addendum B (branch `s1/ingest-h2a`).
+- **S1-2:** `harmonize/h2a.py`, the canonical table with master-row and MI/certified waterfalls (branch `s1/harmonize-cases`).
+- **S1-3:** `geo/geocode.py`, the text → ZIP → city cascade with conflict flags (branch `s1/geocode-cascade`).
