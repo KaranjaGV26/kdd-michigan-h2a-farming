@@ -17,9 +17,9 @@ Personas:
 ## E2 H-2A harmonization (M)
 | ID | Story | AC | Size | Deps | Pri |
 |---|---|---|---|---|---|
-| E2-1 | As an analyst I want one canonical case table for FY2016–2026 via `field_map.csv` | Columns as in the data dictionary; master-row and MI/certified waterfalls saved; anchors PASS | M | E1-1 | M |
-| E2-2 | As an analyst I want every case geocoded to a county FIPS | Cascade text → ZIP → city → unresolved; `geo_method`, `geo_conflict`; unresolved ≤ 1 case per year | M | E2-1 | M |
-| E2-3 | As an analyst I want worker-hours and hourly wages per case | `weeks`, `worker_hours`, `wage_hourly`; non-hourly flagged; unit tests | S | E2-1 | M |
+| E2-1 | ✅ Sprint 1 · As an analyst I want one canonical case table for FY2016–2026 via `field_map.csv` | Columns as in the data dictionary; master-row and MI/certified waterfalls saved; anchors PASS | M | E1-1 | M |
+| E2-2 | ✅ Sprint 1 · As an analyst I want every case geocoded to a county FIPS | Cascade text → ZIP → city → unresolved; `geo_method`, `geo_conflict`; unresolved ≤ 1 case per year | M | E2-1 | M |
+| E2-3 | ✅ Sprint 1 · As an analyst I want worker-hours and hourly wages per case | `weeks`, `worker_hours`, `wage_hourly`; non-hourly flagged; unit tests | S | E2-1 | M |
 | E2-4 | As an analyst I want season and contractor features (start month, length, contractor share FY2020+) | Columns + tests | S | E2-1 | S |
 | E2-5 | As an analyst I want an FY2020+ Addendum B worksite allocation | Weights sum to 1 per case (worker conservation test) | M | E2-1 | S |
 | E2-6 | As an analyst I want FY2026 Skill I/II tier inference from wage offers | Shares by county; thresholds from config | M | E1-4 | C |
