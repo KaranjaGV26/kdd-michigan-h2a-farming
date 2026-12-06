@@ -114,6 +114,22 @@ nass:
     2017: [2016, 2021]
     2022: [2022, 2025]
 
+# ── models (Sprint 3+): time-based splits only ─────────────────────────────────
+models:
+  target: workers_certified
+  train_end: 2022                     # fit on crop years <= 2022
+  val_year: 2023
+  test_year: 2024                     # crop year 2025 is truncated (FY2026 not loaded): never scored
+  backtest_origins: [2018, 2019, 2020, 2021, 2022, 2023]   # fit <= t, predict t + 1
+  nnls_features:                      # FSA planted acres by crop group (panel columns)
+    - fsa_fresh_fruit_acres
+    - fsa_processed_fruit_acres
+    - fsa_fresh_veg_acres
+    - fsa_processed_veg_acres
+    - fsa_nursery_hort_acres
+    - fsa_field_crop_acres
+    - fsa_forage_pasture_acres
+
 # ── discovery anchors (S0-4/S0-5): a mismatch means the loader behaves differently ─
 discovery:
   anchors:
