@@ -15,6 +15,7 @@ NEEDED = [
     CFG.paths.processed / "predictions_hurdle.parquet",
     CFG.paths.reports / "scenarios" / "exposure.csv",
     CFG.paths.reports / "models" / "reliance_gap.csv",
+    CFG.paths.reports / "cluster" / "archetype_profile.csv",
 ]
 pytestmark = pytest.mark.skipif(not all(p.exists() for p in NEEDED), reason="pipeline not run")
 

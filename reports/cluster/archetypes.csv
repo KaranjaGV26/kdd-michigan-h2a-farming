@@ -1,0 +1,82 @@
+county_fips,county_key,archetype,archetype_name,silhouette,ward_cluster
+26001,ALCONA,5,"high forage/pasture, low fruit & veg acres, low field crops",0.42554566755093315,3
+26003,ALGER,5,"high forage/pasture, low fruit & veg acres, low field crops",0.6018800923131327,3
+26005,ALLEGAN,1,high field crops,0.4434041530609095,0
+26007,ALPENA,1,high field crops,0.1446469248075669,3
+26009,ANTRIM,2,"high fresh fruit, high processed fruit, high H-2A workers",0.18416729068265783,1
+26011,ARENAC,1,high field crops,0.35739380731962433,0
+26013,BARAGA,5,"high forage/pasture, low fruit & veg acres, low field crops",0.5660785714315303,3
+26015,BARRY,1,high field crops,0.41166459962124885,0
+26017,BAY,1,high field crops,0.39270336529239586,0
+26019,BENZIE,2,"high fresh fruit, high processed fruit, high H-2A workers",0.3245088088135049,1
+26021,BERRIEN,2,"high fresh fruit, high processed fruit, high H-2A workers",-0.12538640433531864,1
+26023,BRANCH,1,high field crops,0.39984238163408736,0
+26025,CALHOUN,1,high field crops,0.348896616589569,0
+26027,CASS,1,high field crops,0.41852242976901205,0
+26029,CHARLEVOIX,5,"high forage/pasture, low fruit & veg acres, low field crops",0.2421181222889052,3
+26031,CHEBOYGAN,5,"high forage/pasture, low fruit & veg acres, low field crops",0.4573378807025049,3
+26033,CHIPPEWA,5,"high forage/pasture, low fruit & veg acres, low field crops",0.5653506980218336,3
+26035,CLARE,5,"high forage/pasture, low fruit & veg acres, low field crops",0.3733279036312594,3
+26037,CLINTON,1,high field crops,0.41259410276622,0
+26041,DELTA,5,"high forage/pasture, low fruit & veg acres, low field crops",0.3491548743760937,3
+26043,DICKINSON,5,"high forage/pasture, low fruit & veg acres, low field crops",0.2133110564734559,3
+26045,EATON,1,high field crops,0.44639670927772185,0
+26047,EMMET,5,"high forage/pasture, low fruit & veg acres, low field crops",0.3213715616009784,3
+26049,GENESEE,1,high field crops,0.47291226109802653,0
+26051,GLADWIN,1,high field crops,0.11159540622982043,3
+26053,GOGEBIC,5,"high forage/pasture, low fruit & veg acres, low field crops",0.5854882118913546,3
+26055,GRAND TRAVERSE,2,"high fresh fruit, high processed fruit, high H-2A workers",0.006178662619728717,1
+26057,GRATIOT,1,high field crops,0.4959463181157715,0
+26059,HILLSDALE,1,high field crops,0.3817854263489707,0
+26061,HOUGHTON,5,"high forage/pasture, low fruit & veg acres, low field crops",0.5626356320137139,3
+26063,HURON,1,high field crops,0.3539467099318653,0
+26065,INGHAM,1,high field crops,0.33866117945859137,0
+26067,IONIA,1,high field crops,0.44226129349915927,0
+26069,IOSCO,5,"high forage/pasture, low fruit & veg acres, low field crops",0.10484360172195001,3
+26071,IRON,5,"high forage/pasture, low fruit & veg acres, low field crops",0.44920201246684627,3
+26073,ISABELLA,1,high field crops,0.4317950834929339,0
+26075,JACKSON,1,high field crops,0.2847799112382334,0
+26077,KALAMAZOO,1,high field crops,0.36491349128633177,0
+26079,KALKASKA,3,"high fresh vegetables, high processed vegetables, high H-2A workers",0.17830473915528727,2
+26081,KENT,2,"high fresh fruit, high processed fruit, high H-2A workers",0.03111560023739902,1
+26085,LAKE,5,"high forage/pasture, low fruit & veg acres, low field crops",0.15334575362325162,3
+26087,LAPEER,1,high field crops,0.3646223445995151,0
+26089,LEELANAU,2,"high fresh fruit, high processed fruit, high H-2A workers",0.27780707354571893,1
+26091,LENAWEE,1,high field crops,0.4918918719092605,0
+26093,LIVINGSTON,1,high field crops,0.31669911033998416,0
+26095,LUCE,4,"high nursery, high processed vegetables",0.04136987966670102,4
+26097,MACKINAC,5,"high forage/pasture, low fruit & veg acres, low field crops",0.5688789722967232,3
+26099,MACOMB,1,high field crops,0.4104485378057422,0
+26101,MANISTEE,4,"high nursery, high processed vegetables",0.34353042199900063,4
+26103,MARQUETTE,5,"high forage/pasture, low fruit & veg acres, low field crops",0.6027045883807279,3
+26105,MASON,1,high field crops,0.38926092238741095,0
+26107,MECOSTA,1,high field crops,0.21869482812113628,0
+26109,MENOMINEE,5,"high forage/pasture, low fruit & veg acres, low field crops",0.2872073347613881,3
+26111,MIDLAND,1,high field crops,0.36802078207628786,0
+26113,MISSAUKEE,4,"high nursery, high processed vegetables",0.3082194204440529,4
+26115,MONROE,1,high field crops,0.37574525335607384,0
+26117,MONTCALM,1,high field crops,0.3151465989456589,0
+26119,MONTMORENCY,5,"high forage/pasture, low fruit & veg acres, low field crops",0.19382422228790955,3
+26121,MUSKEGON,2,"high fresh fruit, high processed fruit, high H-2A workers",0.1440681432328633,1
+26123,NEWAYGO,1,high field crops,0.3224137648261304,0
+26125,OAKLAND,1,high field crops,0.25122870084127197,0
+26127,OCEANA,3,"high fresh vegetables, high processed vegetables, high H-2A workers",0.12011637541376323,2
+26129,OGEMAW,5,"high forage/pasture, low fruit & veg acres, low field crops",0.09858536141590078,3
+26131,ONTONAGON,5,"high forage/pasture, low fruit & veg acres, low field crops",0.5724332062177223,3
+26133,OSCEOLA,5,"high forage/pasture, low fruit & veg acres, low field crops",0.1363894513290856,3
+26135,OSCODA,5,"high forage/pasture, low fruit & veg acres, low field crops",0.5942489160307165,3
+26137,OTSEGO,1,high field crops,0.16289254826861213,0
+26139,OTTAWA,1,high field crops,0.2707088450020573,0
+26141,PRESQUE ISLE,1,high field crops,0.18172256128444308,3
+26143,ROSCOMMON,5,"high forage/pasture, low fruit & veg acres, low field crops",0.5096688434558339,3
+26145,SAGINAW,1,high field crops,0.4860124218333325,0
+26147,ST CLAIR,1,high field crops,0.4938103054674555,0
+26149,ST JOSEPH,1,high field crops,0.3170235977816529,0
+26151,SANILAC,1,high field crops,0.47158720865690756,0
+26153,SCHOOLCRAFT,5,"high forage/pasture, low fruit & veg acres, low field crops",0.5755593345104385,3
+26155,SHIAWASSEE,1,high field crops,0.31232791646608776,0
+26157,TUSCOLA,1,high field crops,0.5093953847373742,0
+26159,VAN BUREN,2,"high fresh fruit, high processed fruit, high H-2A workers",0.1751982746265756,1
+26161,WASHTENAW,1,high field crops,0.47260343768620916,0
+26163,WAYNE,1,high field crops,0.3216463615595419,0
+26165,WEXFORD,4,"high nursery, high processed vegetables",0.09515628572058223,4
