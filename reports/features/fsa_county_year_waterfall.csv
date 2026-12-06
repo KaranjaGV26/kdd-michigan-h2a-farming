@@ -1,0 +1,21 @@
+waterfall,step,rows_in,removed,rows_out,reason,crop_year
+fsa_county_year,2016 Michigan rows,6326,0,6326,2016_fsa_acres_010417.xlsx,2016
+fsa_county_year,2016 county in crosswalk,6326,0,6326,county code not one of the 83,2016
+fsa_county_year,2017 Michigan rows,5762,0,5762,2017_fsa_acres_010418.xlsx,2017
+fsa_county_year,2017 county in crosswalk,5762,0,5762,county code not one of the 83,2017
+fsa_county_year,2018 Michigan rows,5716,0,5716,2018_fsa_acres_012819.xlsx,2018
+fsa_county_year,2018 county in crosswalk,5716,0,5716,county code not one of the 83,2018
+fsa_county_year,2019 Michigan rows,6206,0,6206,2019_fsa_acres_web_010220.xlsx,2019
+fsa_county_year,2019 county in crosswalk,6206,0,6206,county code not one of the 83,2019
+fsa_county_year,2020 Michigan rows,6292,0,6292,2020_fsa_acres_web_010521.xlsx,2020
+fsa_county_year,2020 county in crosswalk,6292,0,6292,county code not one of the 83,2020
+fsa_county_year,2021 Michigan rows,6318,0,6318,2021_fsa_acres_web_010322.xlsx,2021
+fsa_county_year,2021 county in crosswalk,6318,0,6318,county code not one of the 83,2021
+fsa_county_year,2022 Michigan rows,5929,0,5929,2022_fsa_acres_web_010323.xlsx,2022
+fsa_county_year,2022 county in crosswalk,5929,0,5929,county code not one of the 83,2022
+fsa_county_year,2023 Michigan rows,5869,0,5869,2023_fsa_acres_web_010224.xlsx,2023
+fsa_county_year,2023 county in crosswalk,5869,0,5869,county code not one of the 83,2023
+fsa_county_year,2024 Michigan rows,5796,0,5796,2024_fsa_acres_010225.xlsx,2024
+fsa_county_year,2024 county in crosswalk,5796,0,5796,county code not one of the 83,2024
+fsa_county_year,2025 Michigan rows,6107,0,6107,2025_fsa_acres_web_010526.xlsx,2025
+fsa_county_year,2025 county in crosswalk,6107,0,6107,county code not one of the 83,2025
