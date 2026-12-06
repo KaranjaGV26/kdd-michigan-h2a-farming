@@ -77,16 +77,21 @@ Sources, retrieval dates and licences: [`data/README.md`](data/README.md).
 Column definitions: [`docs/data_dictionary.md`](docs/data_dictionary.md).
 Model documentation: [`docs/model_card.md`](docs/model_card.md).
 
-## Sprint 1 pipeline (H-2A)
+## Pipeline (Sprints 1–2)
 
 ```bash
 uv run python -m h2a_exposure.harmonize.h2a           # Michigan certified cases, one row per case
 uv run python -m h2a_exposure.geo.geocode             # worksite county (text -> ZIP -> city)
 uv run python -m h2a_exposure.harmonize.county_year   # 83 counties x 2016-2025 target table
 uv run python -m h2a_exposure.harmonize.housing       # Addendum B Housing features (FY2020+)
+uv run python -m h2a_exposure.features.fsa            # FSA crop-group acres per county x crop year
+uv run python -m h2a_exposure.features.nass           # NASS Census features, mapped to crop years
+uv run python -m h2a_exposure.features.addenda        # Addendum A crop shares, Addendum B worksites (FY2020+)
+uv run python -m h2a_exposure.panel.spine             # the 830-row panel -> data/processed/panel.parquet
+uv run python notebooks/build_notebooks.py            # notebooks 01-07, executed on the data
 ```
 
-Outputs go to `data/interim/h2a/` (git-ignored) and row-count waterfalls to `reports/harmonize/`.
+Outputs go to `data/interim/` and `data/processed/` (git-ignored). Waterfalls and diagnostics go to `reports/harmonize/`, `reports/features/` and `reports/panel/`.
 
 ## Known issues and open work
 
@@ -100,7 +105,8 @@ unfinished, remove it when fixed.
 | Wage-rate scenario parameters unverified | AEWR / Skill I / II rates in `configs/default.yaml` are policy inputs, not in the attached data. $18.15 is checked against FY2025 offers in notebook 02; the 2026 rates can't be checked until FY2026 is loaded. Nothing uses them yet | D34; BT-04 |
 | ZIP→county validation file not staged | 245 text-vs-ZIP conflicts can't be told apart from border ZIPs until it is; `geo.geocode` picks it up automatically | BT-07; D30 |
 | Main-form housing site not in housing features | `harmonize.housing` counts Addendum B extra sites only | D32; Sprint 2 |
-| Addendum A / B Employment features not built | Loaders exist (`ingest.h2a`); crop shares and worksite allocation are Sprint 2 work | E2-5, E2-7 |
+| Addendum A crop text | ~45% of activity rows name a task, not a crop (UNMATCHED); keyword list in config | D37; notebook 06 |
+| Addendum B worksites without ZIP | 1,531–1,990 allocated workers a year (FY2020–24) sit at MI worksites with no ZIP or unique city: reported, not placed | D36; notebook 06 |
 | FSA missing counties | Crawford (26039) never in FSA; Keweenaw (26083) absent 2019+: treated as unobserved (NaN + flag) | D17; `reports/discovery/fsa_mi_year_summary.csv` |
 | FSA "Blank" intended use | Treatment undecided; provisional `_UNSPECIFIED` group | Q9; `docs/handoffs/ask_chat_01.md` |
 | Net cash farm income not in NASS pull | Exposure denominator uses labor expense | D20; optional BT-06 |

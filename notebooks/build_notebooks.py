@@ -545,11 +545,297 @@ models (Sprints 3–4). Slides come only after these notebooks are reviewed.
 """),
 ]
 
+# ── 05 FSA + NASS features ────────────────────────────────────────────────────
+NB05 = [
+    md("""
+# 05 · Crop and farm features: USDA FSA acreage and NASS Census
+
+**KDD step: transformation.** Two non-H-2A datasets, turned into county × crop-year features:
+
+- **FSA crop acreage** (2016–2025): planted acres per county, grouped by crop and intended use
+  (fresh / processed fruit, fresh / processed vegetables, nursery, field crops, forage, other);
+- **NASS Census of Agriculture** (2017, 2022): farm labor, expenses and sales per county.
+
+Rules shown and checked below:
+- crop groups come from `configs/fsa_crop_group_map.csv`; a crop combination missing from the
+  map stops the run;
+- question Q9 (PROVISIONAL): fruit/veg rows with intended use "Blank" or empty go to
+  `*_UNSPECIFIED`, counted in fruit + veg but in neither fresh nor processed;
+- a county with no FSA rows is **unobserved** (NaN + `fsa_missing_county`), not zero;
+- NASS suppressed cells, (D) and (Z), stay NaN with a flag; Census 2017 describes crop years
+  2016–2021 and Census 2022 describes 2022–2025.
+
+Code: `src/h2a_exposure/features/fsa.py`, `features/nass.py`.
+"""),
+    code(SETUP),
+    md("## 1. FSA: crop-group map with the Q9 rule"),
+    code("""
+from h2a_exposure.features import fsa
+
+gmap = fsa.load_group_map(config.fsa.crop_group_map, config.fsa.blank_use_policy)
+print("blank-use policy:", config.fsa.blank_use_policy)
+print(gmap["crop_group"].value_counts().to_string())
+gmap[gmap["rule"].str.startswith("Q9")].head(10)
+"""),
+    md("## 2. FSA: county × crop-year acres"),
+    code("""
+fsa_cy = fsa.run(config)
+wf = pd.read_csv(config.paths.reports / "features" / "fsa_county_year_waterfall.csv")
+print(wf[["step", "rows_in", "removed", "rows_out", "reason"]].to_string(index=False))
+assert len(fsa_cy) == 83 * len(config.fsa.crop_years)
+"""),
+    code("""
+# statewide planted acres by crop group and year (sum of the county table)
+group_cols = [c for c in fsa_cy.columns if c.startswith("fsa_") and c.endswith("_acres")
+              and c not in ("fsa_fruit_acres", "fsa_veg_acres", "fsa_fruit_veg_acres", "fsa_total_acres")]
+(fsa_cy.groupby("crop_year")[group_cols].sum() / 1000).round(1).rename(columns=lambda c: c[4:-6] + " (k ac)")
+"""),
+    code("""
+# unobserved counties: NaN + flag, never 0
+miss = fsa_cy[fsa_cy["fsa_missing_county"] == 1]
+names = fsa.county_dim(config).set_index("county_fips")["county_key"]
+print(miss.groupby("county_fips")["crop_year"].apply(list).rename(index=names).to_string())
+assert miss["fsa_total_acres"].isna().all()
+"""),
+    code("""
+# where fruit and vegetables are grown: top counties by fruit + veg acres, mean of crop years 2022-2024
+fv = (fsa_cy[fsa_cy["crop_year"].between(2022, 2024)]
+      .groupby("county_fips")[["fsa_fruit_acres", "fsa_veg_acres", "fsa_fruit_veg_acres", "fsa_total_acres"]].mean())
+fv["fruit_veg_share_of_county_acres"] = fv["fsa_fruit_veg_acres"] / fv["fsa_total_acres"]
+fv.rename(index=names).nlargest(10, "fsa_fruit_veg_acres").round(3)
+"""),
+    md("## 3. NASS Census features"),
+    code("""
+from h2a_exposure.features import nass
+
+nass_cy = nass.run(config)
+cov = pd.read_csv(config.paths.reports / "features" / "nass_feature_coverage.csv")
+cov.pivot(index="feature", columns="census_year", values=["counties_with_value", "suppressed_D"])
+"""),
+    code("""
+# check of the period mapping: which Census each crop year uses
+print(nass_cy.groupby("crop_year")["nass_census_year"].unique().to_string())
+assert len(nass_cy) == 83 * len(config.fsa.crop_years)
+"""),
+    md("""
+Features with many suppressed counties (for example nursery sales) are kept with their flag; the
+models decide whether to use them. Nothing is filled in.
+
+Next: **06 · H-2A addenda features**.
+"""),
+]
+
+# ── 06 addenda ────────────────────────────────────────────────────────────────
+NB06 = [
+    md("""
+# 06 · H-2A addenda features (FY2020+)
+
+**KDD step: transformation.** The addenda add detail the main H-2A file lacks:
+
+- **Addendum A**: the crop activities of a case. Each row of a case weighs 1/n, so the weights of
+  a case sum to 1. The activity text is matched to crop groups using the FSA crop names plus a
+  short keyword list in `configs/default.yaml` (`addenda.extra_crop_keywords`); text that names
+  no crop (e.g. "pruning") stays UNMATCHED.
+- **Addendum B Employment**: the extra worksites of a case, with the workers listed per site.
+  A **sensitivity** allocation (PROVISIONAL, D36) spreads each case's certified workers over its
+  worksites; workers are conserved per case. The target stays on the primary worksite.
+
+The addenda exist only from FY2020: earlier crop years are NaN (unobserved).
+Code: `src/h2a_exposure/features/addenda.py`.
+"""),
+    code(SETUP),
+    code("""
+from h2a_exposure.features import addenda
+
+add_cy = addenda.run(config)
+wf = pd.read_csv(config.paths.reports / "features" / "addenda_waterfall.csv")
+wf[["step", "rows_in", "removed", "rows_out", "reason"]]
+"""),
+    md("## 1. Addendum A: how much of the activity text names a crop"),
+    code("""
+pd.read_csv(config.paths.reports / "features" / "addenda_a_group_shares.csv", index_col=0)
+"""),
+    code("""
+# the most frequent texts that name no crop: these are tasks, not crops
+pd.read_csv(config.paths.reports / "features" / "addenda_a_unmatched_top50.csv").head(15)
+"""),
+    md("""
+## 2. Addendum B: why listed workers are not added up
+
+If the workers listed per worksite were distinct people, their sum would equal the workers
+requested on the case. The check below compares them for Michigan cases.
+"""),
+    code("""
+from h2a_exposure.ingest import h2a as ingest
+
+cases = pd.read_parquet(config.paths.interim / "h2a" / "h2a_mi_cases_geo.parquet")
+addb = ingest.load_addendum(config, "addendum_b_employment")
+rows = []
+for fy, d in addb.items():
+    c = cases[cases["fiscal_year"] == fy].set_index("case_number")
+    x = d[d["CASE_NUMBER"].isin(c.index)]
+    listed = pd.to_numeric(x["TOTAL_WORKERS"], errors="coerce").groupby(x["CASE_NUMBER"]).sum()
+    req = c.loc[listed.index, "workers_requested"]
+    rows.append({"fiscal_year": fy, "cases_with_addendum_b": len(listed),
+                 "listed_sum_equals_requested": round(float((listed == req).mean()), 3),
+                 "listed_sum_above_requested": round(float((listed > req).mean()), 3),
+                 "listed_sum_below_requested": round(float((listed < req).mean()), 3)})
+pd.DataFrame(rows).set_index("fiscal_year")
+"""),
+    md("## 3. The allocation: where the certified workers end up (sensitivity)"),
+    code("""
+alloc = pd.read_csv(config.paths.reports / "features" / "addenda_b_allocation_summary.csv", index_col=0)
+alloc["total"] = alloc.sum(axis=1)
+alloc["case_table_workers"] = cases[cases["fiscal_year"] >= 2020].groupby("fiscal_year")["workers_certified"].sum()
+# conserved per fiscal year; the CSV is rounded to 0.1, hence the 0.5-worker tolerance
+# (exact per-case conservation is asserted inside addenda.allocate)
+assert np.allclose(alloc["total"], alloc["case_table_workers"], rtol=0, atol=0.5)
+alloc.round(1)
+"""),
+    md("""
+"MI, county unresolved" = Michigan worksites whose Addendum B row has neither a ZIP code nor a
+city that lies in a single county (FY2020–24 files have no county column). They are reported,
+not guessed.
+
+## 4. Validation of the ZIP / city lookup on Addendum B worksites (FY2025 has county text)
+"""),
+    code("""
+pd.read_csv(config.paths.reports / "features" / "addenda_b_lookup_validation.csv")
+"""),
+    code("""
+print(add_cy.groupby("crop_year")[["addb_extra_worksites", "workers_allocated", "adda_case_coverage"]]
+      .agg(lambda s: s.sum(min_count=1) if s.name != "adda_case_coverage" else s.mean()).round(2).to_string())
+"""),
+    md("Next: **07 · The panel join and first look at H1 / H2**."),
+]
+
+# ── 07 panel ──────────────────────────────────────────────────────────────────
+NB07 = [
+    md("""
+# 07 · The panel: three datasets joined, and a first look at H1 and H2
+
+**KDD step: integration, then exploratory data mining.** All feature tables are left-joined on
+`county_fips × crop_year` onto the 83 × 10 = 830-row spine:
+
+| table | dataset |
+|---|---|
+| H-2A target, housing, addenda | US DOL OFLC H-2A disclosure |
+| crop-group acres | USDA FSA crop acreage |
+| farm labor, expenses, sales | USDA NASS Census of Agriculture |
+
+Every join is `validate="one_to_one"` and must keep 830 rows; a full outer join per table shows
+any key that would fall off. Then a **descriptive** first look at the two hypotheses:
+
+- **H1**: fruit and vegetable acres drive H-2A demand (field crops do not);
+- **H2**: some counties use more H-2A labor than their acres explain (the reliance gap).
+
+This is not the model (Sprints 3–4); it only checks whether the joined data point the way the
+hypotheses expect. Code: `src/h2a_exposure/panel/spine.py`.
+"""),
+    code(SETUP),
+    code("""
+from h2a_exposure.panel import spine
+
+panel = spine.run(config)
+print(f"panel: {panel.shape[0]} rows × {panel.shape[1]} columns")
+pd.read_csv(config.paths.reports / "panel" / "join_diagnostics.csv")
+"""),
+    code("""
+# invariants
+cases = pd.read_parquet(config.paths.interim / "h2a" / "h2a_mi_cases_geo.parquet")
+assert len(panel) == 830 and not panel.duplicated(["county_fips", "crop_year"]).any()
+assert panel["workers_certified"].sum() == cases["workers_certified"].sum()
+print("830 rows, unique keys, certified workers conserved:", f"{panel['workers_certified'].sum():,.0f}")
+"""),
+    code("""
+# missing values by source (share of the 830 rows), from reports/panel/panel_columns.csv
+cols = pd.read_csv(config.paths.reports / "panel" / "panel_columns.csv")
+cols.groupby("source")["missing_share"].describe()[["count", "min", "50%", "max"]].round(2)
+"""),
+    md("""
+## H1: do fruit and vegetable acres go with H-2A workers?
+
+County-years with FSA data, complete crop years only (the last crop year is truncated).
+Correlation of certified workers with fruit + vegetable acres and with field-crop acres.
+"""),
+    code("""
+h = panel[(panel["h2a_year_truncated"] == 0) & (panel["fsa_missing_county"] == 0)]
+rows = []
+for col, label in [("fsa_fruit_veg_acres", "fruit + vegetable acres"), ("fsa_field_crop_acres", "field-crop acres"),
+                   ("fsa_nursery_hort_acres", "nursery / horticulture acres")]:
+    rows.append({"feature": label,
+                 "pearson_r": h["workers_certified"].corr(h[col]),
+                 "spearman_rho": h["workers_certified"].corr(h[col], method="spearman")})
+h1 = pd.DataFrame(rows).set_index("feature").round(3)
+print(f"n = {len(h)} county-years, crop years {h['crop_year'].min()}–{h['crop_year'].max()}")
+h1
+"""),
+    code("""
+supported = h1.loc["fruit + vegetable acres", "spearman_rho"] > h1.loc["field-crop acres", "spearman_rho"]
+print("H1, descriptive check: fruit+veg acres correlate more strongly with H-2A workers than field crops:", supported)
+"""),
+    code("""
+import matplotlib.pyplot as plt
+
+last = int(h["crop_year"].max())
+m = (h[h["crop_year"].between(last - 2, last)]
+     .groupby(["county_fips", "county_key"])[["workers_certified", "fsa_fruit_veg_acres", "fsa_field_crop_acres"]]
+     .mean().reset_index())
+fig, axes = plt.subplots(1, 2, figsize=(11, 4.2), facecolor="white", sharey=True)
+for ax, col, title in [(axes[0], "fsa_fruit_veg_acres", "fruit + vegetable acres"), (axes[1], "fsa_field_crop_acres", "field-crop acres")]:
+    ax.set_facecolor("white")
+    ax.scatter(m[col], m["workers_certified"], s=18, color="#2E6F95")
+    ax.set_xlabel(f"FSA {title} (county mean, {last - 2}–{last})")
+    ax.spines[["top", "right"]].set_visible(False)
+for _, r in m.nlargest(5, "workers_certified").iterrows():
+    axes[0].annotate(r["county_key"].title(), (r["fsa_fruit_veg_acres"], r["workers_certified"]), fontsize=8, xytext=(4, 2), textcoords="offset points")
+axes[0].set_ylabel("certified H-2A workers (county mean)")
+fig.suptitle("Certified H-2A workers vs planted acres, Michigan counties")
+plt.tight_layout()
+plt.show()
+"""),
+    md("""
+## H2: counties with more H-2A workers than their acres explain
+
+A simple descriptive yardstick (not the model): the statewide ratio of certified workers to fruit +
+vegetable acres over the same three crop years, applied to each county. "Gap" = observed − expected.
+"""),
+    code("""
+ratio = m["workers_certified"].sum() / m["fsa_fruit_veg_acres"].sum()
+m["expected_from_fruit_veg"] = ratio * m["fsa_fruit_veg_acres"]
+m["gap"] = m["workers_certified"] - m["expected_from_fruit_veg"]
+print(f"statewide ratio: {ratio * 1000:.1f} certified workers per 1,000 fruit + vegetable acres ({last - 2}–{last})")
+nur = (h[h["crop_year"].between(last - 2, last)].groupby("county_fips")[["fsa_nursery_hort_acres", "nass_horticulture_sales"]].mean())
+m.set_index("county_fips").join(nur).nlargest(10, "gap")[
+    ["county_key", "workers_certified", "fsa_fruit_veg_acres", "expected_from_fruit_veg", "gap", "fsa_nursery_hort_acres", "nass_horticulture_sales"]
+].round(0)
+"""),
+    code("""
+share_pos = (m["gap"] > 0).mean()
+top5 = m.nlargest(5, "gap")["gap"].sum() / m.loc[m["gap"] > 0, "gap"].sum()
+print(f"counties above the yardstick: {share_pos:.0%}; the 5 largest gaps hold {top5:.0%} of all positive gap")
+"""),
+    md("""
+Read the table above for the counties with the largest gaps and their nursery acres and Census
+horticulture sales: those columns are candidate explanations the model will test (Sprint 4). This
+notebook makes no claim beyond the numbers printed.
+
+## Summary
+
+- 830-row panel from three datasets (DOL, FSA, NASS), every join one-to-one, workers conserved.
+- H1 and H2 are checked descriptively above; the models in Sprints 3–4 test them properly against
+  a persistence baseline with time-based splits.
+"""),
+]
+
 NOTEBOOKS = {
     "01_data_ingestion.ipynb": NB01,
     "02_h2a_preprocessing.ipynb": NB02,
     "03_worksite_geocoding.ipynb": NB03,
     "04_county_year_target_and_joins.ipynb": NB04,
+    "05_crop_and_farm_features.ipynb": NB05,
+    "06_h2a_addenda_features.ipynb": NB06,
+    "07_panel_join_and_hypotheses.ipynb": NB07,
 }
 
 

@@ -72,17 +72,47 @@ geo:
   precedence: county_text             # PROVISIONAL (Q5): county text wins, ZIP is the fallback
   zcta_county_file: zip_county/tab20_zcta520_county20_natl.txt   # under paths.external (BT-07); optional
 
+# ── H-2A addenda features (S2-5; FY2020+ only, earlier years NaN) ─────────────
+addenda:
+  allocation: listed_workers          # PROVISIONAL (D36): Addendum B worksite weights for the sensitivity target
+  extra_crop_keywords:                # added to the FSA crop names when reading Addendum A activity text
+    VEG: [VEGETABLE, PICKLE, ZUCCHINI, JALAPENO, SWEET CORN, SNAP BEAN, GREEN BEAN]
+    NURSERY_HORT: [GREENHOUSE, NURSERY, CHRISTMAS TREE]
+
 # ── FSA ───────────────────────────────────────────────────────────────────────
 fsa:
   crop_years: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
   sheet: county_data
   michigan_state_code: "26"
   snapshot_check_year: 2019           # every staged snapshot of this year proves cumulativeness
+  crop_group_map: fsa_crop_group_map.csv   # configs/; crop x type x intended use -> crop group
+  acre_column: PLANTED_ACRES
+  blank_use_policy: unspecified       # Q9 PROVISIONAL: Blank/empty fruit & veg use -> *_UNSPECIFIED
 
 # ── NASS ──────────────────────────────────────────────────────────────────────
 nass:
   census_years: [2017, 2022]
   state_series_crops: [APPLES, BLUEBERRIES, CUCUMBERS, SQUASH, ASPARAGUS]
+  features:                           # Census county features for the panel (D) = NaN + flag
+    - farm_operations
+    - cropland_acres
+    - hired_workers
+    - hired_workers_lt150d
+    - migrant_workers
+    - hired_labor_expense
+    - contract_labor_expense
+    - operating_expense
+    - ag_sales_total
+    - horticulture_sales
+    - nursery_sales
+    - fruit_nut_sales
+    - berry_sales
+    - vegetable_sales
+    - vegetable_fresh_acres
+    - vegetable_processing_acres
+  census_for_crop_years:              # which Census describes which crop years (E4-1)
+    2017: [2016, 2021]
+    2022: [2022, 2025]
 
 # ── discovery anchors (S0-4/S0-5): a mismatch means the loader behaves differently ─
 discovery:
