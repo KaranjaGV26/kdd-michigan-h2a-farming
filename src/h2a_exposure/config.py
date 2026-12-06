@@ -84,6 +84,12 @@ class GeoConfig(StrictModel):
     # Census 2020 ZCTA5 -> county relationship file, relative to paths.external (BT-07).
     # Missing file = the ZIP check is skipped and every disagreement counts as a conflict.
     zcta_county_file: str = "zip_county/tab20_zcta520_county20_natl.txt"
+    # BT-05: Census cartographic county boundaries (zip of the shapefile), under paths.external.
+    # Validated in code: the Michigan features must be exactly the 83 spine counties.
+    boundaries_file: str = "boundaries/cb_2023_us_county_500k.zip"
+    boundaries_url: str = (
+        "https://www2.census.gov/geo/tiger/GENZ2023/shp/cb_2023_us_county_500k.zip"
+    )
 
 
 class AddendaConfig(StrictModel):
@@ -145,6 +151,20 @@ class GapConfig(StrictModel):
     census_features: list[str] = Field(default_factory=list)  # crop structure, no labor columns
     min_years_positive: int = 7  # of the complete crop years, for the 'persistent' flag
     sign_test_alpha: float = 0.05
+
+
+class ClusterConfig(StrictModel):
+    """S6-1 (E8-1, D50): county archetypes on crop mix, H-2A use and the reliance gap."""
+
+    window_years: int = 3  # the last complete crop years, ending at models.test_year
+    share_groups: list[str] = Field(default_factory=list)  # FSA groups; share of planted acres
+    gap_model: str = "nnls_loyo"
+    k_min: int = 3  # k = 2 only splits H-2A vs no H-2A: reported, not chosen
+    k_max: int = 8
+    method: Literal["kmeans", "ward"] = "kmeans"
+    n_init: int = 50
+    random_state: int = 0
+    label_z: float = 0.75  # a centroid feature with |z| >= label_z names the archetype
 
 
 class ModelsConfig(StrictModel):
@@ -225,6 +245,7 @@ class Config(StrictModel):
     fsa: FSAConfig = FSAConfig()
     nass: NASSConfig = NASSConfig()
     models: ModelsConfig = ModelsConfig()
+    cluster: ClusterConfig = ClusterConfig()
     scenarios: ScenariosConfig = ScenariosConfig()
     discovery: DiscoveryConfig = DiscoveryConfig()
     # Set by load_config; not part of the file.

@@ -71,6 +71,8 @@ h2a:
 geo:
   precedence: county_text             # PROVISIONAL (Q5): county text wins, ZIP is the fallback
   zcta_county_file: zip_county/tab20_zcta520_county20_natl.txt   # under paths.external (BT-07); optional
+  boundaries_file: boundaries/cb_2023_us_county_500k.zip         # under paths.external (BT-05); 83 MI counties checked
+  boundaries_url: https://www2.census.gov/geo/tiger/GENZ2023/shp/cb_2023_us_county_500k.zip
 
 # ── H-2A addenda features (S2-5; FY2020+ only, earlier years NaN) ─────────────
 addenda:
@@ -141,6 +143,18 @@ models:
     census_features: [nass_fruit_nut_sales, nass_vegetable_sales, nass_berry_sales, nass_horticulture_sales, nass_nursery_sales, nass_cropland_acres, nass_farm_operations]
     min_years_positive: 7
     sign_test_alpha: 0.05
+
+# ── county archetypes (Sprint 6, E8-1, D50) ───────────────────────────────────
+cluster:
+  window_years: 3                     # crop years test_year-2 .. test_year (complete years only)
+  share_groups: [fresh_fruit, processed_fruit, fresh_veg, processed_veg, nursery_hort, field_crop, forage_pasture]
+  gap_model: nnls_loyo                # D46 / Q16 headline gap
+  k_min: 3                            # k = 2 is reported but only separates H-2A vs no H-2A
+  k_max: 8
+  method: kmeans                      # Ward is fitted too and compared (adjusted Rand index)
+  n_init: 50
+  random_state: 0
+  label_z: 0.75
 
 # ── wage-bill exposure (Sprint 3). No rates here: they are read from the staged, hand-checked
 #    file data/external/aewr/aewr_mi.csv (BT-04) and its AEWR rows are checked against the

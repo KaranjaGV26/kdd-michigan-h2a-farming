@@ -1,0 +1,6 @@
+check,value,expected,ok,file,sha256
+michigan features,83,83,True,boundaries/cb_2023_us_county_500k.zip,99d6597b1fc7767deef62e01d28d8b5dcbd578e151855f7dc0d173cbf5bf0868
+unique county_fips,83,83,True,boundaries/cb_2023_us_county_500k.zip,99d6597b1fc7767deef62e01d28d8b5dcbd578e151855f7dc0d173cbf5bf0868
+fips format ^26\d{3}$,83,83,True,boundaries/cb_2023_us_county_500k.zip,99d6597b1fc7767deef62e01d28d8b5dcbd578e151855f7dc0d173cbf5bf0868
+spine counties without a boundary,0,0,True,boundaries/cb_2023_us_county_500k.zip,99d6597b1fc7767deef62e01d28d8b5dcbd578e151855f7dc0d173cbf5bf0868
+boundaries not on the spine,0,0,True,boundaries/cb_2023_us_county_500k.zip,99d6597b1fc7767deef62e01d28d8b5dcbd578e151855f7dc0d173cbf5bf0868

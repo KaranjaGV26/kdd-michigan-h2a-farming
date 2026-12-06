@@ -46,7 +46,9 @@ Downloads for `data/external/` (BT-04 onward) go straight into that folder.
   (`rate_type` = `AEWR`, `OEWS` or `MI_MIN_WAGE`; `skill_level` = `I`/`II` on OEWS rows, empty otherwise; `end_date` empty if still in force; `checked_by` = your initials). Save each source page as PDF in the same folder.
 - **Check (automatic):** `uv run python -m h2a_exposure.scenarios.exposure` compares every AEWR row with the most frequent wage offered by Michigan certified cases that start while it is in force, and stops if they differ. OEWS and minimum-wage rows cannot be checked against the H-2A data, so check them by hand against the PDFs.
 
-## BT-05: County boundaries (Could, before Sprint 5)
+## BT-05: County boundaries: **DONE 2026-12-06 (D51)**
+- Downloaded from the URL in `configs/default.yaml` (`geo.boundaries_url`) to `data/external/boundaries/`; `uv run python -m h2a_exposure.geo.boundaries` checks it against the spine (83 = 83, none missing, none extra) and records its SHA-256 in `reports/geo/boundaries_check.csv`.
+- Original card:
 - **Source:** US Census cartographic boundary files, `cb_2023_us_county_500k.zip`.
 - **Save to:** `data/external/boundaries/`.
 - **Check:** 83 features with STATEFP 26.
