@@ -60,6 +60,7 @@ hash,data/raw/USDA Crop Acreage Data/2025/2025_fsa_acres_web_010526.xlsx,PASS,
 hash,data/raw/USDA Crop Acreage Data/2025/2025_fsa_acres_web_080125.xlsx,PASS,
 hash,data/raw/USDA Crop Acreage Data/2025/2025_fsa_acres_web_090225.xlsx,PASS,
 hash,data/raw/USDA Crop Acreage Data/2025/2025_fsa_acres_web_120125.xlsx,PASS,
+hash,data/raw/USDA Crop Acreage Data/2026/2026_fsa_acres_web_080126.xlsx,PASS,
 hash,data/raw/H-2A DATA/2020/H-2A_FY2020_AddendumA.xlsx,PASS,
 hash,data/raw/H-2A DATA/2021/H-2A_Addendum_A_FY2021.xlsx,PASS,
 hash,data/raw/H-2A DATA/2022/H-2A_Addendum_A_Disclosure_Data_FY2022_Q4.xlsx,PASS,
@@ -90,6 +91,7 @@ hash,data/raw/H-2A DATA/2022/H-2A_Disclosure_Data_FY2022_Q4.xlsx,PASS,
 hash,data/raw/H-2A DATA/2023/H-2A_Disclosure_Data_FY2023_Q4.xlsx,PASS,
 hash,data/raw/H-2A DATA/2024/H-2A_Disclosure_Data_FY2024_Q4.xlsx,PASS,
 hash,data/raw/H-2A DATA/2025/H-2A_Disclosure_Data_FY2025_Q4.xlsx,PASS,
+hash,data/raw/H-2A DATA/2026/H-2A_Disclosure_Data_FY2026_Q4.xlsx,PASS,
 hash,data/raw/NASS_MI/mi_county_asd_crosswalk.csv,PASS,
 hash,data/raw/NASS_MI/nass_census_county_mi.csv,PASS,
 hash,data/raw/NASS_MI/nass_census_zip_mi.csv,PASS,
@@ -117,6 +119,7 @@ required:h2a_main,2022,PASS,data/raw/H-2A DATA/2022/H-2A_Disclosure_Data_FY2022_
 required:h2a_main,2023,PASS,data/raw/H-2A DATA/2023/H-2A_Disclosure_Data_FY2023_Q4.xlsx
 required:h2a_main,2024,PASS,data/raw/H-2A DATA/2024/H-2A_Disclosure_Data_FY2024_Q4.xlsx
 required:h2a_main,2025,PASS,data/raw/H-2A DATA/2025/H-2A_Disclosure_Data_FY2025_Q4.xlsx
+required:h2a_main,2026,PASS,data/raw/H-2A DATA/2026/H-2A_Disclosure_Data_FY2026_Q4.xlsx
 required:h2a_addendum_a,2020,PASS,data/raw/H-2A DATA/2020/H-2A_FY2020_AddendumA.xlsx
 required:h2a_addendum_a,2021,PASS,data/raw/H-2A DATA/2021/H-2A_Addendum_A_FY2021.xlsx
 required:h2a_addendum_a,2022,PASS,data/raw/H-2A DATA/2022/H-2A_Addendum_A_Disclosure_Data_FY2022_Q4.xlsx
@@ -133,6 +136,7 @@ required:fsa_snapshot,2022,PASS,data/raw/USDA Crop Acreage Data/2022/2022_fsa_ac
 required:fsa_snapshot,2023,PASS,data/raw/USDA Crop Acreage Data/2023/2023_fsa_acres_web_010224.xlsx
 required:fsa_snapshot,2024,PASS,data/raw/USDA Crop Acreage Data/2024/2024_fsa_acres_010225.xlsx
 required:fsa_snapshot,2025,PASS,data/raw/USDA Crop Acreage Data/2025/2025_fsa_acres_web_010526.xlsx
+required:fsa_snapshot,2026,PASS,data/raw/USDA Crop Acreage Data/2026/2026_fsa_acres_web_080126.xlsx
 required:nass,nass_census_county_mi.csv,PASS,data/raw/NASS_MI/nass_census_county_mi.csv
 required:nass,nass_survey_state_mi.csv,PASS,data/raw/NASS_MI/nass_survey_state_mi.csv
 required:nass,nass_survey_county_mi.csv,PASS,data/raw/NASS_MI/nass_survey_county_mi.csv

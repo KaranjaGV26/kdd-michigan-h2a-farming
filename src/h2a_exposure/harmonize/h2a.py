@@ -123,6 +123,12 @@ def derive(m: pd.DataFrame, fy: int, config: Config) -> pd.DataFrame:
     out.insert(0, "fiscal_year", fy)
     out["start_date"] = start
     out["end_date"] = end
+    # filing date (field map: received_date); the wage offer is set when the job order is filed
+    out["received_date"] = (
+        to_date(m["received_date"])
+        if "received_date" in m.columns
+        else pd.Series(pd.NaT, index=m.index)
+    )
     out["crop_year"] = start.dt.year.astype("Int64")
     out["workers_certified"] = to_number(m["workers_certified"])
     out["workers_requested"] = to_number(m["workers_requested"])

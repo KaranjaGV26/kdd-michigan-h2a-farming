@@ -54,9 +54,11 @@ NB01 = [
 **KDD step: selection.** This notebook loads the three attached datasets from `data/raw/` and
 shows that what is loaded is exactly what was staged:
 
-1. **US DOL OFLC H-2A disclosure files**, FY2016–FY2025: main file, Addendum A (crops and
-   wages, FY2020+), Addendum B Employment (extra worksites) and Addendum B Housing.
-2. **USDA FSA crop acreage**, crop years 2016–2025 (one final snapshot per year).
+1. **US DOL OFLC H-2A disclosure files**, FY2016–FY2026 main file (FY2026 = Q4 release), and
+   for FY2020–FY2025 Addendum A (crops and wages), Addendum B Employment (extra worksites) and
+   Addendum B Housing (no FY2026 addenda were released with the file).
+2. **USDA FSA crop acreage**, crop years 2016–2026 (one snapshot per year: the latest; for 2026
+   that is the 2026-08-01 file, earlier in the season than the others).
 3. **USDA NASS**: Census of Agriculture 2017/2022 county file, survey files and the
    Michigan county crosswalk (83 counties, FIPS codes).
 
@@ -263,7 +265,7 @@ pivot[["all rows", "MI worksite", "certified", "one row per case"]].astype(int)
 fy19 = waterfall[waterfall["fiscal_year"] == 2019].set_index("step")["rows_out"]
 assert fy19["FY2019 MI worksite"] == ANCHORS["fy2019_mi_rows"]
 assert fy19["FY2019 certified"] == ANCHORS["fy2019_mi_certified_rows"]
-late = cases[cases["fiscal_year"] >= 2020]
+late = cases[cases["fiscal_year"].between(2020, 2025)]  # the anchors cover FY2020-25
 assert len(late) == ANCHORS["fy2020_2025_mi_cases"]
 assert late["workers_certified"].sum() == ANCHORS["fy2020_2025_mi_workers"]
 print("anchors reproduced: FY2019 MI rows", fy19["FY2019 MI worksite"],
@@ -345,8 +347,8 @@ print(f"FY2025 hourly offers: median ${fy25['wage_hourly'].median():.2f}; "
 fy25["wage_hourly"].round(2).value_counts().head(8).rename("cases")
 """),
     md("""
-The 2026 rates in the config (`skill_i_base_2026` and the others) **cannot** be checked
-with these data: FY2026 is not loaded (deferred). They are not used anywhere yet.
+The 2026 rates in the config (`skill_i_base_2026` and the others) are checked against the
+FY2026 offers by filing date in notebook 09 (§3b); the scenarios read them from the BT-04 file.
 
 ## 8. Save the table
 
@@ -445,7 +447,7 @@ NB04 = [
 # 04 · County × crop-year target table and the first joins
 
 **KDD step: transformation and integration.** The model works on one row per county per
-crop year: 83 counties × 10 crop years (2016–2025) = **830 rows** (the spine).
+crop year: 83 counties × 11 crop years (2016–2026) = **913 rows** (the spine).
 
 1. aggregate the geocoded cases to county × crop year (the target is **certified workers**);
 2. left-join onto the full spine: a county with no certified case has 0 workers, a structural
@@ -493,7 +495,7 @@ ax.bar(by_year.index.astype(str), by_year["certified_workers"], color=colors)
 ax.set_title("Certified H-2A workers at Michigan worksites, by crop year")
 ax.set_ylabel("certified workers")
 ax.spines[["top", "right"]].set_visible(False)
-ax.text(len(by_year) - 1, by_year["certified_workers"].iloc[-1], "partial\\n(FY2026 not loaded)", ha="center", va="bottom", fontsize=8)
+ax.text(len(by_year) - 1, by_year["certified_workers"].iloc[-1], "partial\\n(FY2027 not loaded)", ha="center", va="bottom", fontsize=8)
 plt.tight_layout()
 plt.show()
 """),
@@ -536,8 +538,9 @@ print(f"county-years with H-2A cases, crop years 2020+: {len(obs)}; "
     md("""
 ## Summary
 
-- 830-row spine with no duplicates; certified workers conserved from the case table to the panel.
-- The last crop year (2025) is flagged as truncated and must not be read as a decline.
+- 913-row spine (83 counties × 11 crop years) with no duplicates; certified workers conserved from the case table to the panel.
+- The last crop year (2026) is flagged as truncated (FY2027 not loaded); historically 0.4–4.2%
+  of a crop year arrives in the next fiscal year's file.
 - Housing features join one-to-one and are NaN before FY2020.
 
 Next (Sprint 2): **05 · FSA and NASS features** and **06 · the full panel join**; then the
@@ -552,7 +555,7 @@ NB05 = [
 
 **KDD step: transformation.** Two non-H-2A datasets, turned into county × crop-year features:
 
-- **FSA crop acreage** (2016–2025): planted acres per county, grouped by crop and intended use
+- **FSA crop acreage** (2016–2026): planted acres per county, grouped by crop and intended use
   (fresh / processed fruit, fresh / processed vegetables, nursery, field crops, forage, other);
 - **NASS Census of Agriculture** (2017, 2022): farm labor, expenses and sales per county.
 
@@ -563,7 +566,7 @@ Rules shown and checked below:
   `*_UNSPECIFIED`, counted in fruit + veg but in neither fresh nor processed;
 - a county with no FSA rows is **unobserved** (NaN + `fsa_missing_county`), not zero;
 - NASS suppressed cells, (D) and (Z), stay NaN with a flag; Census 2017 describes crop years
-  2016–2021 and Census 2022 describes 2022–2025.
+  2016–2021 and Census 2022 describes 2022–2026.
 
 Code: `src/h2a_exposure/features/fsa.py`, `features/nass.py`.
 """),
@@ -598,8 +601,8 @@ print(miss.groupby("county_fips")["crop_year"].apply(list).rename(index=names).t
 assert miss["fsa_total_acres"].isna().all()
 """),
     code("""
-# where fruit and vegetables are grown: top counties by fruit + veg acres, mean of crop years 2022-2024
-fv = (fsa_cy[fsa_cy["crop_year"].between(2022, 2024)]
+# where fruit and vegetables are grown: top counties by fruit + veg acres, mean of crop years 2023-2025
+fv = (fsa_cy[fsa_cy["crop_year"].between(2023, 2025)]
       .groupby("county_fips")[["fsa_fruit_acres", "fsa_veg_acres", "fsa_fruit_veg_acres", "fsa_total_acres"]].mean())
 fv["fruit_veg_share_of_county_acres"] = fv["fsa_fruit_veg_acres"] / fv["fsa_total_acres"]
 fv.rename(index=names).nlargest(10, "fsa_fruit_veg_acres").round(3)
@@ -616,6 +619,23 @@ cov.pivot(index="feature", columns="census_year", values=["counties_with_value",
 # check of the period mapping: which Census each crop year uses
 print(nass_cy.groupby("crop_year")["nass_census_year"].unique().to_string())
 assert len(nass_cy) == 83 * len(config.fsa.crop_years)
+"""),
+    md("""
+## FSA snapshot timing: how early is the 2026 file? (D47)
+
+Crop year 2026 exists only as the 2026-08-01 snapshot; every other year uses its final
+(January) snapshot. For each earlier year with both an early-August and a final snapshot, the
+table shows Michigan planted acres in August as a share of the final value, by crop group.
+Nothing is adjusted: the ratios tell how far 2026 acres are likely to be understated.
+"""),
+    code("""
+from h2a_exposure.features import fsa_timing
+
+timing = fsa_timing.run(config)
+ratio = timing.pivot_table(index="crop_group", columns="crop_year", values="august_over_final")
+print("snapshot pairs (August vs final):")
+print(timing.drop_duplicates("crop_year")[["crop_year", "august_snapshot", "final_snapshot"]].to_string(index=False))
+ratio.round(3)
 """),
     md("""
 Features with many suppressed counties (for example nursery sales) are kept with their flag; the
@@ -640,7 +660,8 @@ NB06 = [
   A **sensitivity** allocation (PROVISIONAL, D36) spreads each case's certified workers over its
   worksites; workers are conserved per case. The target stays on the primary worksite.
 
-The addenda exist only from FY2020: earlier crop years are NaN (unobserved).
+The addenda exist for FY2020–FY2025 only: earlier crop years and crop year 2026 (no FY2026
+addenda) are NaN (unobserved), never 0.
 Code: `src/h2a_exposure/features/addenda.py`.
 """),
     code(SETUP),
@@ -686,7 +707,7 @@ pd.DataFrame(rows).set_index("fiscal_year")
     code("""
 alloc = pd.read_csv(config.paths.reports / "features" / "addenda_b_allocation_summary.csv", index_col=0)
 alloc["total"] = alloc.sum(axis=1)
-alloc["case_table_workers"] = cases[cases["fiscal_year"] >= 2020].groupby("fiscal_year")["workers_certified"].sum()
+alloc["case_table_workers"] = cases[cases["fiscal_year"].between(2020, 2025)].groupby("fiscal_year")["workers_certified"].sum()
 # conserved per fiscal year; the CSV is rounded to 0.1, hence the 0.5-worker tolerance
 # (exact per-case conservation is asserted inside addenda.allocate)
 assert np.allclose(alloc["total"], alloc["case_table_workers"], rtol=0, atol=0.5)
@@ -715,7 +736,7 @@ NB07 = [
 # 07 · The panel: three datasets joined, and a first look at H1 and H2
 
 **KDD step: integration, then exploratory data mining.** All feature tables are left-joined on
-`county_fips × crop_year` onto the 83 × 10 = 830-row spine:
+`county_fips × crop_year` onto the 83 × 11 = 913-row spine:
 
 | table | dataset |
 |---|---|
@@ -723,7 +744,7 @@ NB07 = [
 | crop-group acres | USDA FSA crop acreage |
 | farm labor, expenses, sales | USDA NASS Census of Agriculture |
 
-Every join is `validate="one_to_one"` and must keep 830 rows; a full outer join per table shows
+Every join is `validate="one_to_one"` and must keep 913 rows; a full outer join per table shows
 any key that would fall off. Then a **descriptive** first look at the two hypotheses:
 
 - **H1**: fruit and vegetable acres drive H-2A demand (field crops do not);
@@ -743,12 +764,12 @@ pd.read_csv(config.paths.reports / "panel" / "join_diagnostics.csv")
     code("""
 # invariants
 cases = pd.read_parquet(config.paths.interim / "h2a" / "h2a_mi_cases_geo.parquet")
-assert len(panel) == 830 and not panel.duplicated(["county_fips", "crop_year"]).any()
+assert len(panel) == 83 * len(config.fsa.crop_years) and not panel.duplicated(["county_fips", "crop_year"]).any()
 assert panel["workers_certified"].sum() == cases["workers_certified"].sum()
-print("830 rows, unique keys, certified workers conserved:", f"{panel['workers_certified'].sum():,.0f}")
+print(len(panel), "rows, unique keys, certified workers conserved:", f"{panel['workers_certified'].sum():,.0f}")
 """),
     code("""
-# missing values by source (share of the 830 rows), from reports/panel/panel_columns.csv
+# missing values by source (share of the panel rows), from reports/panel/panel_columns.csv
 cols = pd.read_csv(config.paths.reports / "panel" / "panel_columns.csv")
 cols.groupby("source")["missing_share"].describe()[["count", "min", "50%", "max"]].round(2)
 """),
@@ -822,7 +843,7 @@ notebook makes no claim beyond the numbers printed.
 
 ## Summary
 
-- 830-row panel from three datasets (DOL, FSA, NASS), every join one-to-one, workers conserved.
+- 913-row panel from three datasets (DOL, FSA, NASS), every join one-to-one, workers conserved.
 - H1 and H2 are checked descriptively above; the models in Sprints 3–4 test them properly against
   a persistence baseline with time-based splits.
 """),
@@ -845,8 +866,8 @@ Every model is trained only on crop years up to an origin year *t* and predicts 
 | nnls_recent | the same, fitted on year *t* only |
 
 β<sub>g</sub> is the **revealed labor intensity** of crop group *g*: certified workers per 1,000
-planted acres (H1). Target years 2019–2022 are backtest, 2023 is validation, 2024 is test; crop
-year 2025 is truncated (FY2026 not loaded) and never scored.
+planted acres (H1). Target years 2019–2023 are backtest, 2024 is validation, 2025 is test; crop
+year 2026 is truncated (FY2027 not loaded) and never scored.
 Code: `src/h2a_exposure/models/baselines.py`.
 """),
     code(SETUP),
@@ -884,7 +905,7 @@ colors = {"persistence": "#2E6F95", "mean3": "#8FB8D4", "nnls": "#C8553D", "nnls
 for m in mae.columns:
     ax.plot(mae.index, mae[m], marker="o", lw=2, color=colors[m], label=m)
 ax.axvspan(config.models.val_year - 0.5, config.models.test_year + 0.5, color="#F2F2F2", zorder=0)
-ax.set_xlabel("target crop year (2023 validation, 2024 test shaded)")
+ax.set_xlabel(f"target crop year ({config.models.val_year} validation, {config.models.test_year} test shaded)")
 ax.set_ylabel("MAE, workers per county")
 ax.spines[["top", "right"]].set_visible(False)
 ax.legend(frameon=False, ncol=4, loc="upper left")
@@ -1018,6 +1039,19 @@ chk = pd.read_csv(config.paths.reports / "scenarios" / "aewr_vs_wage_offers.csv"
 assert chk.loc[chk["tested"], "match"].all()
 chk
 """),
+    md("""
+## 3b. OEWS rates against offers filed under the new rule (FY2026)
+
+The wage offer is fixed when the job order is filed, so each OEWS row is compared with the
+offers of Michigan certified cases **filed** (`received_date`) while it is in force, by skill
+level. `cases_at_aca_adjusted_share` is the share offering the rate minus the H-2A housing
+adjustment (Q14). Periods with fewer than 20 filed cases are shown but not tested.
+"""),
+    code("""
+oews = pd.read_csv(config.paths.reports / "scenarios" / "oews_vs_wage_offers.csv")
+assert oews.loc[oews["tested"], "match"].all()
+oews
+"""),
     md("## 4. Scenario floors and wage bills (base crop year)"),
     code("""
 print(pd.read_csv(config.paths.reports / "scenarios" / "scenario_rates.csv")[["scenario", "skill_level", "floor_usd", "from"]].to_string(index=False))
@@ -1049,7 +1083,7 @@ NB11 = [
 # 11 · Reliance gap: counties that use more H-2A labor than their crops explain (H2)
 
 **KDD step: data mining → interpretation.** What the crops explain is estimated from crop
-structure only: no lagged workers, no labor columns. Complete crop years 2016–2024, FSA counties.
+structure only: no lagged workers, no labor columns. Complete crop years only (2016–2025), FSA counties.
 
 - **nnls_loyo:** workers ~ planted acres by crop group, non-negative slopes, leave one year out.
 - **gbm_loco:** gradient boosting on acres + NASS crop-sales Census values + crop year,
@@ -1057,7 +1091,7 @@ structure only: no lagged workers, no labor columns. Complete crop years 2016–
 
 Each year's predictions are scaled to that year's state total, so the residual is the county's
 departure from its crop-implied share, not the statewide growth. A county has a **persistent
-gap** if its residual is positive in at least 7 of 9 years and a one-sided sign test gives
+gap** if its residual is positive in at least 7 of the complete years and a one-sided sign test gives
 p < 0.05. The sign test treats years as independent, which they are not, so its p-values are
 optimistic: use it as a screen. Code: `src/h2a_exposure/models/gap.py`.
 """),
@@ -1116,7 +1150,7 @@ NB10 = [
 # 10 · Hurdle models: can next season be forecast better than persistence?
 
 **KDD step: data mining → evaluation.** Same design as notebook 08: fit on crop years ≤ *t*,
-predict *t + 1*; validation 2023, test 2024; every model scored on the same 81 FSA counties.
+predict *t + 1*; validation 2024, test 2025; every model scored on the same 81 FSA counties.
 
 | model | prediction |
 |---|---|
@@ -1177,7 +1211,7 @@ colors = {"persistence": "#2E6F95", "hurdle_glm": "#8FB8D4", "hurdle_gbm": "#C85
 for m in mae.columns:
     ax.plot(mae.index, mae[m], marker="o", lw=2.5 if m == "persistence" else 1.5, color=colors[m], label=m)
 ax.axvspan(config.models.val_year - 0.5, config.models.test_year + 0.5, color="#F2F2F2", zorder=0)
-ax.set_xlabel("target crop year (2023 validation, 2024 test shaded)")
+ax.set_xlabel(f"target crop year ({config.models.val_year} validation, {config.models.test_year} test shaded)")
 ax.set_ylabel("MAE, workers per county")
 ax.spines[["top", "right"]].set_visible(False)
 ax.legend(frameon=False, ncol=3, loc="upper left", fontsize=8)
@@ -1199,7 +1233,7 @@ clf.pivot_table(index="crop_year", columns="classifier", values="f1").round(3)
     md("""
 ## 3. Permutation importance (hurdle_gbm, test year)
 
-hurdle_gbm fitted on crop years ≤ 2023 and scored on 2024; each feature is shuffled across
+hurdle_gbm fitted on crop years ≤ 2024 and scored on 2025; each feature is shuffled across
 counties and the rise in MAE is recorded (mean and SD over repeats).
 """),
     code("""
@@ -1208,10 +1242,14 @@ print("base MAE:", imp["base_mae"].iloc[0], "| counties:", imp["n"].iloc[0], "| 
 imp[["feature", "mae_increase_mean", "mae_increase_sd"]].round(2)
 """),
     md("""
-## 4. County forecast for crop year 2025 (origin 2024)
+## 4. County forecast for crop year 2026 (origin 2025) and the H3 check
 
-Crop year 2025 is truncated (FY2026 not loaded), so the actual value is an undercount and is not
-scored. Persistence is the recommended forecast (section 1); the models are shown next to it.
+Crop year 2026 is truncated (FY2027 not loaded; historically 0.4–4.2% of a crop year arrives in
+the next fiscal year), and its FSA acres come from the 2026-08-01 snapshot, which understates
+final fruit and vegetable acres (`reports/features/fsa_snapshot_timing.csv`). So 2026 is not a
+test year. Persistence is the recommended forecast (section 1); the models are shown next to it,
+and the observed (partial) 2026 count is shown for the descriptive H3 check: is crop year 2026,
+the first season under the new wage rule, above the forecast?
 """),
     code("""
 pred = pd.read_parquet(config.paths.processed / "predictions_hurdle.parquet")
@@ -1221,6 +1259,29 @@ fc = fc.merge(names, on="county_fips")
 print("split label:", fc["split"].iloc[0])
 print("state totals:", fc[["persistence", *hurdle.MODELS]].sum().round(0).to_dict())
 fc.nlargest(15, "persistence")[["county_key", "persistence", *hurdle.MODELS, "actual"]].round(0)
+"""),
+    md("""
+### H3 (descriptive): crop year 2026 against the forecast
+
+The observed 2026 count is a lower bound (FY2027 not loaded). The upper bound adds the largest
+share of a crop year that ever arrived in the next fiscal year's file (computed below from the
+case table). H3 is supported if even the lower bound is above the forecast.
+"""),
+    code("""
+cases = pd.read_parquet(config.paths.interim / "h2a" / "h2a_mi_cases_geo.parquet")
+t = cases.groupby(["crop_year", "fiscal_year"])["workers_certified"].sum().unstack(fill_value=0)
+late = pd.Series({y: t.loc[y, y + 1] / t.loc[y].sum() for y in t.index if y + 1 in t.columns and y < 2026}, name="share_in_next_fy")
+print("share of a crop year's workers found in the next fiscal year's file:")
+print(late.round(3).to_string())
+fcc = fc.dropna(subset=hurdle.MODELS)  # same counties for every model (FSA acres present)
+print("counties compared:", len(fcc), "of", len(fc), "| their share of observed 2026 workers:", round(fcc["actual"].sum() / fc["actual"].sum(), 4))
+obs = fcc["actual"].sum()
+hi = obs / (1 - late.max())
+print()
+print(f"crop year 2026 observed (FY2026 file): {obs:,.0f}; with the largest historical late share: {hi:,.0f}")
+for m in ["persistence", *hurdle.MODELS]:
+    f = fcc[m].sum()
+    print(f"{m:12s} forecast {f:8,.0f}  observed/forecast {obs / f:5.3f}  (upper {hi / f:5.3f})")
 """),
 ]
 

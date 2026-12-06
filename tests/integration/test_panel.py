@@ -43,8 +43,15 @@ def test_addenda_unobserved_before_2020(panel: pd.DataFrame) -> None:
         "adda_fruit_share",
     ]:
         assert early[c].isna().all(), c
-    late = panel[panel["crop_year"] >= 2020]
+    late = panel[panel["crop_year"].between(2020, 2025)]
     assert late["workers_allocated"].notna().all()
+    # D47: FY2026 has a main file but no addenda -> crop year 2026 is unobserved, never 0
+    y26 = panel[panel["crop_year"] == 2026]
+    if len(y26):
+        assert (y26["addenda_observed"] == 0).all() and (y26["addb_observed"] == 0).all()
+        assert (
+            y26[["workers_allocated", "addb_housing_sites", "adda_fruit_share"]].isna().all().all()
+        )
 
 
 def test_nass_period_mapping(panel: pd.DataFrame) -> None:

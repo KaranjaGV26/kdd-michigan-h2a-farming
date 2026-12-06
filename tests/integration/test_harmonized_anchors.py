@@ -36,7 +36,7 @@ def test_unique_case_per_fiscal_year(cases: pd.DataFrame) -> None:
 
 
 def test_fy2020_2025_anchors(cases: pd.DataFrame) -> None:
-    c = cases[cases["fiscal_year"] >= 2020]
+    c = cases[cases["fiscal_year"].between(2020, 2025)]
     assert len(c) == A["fy2020_2025_mi_cases"]
     assert c["workers_certified"].sum() == A["fy2020_2025_mi_workers"]
 

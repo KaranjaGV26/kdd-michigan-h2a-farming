@@ -119,3 +119,30 @@ def test_hours_by_county_splits_skill_and_conserves_hours() -> None:
     h = ex.hours_by_county(cases, 2024, 3).iloc[0]
     assert (h["hours_skill_i"], h["hours_skill_ii"], h["workers_certified"]) == (100.0, 50.0, 3)
     assert h["cases_wage_missing"] == 1
+
+
+def test_check_oews_matches_by_filing_date_and_skill() -> None:
+    rates = pd.DataFrame(
+        {
+            "rate_type": ["OEWS", "OEWS"],
+            "skill_level": ["I", "II"],
+            "effective_date": [date(2030, 1, 1)] * 2,
+            "end_date": [None, None],
+            "wage_usd": [9.0, 13.0],
+            "aca_adjustment_usd": [-1.0, -1.0],
+        }
+    )
+    n = 25
+    cases = pd.DataFrame(
+        {
+            "received_date": [pd.Timestamp("2030-02-01")] * (2 * n) + [pd.Timestamp("2029-06-01")],
+            "experience_months": [0] * n + [6] * n + [0],
+            "wage_hourly": [9.0] * n + [13.0] * n + [50.0],
+        }
+    )
+    out = inputs.check_oews(rates, cases, 3).set_index("skill_level")
+    assert out.loc["I", "cases_filed"] == n and out.loc["I", "match"]
+    assert out.loc["II", "cases_at_aca_adjusted_share"] == 0.0
+    bad = cases.assign(wage_hourly=8.0)
+    with pytest.raises(ValueError, match="OEWS"):
+        inputs.check_oews(rates, bad, 3)

@@ -39,4 +39,8 @@ h2a_mi_cases,FY2025 all rows,24526,0,24526,national file,2025.0,,,,
 h2a_mi_cases,FY2025 MI worksite,24526,23892,634,worksite state not Michigan,2025.0,,,,
 h2a_mi_cases,FY2025 certified,634,30,604,status lacks CERTIFICATION,2025.0,,,,
 h2a_mi_cases,FY2025 one row per case,604,0,604,sub/duplicate rows of a case,2025.0,,,0.0,
-h2a_mi_cases,all FY stacked,3515,0,3515,no rows removed,,,,,0.0
+h2a_mi_cases,FY2026 all rows,24259,0,24259,national file,2026.0,,,,
+h2a_mi_cases,FY2026 MI worksite,24259,23645,614,worksite state not Michigan,2026.0,,,,
+h2a_mi_cases,FY2026 certified,614,5,609,status lacks CERTIFICATION,2026.0,,,,
+h2a_mi_cases,FY2026 one row per case,609,0,609,sub/duplicate rows of a case,2026.0,,,0.0,
+h2a_mi_cases,all FY stacked,4124,0,4124,no rows removed,,,,,0.0
