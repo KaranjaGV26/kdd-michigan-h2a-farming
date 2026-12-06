@@ -1285,6 +1285,94 @@ for m in ["persistence", *hurdle.MODELS]:
 """),
 ]
 
+# ── 12 archetypes and maps ────────────────────────────────────────────────────
+NB12 = [
+    md("""
+# 12 · County archetypes, maps and figures (E8-1, E6-1)
+
+**KDD step: data mining (unsupervised) → interpretation.** Which kinds of Michigan county are
+there, in terms of what they plant, how much H-2A labor they use and how far that use exceeds
+what their crops explain? And where are the workers, the reliance gaps and the wage-bill
+changes on the map?
+
+- **Unit:** the 81 counties with FSA acres (Crawford and Keweenaw are not clustered: their crop
+  mix is unobserved, and nothing is imputed).
+- **Features** (means over the last three complete crop years): share of planted acres in each
+  crop group, log(1 + fruit & vegetable acres), log(1 + certified H-2A workers), and
+  asinh(reliance gap) from notebook 11. All standardised.
+- **Methods:** k-means (50 starts) and Ward hierarchical clustering for k = 2..8. k is the best
+  mean silhouette for k ≥ 3 (k = 2 only splits H-2A from non-H-2A counties); k-means and Ward are
+  compared with the adjusted Rand index (ARI). Archetype names are generated from the centroid
+  z-scores, not typed after looking at the result.
+- **Exposure is described, not clustered:** a county with no H-2A hours has no percent change.
+- **Boundaries:** Census cartographic county file 2023 (BT-05), checked in code against the
+  83-county spine.
+
+Code: `src/h2a_exposure/geo/boundaries.py`, `cluster/archetypes.py`, `viz/figures.py`.
+"""),
+    code(SETUP),
+    code("""
+from h2a_exposure.geo import boundaries
+
+boundaries.run(config)[["check", "value", "expected", "ok"]]
+"""),
+    md("## 1. Choosing k"),
+    code("""
+from h2a_exposure.cluster import archetypes
+
+res = archetypes.run(config)
+sel = res["k_selection"]
+print("window:", archetypes.window(config), "| counties clustered:", len(res["features"]))
+sel.round(3)
+"""),
+    md("""
+The silhouette measures how much closer each county is to its own archetype than to the next
+one (1 = perfectly separated, 0 = on the boundary). Values around 0.3 mean the archetypes are
+real but overlapping: counties lie on a continuum, and the archetypes summarise it. The ARI
+shows whether k-means and Ward find the same grouping (1 = identical).
+"""),
+    md("## 2. Archetype centroids (z-scores) and profile"),
+    code("""
+res["centroids"].set_index(["archetype", "name"]).round(2)
+"""),
+    code("""
+prof = res["profile"]
+show = ["archetype", "name", "counties", "largest_counties", "share_of_state_h2a", "counties_using_h2a",
+        "fruit_veg_share_of_acres", "workers_per_1000_fruit_veg_acres", "persistent_gap_counties",
+        "bill_change_C_vs_A_musd", "bill_change_C_vs_A_pct", "skill_i_share_of_hours"]
+prof[show].round(3)
+"""),
+    code("""
+f = res["features"]
+low = f.sort_values("silhouette").head(8)[["county_key", "archetype", "archetype_name", "silhouette", "ward_cluster"]]
+print("counties that fit their archetype least (lowest silhouette):")
+print(low.round(3).to_string(index=False))
+ct = pd.crosstab(f["archetype"], f["ward_cluster"], rownames=["k-means archetype"], colnames=["Ward cluster"])
+ct
+"""),
+    md("## 3. Figures (white background, from the pipeline outputs)"),
+    code("""
+from IPython.display import Image, display
+from h2a_exposure.viz import figures
+
+for path in figures.run(config):
+    print(path.name)
+    display(Image(filename=str(path), width=760))
+"""),
+    md("""
+**Reading the figures.**
+- Figure 1: the trend; the last crop year is partial (the next fiscal year's file is not out).
+- Figure 2: acres and workers rise together (H1), but counties at the same acreage differ by an
+  order of magnitude in H-2A use; the red points are the persistent reliance-gap counties (H2).
+- Figures 3–5: the workers, the reliance gap and the wage-bill change on the map.
+- Figure 6: one panel per archetype (small multiples), because a five-colour map cannot be read
+  by colour-vision-deficient readers.
+
+Next: the report (`uv run python -m h2a_exposure.report.build`).
+"""),
+]
+
+
 NOTEBOOKS = {
     "01_data_ingestion.ipynb": NB01,
     "02_h2a_preprocessing.ipynb": NB02,
@@ -1297,6 +1385,7 @@ NOTEBOOKS = {
     "09_wage_bill_exposure.ipynb": NB09,
     "10_hurdle_forecast.ipynb": NB10,
     "11_reliance_gap.ipynb": NB11,
+    "12_archetypes_and_maps.ipynb": NB12,
 }
 
 

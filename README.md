@@ -82,18 +82,22 @@ Model documentation: [`docs/model_card.md`](docs/model_card.md).
 ```bash
 uv run python -m h2a_exposure.harmonize.h2a           # Michigan certified cases, one row per case
 uv run python -m h2a_exposure.geo.geocode             # worksite county (text -> ZIP -> city)
-uv run python -m h2a_exposure.harmonize.county_year   # 83 counties x 2016-2025 target table
+uv run python -m h2a_exposure.harmonize.county_year   # 83 counties x 2016-2026 target table
 uv run python -m h2a_exposure.harmonize.housing       # Addendum B Housing features (FY2020+)
 uv run python -m h2a_exposure.features.fsa            # FSA crop-group acres per county x crop year
 uv run python -m h2a_exposure.features.nass           # NASS Census features, mapped to crop years
 uv run python -m h2a_exposure.features.addenda        # Addendum A crop shares, Addendum B worksites (FY2020+)
-uv run python -m h2a_exposure.panel.spine             # the 830-row panel -> data/processed/panel.parquet
+uv run python -m h2a_exposure.panel.spine             # the 913-row panel -> data/processed/panel.parquet
 uv run python -m h2a_exposure.models.baselines        # persistence / mean3 / NNLS rolling-origin backtest
-uv run python -m h2a_exposure.models.hurdle           # hurdle models, any-use metrics, importance, 2025 forecast
+uv run python -m h2a_exposure.models.hurdle           # hurdle models, any-use metrics, importance, 2026 forecast
 uv run python -m h2a_exposure.models.gap              # reliance gap ranking (H2)
 uv run python -m h2a_exposure.scenarios.rate_sources  # BT-04: rates read from the saved official documents
-uv run python -m h2a_exposure.scenarios.exposure      # wage bill A/B/C, AEWR rows checked against the data
-uv run python notebooks/build_notebooks.py            # notebooks 01-11, executed on the data
+uv run python -m h2a_exposure.scenarios.exposure      # wage bill A/B/C, AEWR and OEWS rows checked against the data
+uv run python -m h2a_exposure.geo.boundaries          # BT-05: county boundaries checked against the 83-county spine
+uv run python -m h2a_exposure.cluster.archetypes      # county archetypes (k-means vs Ward, silhouette)
+uv run python -m h2a_exposure.viz.figures             # figures and maps -> reports/figures/
+uv run python notebooks/build_notebooks.py <NN>       # notebook NN (01-12), executed on the data
+uv run python -m h2a_exposure.report.build            # reports/final/report.md, every number from the outputs
 ```
 
 Outputs go to `data/interim/` and `data/processed/` (git-ignored). Waterfalls and diagnostics go to `reports/harmonize/`, `reports/features/` and `reports/panel/`.
@@ -109,6 +113,7 @@ unfinished, remove it when fixed.
 | Scenario B/C use base OEWS rates | The housing-adjusted H-2A rates are in the file but not used | Q14 |
 | Hand-typed rates in config | `h2a.wage_thresholds` (Sprint 0): all 8 values equal the official documents (D44); only notebook 02 uses one. Removal awaits Q15 | D44; Q15 |
 | Hurdle models do not beat persistence | After the FY2026 rerun: validation 2024 best hurdle_gbm 31.1 vs persistence 28.5; test 2025 best hurdle_gbm 37.2 vs 27.1. The county forecast is persistence | D45; D47; notebook 10 |
+| Archetypes overlap | k = 5 by silhouette (0.339): real but overlapping groups; one archetype has only 2 counties (Oceana, Kalkaska); k-means and Ward agree on 78 of 81 counties | D50; notebook 12 |
 | Reliance-gap sign test is optimistic | It treats the 10 complete years as independent; use `persistent_gap` as a screen. Headline model pending | D46; Q16; notebook 11 |
 | NNLS acreage baseline | Worse than persistence (test 2025 MAE 112.7 vs 27.1) and under-predicts the total by 23%; it measures intensity (H1), not next year | notebook 08 |
 | FY2026 partial inputs | FY2026 main file has no addenda (crop year 2026 addenda features are NaN); crop year 2026 is truncated (FY2027 not loaded); FSA 2026 is the 2026-08-01 snapshot, which understates fresh fruit/veg acres (August/final 0.785–0.993); FY2026 row anchor not hand-verified | D47; Q17; `reports/features/fsa_snapshot_timing.csv` |

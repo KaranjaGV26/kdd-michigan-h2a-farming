@@ -22,6 +22,7 @@ Michigan's fruit, vegetable and nursery growers increasingly hire seasonal worke
 - **H1 supported:** the revealed labor intensity (workers per 1,000 planted acres) is positive for every fruit and vegetable group and zero for field_crop, forage_pasture.
 - **H2 supported:** 5 counties use more H-2A labor than their crops explain in almost every year under both crop-only models: Emmet, Kalamazoo, Kent, Monroe, St Joseph.
 - **Exposure:** on the 2025 hours, the state H-2A wage bill at the floor is $227.1 M under A, $209.6 M under B (-7.7%) and $211.5 M under C (-6.9%): the new rule lowers the floor, most where entry-level (Skill I) hours dominate.
+- **Archetypes:** 5 county archetypes from crop mix, H-2A use and the reliance gap (section 4.6, maps in figures 2, 4, 5 and 7).
 
 ## 2. Methodology
 
@@ -80,6 +81,10 @@ H-2A grew several-fold over the window, so each year's predictions are scaled to
 Hours of the base crop year (the last complete one) are split by skill level: Skill I = the job order requires fewer than 3 months of experience, Skill II otherwise. Wage bill = Skill I hours × Skill I floor + Skill II hours × Skill II floor, with every certified hour paid at the floor (so the comparison isolates the rule; offers above the floor are reported separately). Floors: A = FLS AEWR in force in 2025; B = OEWS Skill I / II rates in force on 2026-08-03; C = B with each floor raised to Michigan's minimum wage in force on 2027-01-01. Change is reported in dollars, percent and as a share of the county's NASS hired-labor expense.
 
 **Rates are not typed in.** `scenarios/rate_sources.py` reads each rate from saved official documents (annual Federal Register AEWR notices, the October 2025 interim final rule, the DOL FLAG workbook, MCL 408.934). They are validated against the data in the same run: every AEWR period must equal the most frequent hourly wage offered by Michigan certified cases starting in that period, and every OEWS period (with enough cases) must equal the most frequent offer of cases *filed* in that period at that skill level. A disagreement stops the run.
+
+### 2.6 County archetypes (unsupervised)
+
+Counties with FSA acres are described by the mean over the last 3 complete crop years of: the share of planted acres in each crop group (fresh_fruit, processed_fruit, fresh_veg, processed_veg, nursery_hort, field_crop, forage_pasture), log(1 + fruit and vegetable acres), log(1 + certified H-2A workers), and asinh of the county's reliance gap (nnls_loyo, section 2.4; asinh keeps the sign and compresses the few very large gaps). Features are standardised to z-scores. k-means (50 random starts) and Ward hierarchical clustering are fitted for k = 2 … 8; k is the highest mean silhouette among k = 3 … 8 (k = 2 is reported but only separates H-2A from non-H-2A counties). The two methods are compared with the adjusted Rand index (ARI). Each archetype is named by code from its centroid: the features with |z| ≥ 0.75 (at most three). Wage-bill exposure is *described* per archetype, not used to form them: a county with no H-2A hours has no percent change, and inventing one would be imputation.
 
 ## 3. Data analysis
 
@@ -143,6 +148,14 @@ The external ZIP and city lookups are validated against the county text the data
 |        2024 |                   51 |     563 |              15,076 |              12.09 |             |
 |        2025 |                   57 |     603 |              15,823 |              12.51 |             |
 |        2026 |                   56 |     604 |              17,042 |              14.45 | yes         |
+
+![Figure 1. Certified H-2A workers and counties using H-2A, by crop year; the last year is partial.](../figures/fig1_trend.png)
+
+*Figure 1. Certified H-2A workers and counties using H-2A, by crop year; the last year is partial.*
+
+![Figure 2. Certified H-2A workers by county, base crop year.](../figures/fig3_map_workers.png)
+
+*Figure 2. Certified H-2A workers by county, base crop year.*
 
 ### 3.3 Pre-processing FSA crop acreage
 
@@ -216,6 +229,8 @@ The three datasets share no common identifier, so they are joined through two ke
 | NASS Census | county, Census year | Census 2017 → crop years 2016–2021; Census 2022 → 2022+ | suppressed (D)/(Z) = NaN + flag |
 
 3. **Counts are conserved and checked:** the panel's certified workers equal the case table's, row count equals the spine, keys are unique and match `^26\d{3}$`. These are asserts in `panel/spine.py` and pytest tests, so a broken join cannot produce a report.
+
+4. **Map geometry** comes from the Census cartographic county file (2023). It is an external file, so it is checked against the data before any map is drawn: its Michigan features are 83 county FIPS codes, exactly the spine (no county missing, none extra). Only the geometry is used.
 
 Join diagnostics (every source matches every spine row on the key):
 
@@ -351,6 +366,10 @@ Revealed labor intensity β (NNLS, all crop years ≤ 2024), certified workers p
 
 **Interpretation.** Every fruit and vegetable group has β > 0; β = 0 for field_crop, forage_pasture; the most labor-intensive groups are fresh_fruit and fresh_veg. H1 is supported as a statement about *intensity*. Acres alone are the worst forecaster in 4.1: counties with similar crops rely on H-2A very differently, which is what the reliance gap measures.
 
+![Figure 3. Fruit and vegetable acres against certified H-2A workers per county (means of the cluster window); red = persistent reliance gap in both gap models.](../figures/fig2_acres_vs_workers.png)
+
+*Figure 3. Fruit and vegetable acres against certified H-2A workers per county (means of the cluster window); red = persistent reliance gap in both gap models.*
+
 ### 4.3 H2: which counties use more H-2A labor than their crops explain?
 
 Reliance-gap ranking, nnls_loyo (mean workers per year above the crop-implied share):
@@ -371,6 +390,10 @@ Reliance-gap ranking, nnls_loyo (mean workers per year above the crop-implied sh
 |     12 | LAPEER     |           2,308 |          1,966.33 |           34.17 |        1.17 |                8 |      10 |               no |
 
 **Interpretation.** A residual gap exists and persists: 8 counties (nnls_loyo) and 11 (gbm_loco) are above their crop-implied share in almost every year. Both models flag **Emmet, Kalamazoo, Kent, Monroe, St Joseph**. The two rankings agree at Spearman 0.636. Counties flagged by one model only (NNLS: Charlevoix, Oakland, Ottawa; GBM: Benzie, Branch, Lapeer, Lenawee, Luce, Oceana) differ in what each model can explain: NNLS sees only FSA acres, while the GBM also sees Census crop sales and is never trained on the county it predicts. The counties both models flag are the robust result. H2 is supported; the headline ranking is nnls_loyo (PROVISIONAL, Q16).
+
+![Figure 4. Reliance gap by county (nnls_loyo mean residual); outlined = persistent gap; hatched = no FSA acres.](../figures/fig4_map_gap.png)
+
+*Figure 4. Reliance gap by county (nnls_loyo mean residual); outlined = persistent gap; hatched = no FSA acres.*
 
 ### 4.4 County forecast for crop year 2026 and H3
 
@@ -461,20 +484,79 @@ Exposure ranking (largest change under C vs A; $ M):
 
 **Interpretation.** The new rule *lowers* the wage floor for Michigan H-2A employers, because the OEWS rates are below the old FLS-based AEWR. The saving is largest where jobs are entry-level. Because A is a single rate for both skill levels, a county's percent change is fixed by its Skill I share of hours (correlation -1.00 across counties): the ranking in dollars is driven by size, the ranking in percent by the skill mix. Michigan's minimum wage (C) raises the Skill I floor and claws back part of that saving. In practice many employers offer more than the floor (the offered bill is above A), so the realised change depends on whether offers follow the floor down.
 
-### 4.6 Limitations
+![Figure 5. Fall in the H-2A wage bill at the floor, scenario C vs A, base crop year hours; gray = no H-2A hours.](../figures/fig5_map_exposure.png)
+
+*Figure 5. Fall in the H-2A wage bill at the floor, scenario C vs A, base crop year hours; gray = no H-2A hours.*
+
+### 4.6 County archetypes
+
+Choosing k (mean silhouette; ARI = agreement between k-means and Ward):
+
+|   k |   silhouette_kmeans |   silhouette_ward |   ari_kmeans_vs_ward |   smallest_cluster |   eligible |   chosen |
+|----:|--------------------:|------------------:|---------------------:|-------------------:|-----------:|---------:|
+|   2 |               0.264 |             0.228 |                0.763 |                 27 |         no |       no |
+|   3 |               0.301 |             0.271 |                0.793 |                 11 |        yes |       no |
+|   4 |               0.316 |             0.300 |                0.720 |                  7 |        yes |       no |
+|   5 |               0.339 |             0.318 |                0.872 |                  2 |        yes |      yes |
+|   6 |               0.333 |             0.314 |                0.874 |                  2 |        yes |       no |
+|   7 |               0.338 |             0.330 |                0.585 |                  2 |        yes |       no |
+|   8 |               0.329 |             0.301 |                0.546 |                  2 |        yes |       no |
+
+k = 5 is chosen (silhouette 0.339, ARI with Ward 0.872; 78 of 81 counties fall in the same group under both methods). A silhouette of this size means the archetypes are real but overlapping: counties sit on a continuum and the archetypes summarise it.
+
+![Figure 6. Mean silhouette by number of archetypes.](../figures/fig7_k_selection.png)
+
+*Figure 6. Mean silhouette by number of archetypes.*
+
+Archetype centroids (z-scores; the names are generated from these):
+
+|   archetype |   share fresh fruit |   share processed fruit |   share fresh veg |   share processed veg |   share nursery hort |   share field crop |   share forage pasture |   log fruit veg acres |   log h2a workers |   gap asinh |
+|------------:|--------------------:|------------------------:|------------------:|----------------------:|---------------------:|-------------------:|-----------------------:|----------------------:|------------------:|------------:|
+|           1 |               -0.30 |                   -0.25 |             -0.04 |                  0.01 |                -0.26 |               0.77 |                  -0.66 |                  0.43 |              0.17 |       -0.11 |
+|           2 |                2.66 |                    1.94 |              0.14 |                 -0.08 |                -0.18 |              -0.23 |                  -0.37 |                  1.09 |              1.25 |       -0.48 |
+|           3 |                0.28 |                    0.78 |              4.76 |                  3.87 |                 0.25 |              -0.57 |                  -0.39 |                  1.06 |              1.13 |        0.59 |
+|           4 |                0.06 |                    0.04 |             -0.09 |                  0.90 |                 4.23 |              -0.70 |                   0.32 |                 -0.13 |              0.29 |        0.46 |
+|           5 |               -0.38 |                   -0.27 |             -0.35 |                 -0.45 |                -0.20 |              -1.05 |                   1.21 |                 -1.13 |             -0.83 |        0.21 |
+
+Archetype profile (H-2A and acres: means over the cluster window; exposure: base crop year):
+
+|   archetype | name                                                                |   counties | largest_counties                                   |   share of MI H-2A |   counties using H-2A |   fruit & veg share of acres |   workers per 1,000 F&V acres |   persistent-gap counties |   C vs A ($ M) |   C vs A (%) |   Skill I share of hours |
+|------------:|:--------------------------------------------------------------------|-----------:|:---------------------------------------------------|-------------------:|----------------------:|-----------------------------:|------------------------------:|--------------------------:|---------------:|-------------:|-------------------------:|
+|           1 | high field crops                                                    |         42 | Ottawa, St Joseph, Monroe, Allegan, Lenawee        |              0.448 |                    34 |                        0.017 |                        72.094 |                         5 |         -8.529 |       -7.469 |                    0.320 |
+|           2 | high fresh fruit, high processed fruit, high H-2A workers           |          8 | Kent, Berrien, Van Buren, Grand Traverse, Leelanau |              0.376 |                     8 |                        0.143 |                       106.868 |                         1 |         -4.908 |       -7.411 |                    0.316 |
+|           3 | high fresh vegetables, high processed vegetables, high H-2A workers |          2 | Oceana, Kalkaska                                   |              0.120 |                     2 |                        0.337 |                        95.539 |                         0 |         -1.413 |       -5.049 |                    0.154 |
+|           4 | high nursery, high processed vegetables                             |          4 | Missaukee, Manistee, Luce, Wexford                 |              0.037 |                     4 |                        0.037 |                       184.816 |                         0 |         -0.346 |       -2.899 |                    0.006 |
+|           5 | high forage/pasture, low fruit & veg acres, low field crops         |         25 | Emmet, Charlevoix, Osceola, Cheboygan, Houghton    |              0.019 |                     9 |                        0.003 |                       211.727 |                         2 |         -0.340 |       -5.191 |                    0.164 |
+
+![Figure 7. County archetypes (one panel each); hatched = no FSA acres, not clustered.](../figures/fig6_map_archetypes.png)
+
+*Figure 7. County archetypes (one panel each); hatched = no FSA acres, not clustered.*
+
+**Interpretation.**
+
+- **Where the workers are:** archetype 1 (*high field crops*, 42 counties) holds 44.8% of Michigan's H-2A workers; its largest users are Ottawa, St Joseph, Monroe, Allegan, Lenawee.
+- **Intensity:** archetype 5 (*high forage/pasture, low fruit & veg acres, low field crops*) uses the most H-2A workers per 1,000 fruit and vegetable acres (212), so its H-2A use is the least tied to fruit and vegetable acreage.
+- **Reliance gap:** archetype 1 contains 5 of the 8 persistent-gap counties (nnls_loyo).
+- **Exposure:** the wage-bill change under C vs A ranges from -7.5% (archetype 1, Skill I share 32.0%) to -2.9% (archetype 4, Skill I share 0.6%); across archetypes the Skill I share and the percent change have Spearman -1.00: more entry-level hours, larger fall.
+- **Boundary counties:** Berrien, Grand Traverse, Kent have the lowest silhouettes and sit between archetypes.
+
+### 4.7 Limitations
 
 - One state, about 80 counties per year: models must stay small; results are county aggregates and say nothing about individual employers.
 - Certified workers are positions approved by DOL, not workers who arrived; the target is demand as declared by employers.
 - Crop year 2026 is truncated and its FSA acres are early-season (3.3); FY2026 has no addenda.
 - The reliance-gap sign test treats years as independent; NASS Census values are constant within each Census period.
 - The wage-bill scenarios assume every certified hour at the floor; they isolate the rule, not the realised payroll.
+- The archetypes describe a continuum (silhouette in 4.6); a county near the boundary of two archetypes should be read with both.
 
-### 4.7 Reproducing this report
+### 4.8 Reproducing this report
 
 ```bash
 uv sync --all-groups
 uv run python -m h2a_exposure.data.verify
 # pipeline: see README (harmonize -> geocode -> county_year -> features -> panel -> models -> scenarios)
-uv run python notebooks/build_notebooks.py        # notebooks 01-11 with outputs
+uv run python -m h2a_exposure.cluster.archetypes  # archetypes
+uv run python -m h2a_exposure.viz.figures         # figures and maps
+uv run python notebooks/build_notebooks.py <NN>   # notebooks 01-12 with outputs
 uv run python -m h2a_exposure.report.build        # this report
 ```
