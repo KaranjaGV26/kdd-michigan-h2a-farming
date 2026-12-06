@@ -34,10 +34,14 @@ Downloads for `data/external/` (BT-04 onward) go straight into that folder.
   - Check free disk first: these may be several hundred MB, and only about 6 GB is free.
 - **Check:** `data/legacy/preprocessed_acreage/FSA_MI_2016_2025_Consolidated.csv` exists, so the S0-5 stacking check can run.
 
-## BT-04: Michigan AEWR and OEWS tiers (Must, before Sprint 3)
-- **Source:** DOL OFLC, *Adverse Effect Wage Rates* page on flag.dol.gov (yearly AEWR tables 2016–2025; the 2026 OEWS-based Skill I / Skill II table and the Aug 3 2026 update, ACA adjustment).
-- **Save to:** `data/external/aewr/aewr_mi.csv`, hand-checked, with the columns `effective_date,end_date,rate_type,skill_level,wage_usd,aca_adjustment_usd,source_url,checked_by`, plus the source page saved as PDF in the same folder.
-- **Check:** values match the kickoff: 2023 17.34; 2024 18.50; 2025 18.15; 2026 Skill I 13.78 (Q3: doc says 13.77) / II 17.47 → 14.45 / 17.64 from 2026-08-03; ACA 1.32 → 1.39.
+## BT-04: Michigan AEWR, OEWS tiers and minimum wage (Must: **blocks the Sprint 3 exposure table**)
+- **Sources:**
+  - DOL OFLC, *Adverse Effect Wage Rates* page on flag.dol.gov: Michigan AEWR for each year 2016–2025; the 2026 OEWS-based Skill I / Skill II table and its 2026-08-03 update; the ACA adjustment.
+  - Michigan LEO (Wage & Hour Division) page for the state minimum wage in force on 2027-01-01.
+- **Save to:** `data/external/aewr/aewr_mi.csv`, one row per rate and period, hand-checked, with the columns
+  `effective_date,end_date,rate_type,skill_level,wage_usd,aca_adjustment_usd,source_url,checked_by`
+  (`rate_type` = `AEWR`, `OEWS` or `MI_MIN_WAGE`; `skill_level` = `I`/`II` on OEWS rows, empty otherwise; `end_date` empty if still in force; `checked_by` = your initials). Save each source page as PDF in the same folder.
+- **Check (automatic):** `uv run python -m h2a_exposure.scenarios.exposure` compares every AEWR row with the most frequent wage offered by Michigan certified cases that start while it is in force, and stops if they differ. OEWS and minimum-wage rows cannot be checked against the H-2A data, so check them by hand against the PDFs.
 
 ## BT-05: County boundaries (Could, before Sprint 5)
 - **Source:** US Census cartographic boundary files, `cb_2023_us_county_500k.zip`.

@@ -54,7 +54,7 @@ All validation commands assume the repo root and `PYTHONUTF8=1`. Commands use `u
 **DoD.** Panel row count = 830. Zero and NaN kept apart; missing FSA counties are NaN + `fsa_missing_county` (D17). Data dictionary updated.
 **Demo.** Scatter of fruit/veg acres vs. workers. **Validate.** `uv run python -m h2a_exposure.panel.spine`; `uv run pytest -q`.
 
-## Sprint 3: Baselines, revealed intensity, first exposure table (E7-1, E9-1, E9-2): the MVP
+## Sprint 3: Baselines, revealed intensity, first exposure table (E7-1, E9-1, E9-2): the MVP: S3-1/S3-2 DONE; S3-3/S3-4 code done, output waiting for BT-04 (see `sprint_3_report.md`)
 **Branch:** `sprint-3-baselines-exposure`.
 **Goal.** Persistence and NNLS baselines with a rolling-origin backtest, β per crop group (H1), and the scenario A/B/C wage bill per county.
 
