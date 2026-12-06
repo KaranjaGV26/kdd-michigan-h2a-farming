@@ -34,7 +34,10 @@ Downloads for `data/external/` (BT-04 onward) go straight into that folder.
   - Check free disk first: these may be several hundred MB, and only about 6 GB is free.
 - **Check:** `data/legacy/preprocessed_acreage/FSA_MI_2016_2025_Consolidated.csv` exists, so the S0-5 stacking check can run.
 
-## BT-04: Michigan AEWR, OEWS tiers and minimum wage (Must: **blocks the Sprint 3 exposure table**)
+## BT-04: Michigan AEWR, OEWS tiers and minimum wage: **DONE 2026-12-06 (D43)**
+- Done by code: the 13 source documents are saved in `data/external/aewr/sources/` and
+  `uv run python -m h2a_exposure.scenarios.rate_sources` writes `aewr_mi.csv` from them. The only human step left is the hand check (Q13).
+- Original card, kept for reference:
 - **Sources:**
   - DOL OFLC, *Adverse Effect Wage Rates* page on flag.dol.gov: Michigan AEWR for each year 2016–2025; the 2026 OEWS-based Skill I / Skill II table and its 2026-08-03 update; the ACA adjustment.
   - Michigan LEO (Wage & Hour Division) page for the state minimum wage in force on 2027-01-01.

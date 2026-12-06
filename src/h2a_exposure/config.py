@@ -118,6 +118,35 @@ class NASSConfig(StrictModel):
     census_for_crop_years: dict[int, list[int]] = Field(default_factory=dict)
 
 
+class GBMParams(StrictModel):
+    max_iter: int = 200
+    learning_rate: float = 0.05
+    max_leaf_nodes: int = 8
+    min_samples_leaf: int = 20
+    l2_regularization: float = 1.0
+
+
+class HurdleConfig(StrictModel):
+    """S4-1: P(workers > 0) x E[workers | > 0]; lag features are built from the panel target."""
+
+    # panel columns of the target year t + 1 ("given what a county plants"); lags are added in code
+    plant_features: list[str] = Field(default_factory=list)
+    census_features: list[str] = Field(default_factory=list)  # GBM only (they have NaN)
+    gbm: GBMParams = GBMParams()
+    tweedie_power: float = 1.5
+    forecast_origin: int | None = None  # fit <= origin, predict origin + 1 (may be truncated)
+    permutation_repeats: int = 20
+    random_state: int = 0
+
+
+class GapConfig(StrictModel):
+    """S4-2: reliance gap = actual - what the county's crops predict (no lagged workers)."""
+
+    census_features: list[str] = Field(default_factory=list)  # crop structure, no labor columns
+    min_years_positive: int = 7  # of the complete crop years, for the 'persistent' flag
+    sign_test_alpha: float = 0.05
+
+
 class ModelsConfig(StrictModel):
     """Sprint 3+ modelling. Time-based splits only; crop years after `test_year` are truncated."""
 
@@ -131,6 +160,8 @@ class ModelsConfig(StrictModel):
     )
     # NNLS revealed intensity: panel acre columns (workers per 1,000 acres per group)
     nnls_features: list[str] = Field(default_factory=list)
+    hurdle: HurdleConfig = HurdleConfig()
+    gap: GapConfig = GapConfig()
 
 
 class RateRef(StrictModel):
@@ -149,12 +180,35 @@ class ScenarioDef(StrictModel):
     skill_ii: list[RateRef]
 
 
+class RateDocument(StrictModel):
+    """One official source file under `rate_sources.dir`; the rate is read from it by `parser`."""
+
+    file: str
+    parser: Literal["fr_aewr", "fr_oews_table", "flag_xlsx", "mcl_min_wage"]
+    url: str
+    citation: str = ""
+    # flag_xlsx only: the Federal Register notice whose DATES line gives the effective date
+    dates_from: str = ""
+
+
+class RateSourcesConfig(StrictModel):
+    """BT-04 (D43): the official documents `aewr_file` is extracted from, under paths.external."""
+
+    dir: str = "aewr/sources"
+    state: str = "Michigan"
+    state_code: str = "26"
+    documents: list[RateDocument] = Field(default_factory=list)
+    # pairs (xlsx, Federal Register pdf) whose Michigan OEWS rows must agree
+    cross_checks: list[tuple[str, str]] = Field(default_factory=list)
+
+
 class ScenariosConfig(StrictModel):
     """Sprint 3 exposure. Rates come only from `aewr_file` (BT-04), never from this file."""
 
     aewr_file: str = "aewr/aewr_mi.csv"  # under paths.external
     base_crop_year: int | None = None  # None = last complete crop year
     definitions: dict[str, ScenarioDef] = Field(default_factory=dict)
+    rate_sources: RateSourcesConfig = RateSourcesConfig()
 
 
 class DiscoveryConfig(StrictModel):

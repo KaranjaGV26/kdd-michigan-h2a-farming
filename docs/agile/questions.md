@@ -18,6 +18,24 @@ Answer by number. Until an open question is answered, work uses its **default** 
 
 ## Open
 
+**Q16. Reliance-gap headline model** (D46). The two crop-only models agree on rank (Spearman 0.655) and on 5 persistent counties (Emmet, Kalamazoo, Lapeer, Monroe, St Joseph), but differ on Ottawa (NNLS only), Kent and Oceana (GBM only).
+- a) **nnls_loyo is the headline ranking (matches the plan and the H1 intensities); gbm_loco is the robustness check, and the report names the counties both flag.** **Default.**
+- b) gbm_loco as the headline (uses Census crop sales, so it explains more of each county).
+- c) Average the two ranks.
+
+**Q13. Hand-check of the BT-04 rates** (D43). The file was extracted by code from the official documents, and the AEWR rows agree with the data; the OEWS and minimum-wage rows cannot be checked against the H-2A data.
+- a) **Open `data/external/aewr/sources/` and tick the 7 OEWS / minimum-wage rows against the PDFs and workbook; then replace `auto:rate_sources` with your initials (add a `checked_by` override in the extractor or note it in this file).** **Default:** keep `auto:rate_sources` until then.
+- b) Accept the code extraction as the check.
+
+**Q14. Scenario B/C for H-2A workers with employer housing: base OEWS rates or the housing-adjusted ones?** The rule lets employers pay H-2A workers who get free housing the OEWS rate minus the adjustment (Michigan, from 2026-08-03: Skill I 14.45 − 1.39, Skill II 17.64 − 1.39; values in `aewr_mi.csv`).
+- a) **Base rates (what U.S. workers must be offered; the current config).** **Default.**
+- b) Adjusted rates for H-2A workers (bigger fall vs A; Skill I would then sit below the Michigan minimum wage, which C lifts).
+- c) Report both (adds B_adj and C_adj).
+
+**Q15. Remove `h2a.wage_thresholds` from the config?** All 8 values equal the official documents (D44); only notebook 02 uses one.
+- a) **Yes: notebook 02 reads `aewr_mi.csv` instead.** **Default** (not applied without your OK).
+- b) Keep.
+
 **Q11. Which 2026 OEWS rate is scenario B?** The 2026 table was updated on 2026-08-03.
 - a) **The rate in force on 2026-08-03 (the latest).** **Default** (`scenarios.definitions.B`).
 - b) The rate in force on 2026-01-01.
