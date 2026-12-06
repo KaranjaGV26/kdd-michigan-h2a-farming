@@ -129,6 +129,18 @@ models:
     - fsa_nursery_hort_acres
     - fsa_field_crop_acres
     - fsa_forage_pasture_acres
+  hurdle:                             # S4-1 (D45): lags of the target are added in code
+    plant_features: [fsa_fresh_fruit_acres, fsa_processed_fruit_acres, fsa_fresh_veg_acres, fsa_processed_veg_acres, fsa_nursery_hort_acres, fsa_field_crop_acres, fsa_forage_pasture_acres, fsa_fruit_veg_share]
+    census_features: [nass_fruit_nut_sales, nass_vegetable_sales, nass_berry_sales, nass_horticulture_sales, nass_nursery_sales, nass_hired_workers, nass_hired_labor_expense, nass_migrant_workers, nass_cropland_acres, nass_farm_operations]
+    gbm: {max_iter: 200, learning_rate: 0.05, max_leaf_nodes: 8, min_samples_leaf: 20, l2_regularization: 1.0}
+    tweedie_power: 1.5
+    forecast_origin: 2024             # county forecast for crop year 2025 (truncated: not scored)
+    permutation_repeats: 20
+    random_state: 0
+  gap:                                # S4-2 (D46): crops only, no lagged workers, no labor columns
+    census_features: [nass_fruit_nut_sales, nass_vegetable_sales, nass_berry_sales, nass_horticulture_sales, nass_nursery_sales, nass_cropland_acres, nass_farm_operations]
+    min_years_positive: 7
+    sign_test_alpha: 0.05
 
 # ── wage-bill exposure (Sprint 3). No rates here: they are read from the staged, hand-checked
 #    file data/external/aewr/aewr_mi.csv (BT-04) and its AEWR rows are checked against the
