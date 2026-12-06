@@ -78,6 +78,9 @@ fsa:
   sheet: county_data
   michigan_state_code: "26"
   snapshot_check_year: 2019           # every staged snapshot of this year proves cumulativeness
+  crop_group_map: fsa_crop_group_map.csv   # configs/; crop x type x intended use -> crop group
+  acre_column: PLANTED_ACRES
+  blank_use_policy: unspecified       # Q9 PROVISIONAL: Blank/empty fruit & veg use -> *_UNSPECIFIED
 
 # ── NASS ──────────────────────────────────────────────────────────────────────
 nass:

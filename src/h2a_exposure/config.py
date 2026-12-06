@@ -90,6 +90,11 @@ class FSAConfig(StrictModel):
     sheet: str = "county_data"
     michigan_state_code: str = "26"
     snapshot_check_year: int = 2019
+    crop_group_map: Path = Path("fsa_crop_group_map.csv")  # relative to the configs/ folder
+    acre_column: str = "PLANTED_ACRES"
+    # Q9 (PROVISIONAL): fruit/veg rows whose INTENDED_USE is "Blank" or empty go to
+    # FRUIT_UNSPECIFIED / VEG_UNSPECIFIED ("unspecified") or stay as mapped ("as_mapped").
+    blank_use_policy: Literal["unspecified", "as_mapped"] = "unspecified"
 
 
 class NASSConfig(StrictModel):
@@ -133,6 +138,11 @@ def load_config(path: str | Path) -> Config:
         data_cfg = data_cfg.model_copy(
             update={"source_data_root": (base / data_cfg.source_data_root).resolve()}
         )
+    fsa_cfg = config.fsa
+    if not fsa_cfg.crop_group_map.is_absolute():
+        fsa_cfg = fsa_cfg.model_copy(
+            update={"crop_group_map": (base / fsa_cfg.crop_group_map).resolve()}
+        )
     h2a_cfg = config.h2a
     if not h2a_cfg.field_map.is_absolute():
         h2a_cfg = h2a_cfg.model_copy(update={"field_map": (base / h2a_cfg.field_map).resolve()})
@@ -141,6 +151,7 @@ def load_config(path: str | Path) -> Config:
             "paths": config.paths.resolved(base),
             "data": data_cfg,
             "h2a": h2a_cfg,
+            "fsa": fsa_cfg,
             "source": path,
         }
     )
