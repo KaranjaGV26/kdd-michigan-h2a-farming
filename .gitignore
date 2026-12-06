@@ -1,0 +1,27 @@
+﻿# Python environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+
+# Data (keep raw and large files out of Git)
+data/raw/
+data/external/
+*.parquet
+*.sqlite
+*.zip
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.vscode/
