@@ -1,0 +1,15 @@
+waterfall,step,rows_in,removed,rows_out,reason,fiscal_year
+h2a_addenda,A FY2020 rows of MI certified cases,30075,29367,708,case not a MI certified case,2020.0
+h2a_addenda,A FY2021 rows of MI certified cases,43291,42247,1044,case not a MI certified case,2021.0
+h2a_addenda,A FY2022 rows of MI certified cases,49665,48539,1126,case not a MI certified case,2022.0
+h2a_addenda,A FY2023 rows of MI certified cases,58860,57664,1196,case not a MI certified case,2023.0
+h2a_addenda,A FY2024 rows of MI certified cases,61622,60329,1293,case not a MI certified case,2024.0
+h2a_addenda,A FY2025 rows of MI certified cases,70096,68770,1326,case not a MI certified case,2025.0
+h2a_addenda,B FY2020 rows of MI certified cases,83095,77012,6083,case not a MI certified case,2020.0
+h2a_addenda,B FY2021 rows of MI certified cases,123373,116260,7113,case not a MI certified case,2021.0
+h2a_addenda,B FY2022 rows of MI certified cases,156114,145690,10424,case not a MI certified case,2022.0
+h2a_addenda,B FY2023 rows of MI certified cases,180362,166243,14119,case not a MI certified case,2023.0
+h2a_addenda,B FY2024 rows of MI certified cases,216444,200596,15848,case not a MI certified case,2024.0
+h2a_addenda,B FY2025 rows of MI certified cases,240094,224460,15634,case not a MI certified case,2025.0
+h2a_addenda,B sites in Michigan,69221,1927,67294,worksite state not Michigan,
+h2a_addenda,B MI sites with a county,67294,11692,55602,"no county text, ZIP or unique city",

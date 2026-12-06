@@ -1,0 +1,3 @@
+lookup,cases_with_county_text,lookup_resolved,agree_with_text,agreement_rate,cases_resolved_by_this_lookup_only
+zip,14472,10544,9398,0.8913,37878
+city,14472,10390,9365,0.9013,3252

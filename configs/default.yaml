@@ -72,6 +72,13 @@ geo:
   precedence: county_text             # PROVISIONAL (Q5): county text wins, ZIP is the fallback
   zcta_county_file: zip_county/tab20_zcta520_county20_natl.txt   # under paths.external (BT-07); optional
 
+# ── H-2A addenda features (S2-5; FY2020+ only, earlier years NaN) ─────────────
+addenda:
+  allocation: listed_workers          # PROVISIONAL (D36): Addendum B worksite weights for the sensitivity target
+  extra_crop_keywords:                # added to the FSA crop names when reading Addendum A activity text
+    VEG: [VEGETABLE, PICKLE, ZUCCHINI, JALAPENO, SWEET CORN, SNAP BEAN, GREEN BEAN]
+    NURSERY_HORT: [GREENHOUSE, NURSERY, CHRISTMAS TREE]
+
 # ── FSA ───────────────────────────────────────────────────────────────────────
 fsa:
   crop_years: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
