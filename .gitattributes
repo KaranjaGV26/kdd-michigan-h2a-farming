@@ -1,0 +1,22 @@
+# Normalise line endings in the repo; keep shell scripts LF even on Windows checkouts.
+* text=auto eol=lf
+*.sh text eol=lf
+*.bat text eol=crlf
+
+# Notebooks: diff as text but never merge-resolve automatically.
+*.ipynb text eol=lf
+
+# Binary data and model files (should normally live in data/ or models/, which are ignored).
+*.parquet binary
+*.feather binary
+*.npy binary
+*.npz binary
+*.pkl binary
+*.joblib binary
+*.h5 binary
+*.tif binary
+*.tiff binary
+*.gpkg binary
+*.png binary
+*.jpg binary
+*.pdf binary

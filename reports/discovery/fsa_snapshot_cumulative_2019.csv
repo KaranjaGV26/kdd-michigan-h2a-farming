@@ -1,0 +1,8 @@
+file,snapshot_date,mi_rows,mi_planted_acres,mi_failed_acres,mi_prevented_acres,national_rows,selected_final,rows_non_decreasing,planted_non_decreasing
+2019_fsa_acres_080119.xlsx,2019-08-01,5996,5548517.7,48437.3,883699.0,179700,False,True,True
+2019_fsa_acres_082219.xlsx,2019-08-22,6144,5819922.4,49578.4,916034.2,182018,False,True,True
+2019_fsa_acres_web_090419.xlsx,2019-09-04,6162,5844610.3,49655.6,918423.8,182486,False,True,True
+2019_fsa_acres_web_100119.xlsx,2019-10-01,6172,5862564.3,50050.7,918523.9,183380,False,True,True
+2019_fsa_acres_web_110119.xlsx,2019-11-01,6176,5880267.1,50050.6,920441.4,184099,False,True,True
+2019_fsa_acres_web_120219.xlsx,2019-12-02,6201,5891335.3,50295.8,922433.6,184605,False,True,True
+2019_fsa_acres_web_010220.xlsx,2020-01-02,6206,5903153.0,50295.8,923178.7,185028,True,True,True

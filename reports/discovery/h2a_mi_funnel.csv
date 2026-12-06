@@ -1,0 +1,11 @@
+fiscal_year,rows,distinct_cases,duplicate_case_rows,mi_worksite_rows,mi_employer_non_mi_worksite_rows,non_mi_employer_mi_worksite_rows,mi_worksite_cases,mi_certified_rows,mi_certified_master_rows,mi_certified_cases,mi_certified_workers,mi_workers_null,mi_start_date_parsed_share,cases_without_primary_row,cases_with_multiple_primary_rows,mi_cases_without_primary_row,mi_cases_with_multiple_primary_rows,mi_duplicate_case_rows
+2016,11597,8684,2913,88,8,20,88,83,83,83,3878.0,0,1.0,0.0,0.0,0.0,0.0,0
+2017,12930,10097,2833,153,18,41,153,148,148,148,6432.0,0,1.0,0.0,0.0,0.0,0.0,0
+2018,14452,11698,2754,225,33,55,224,219,218,218,8359.0,0,1.0,0.0,0.0,0.0,0.0,1
+2019,15877,13095,2782,273,50,62,271,262,260,260,9096.0,0,1.0,0.0,0.0,0.0,0.0,2
+2020,14063,14059,4,302,53,60,302,296,296,296,9912.0,0,1.0,,,,,0
+2021,16334,16332,2,370,87,76,370,354,354,354,11376.0,0,1.0,,,,,0
+2022,19088,19088,0,476,125,82,476,465,465,465,15524.0,0,1.0,,,,,0
+2023,20881,20881,0,531,139,93,531,525,525,525,15094.0,0,1.0,,,,,0
+2024,22621,22621,0,567,175,109,567,562,562,562,15015.0,0,1.0,,,,,0
+2025,24526,24526,0,634,187,118,634,604,604,604,15984.0,1,1.0,,,,,0

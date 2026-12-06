@@ -1,0 +1,1536 @@
+crop,crop_type,intended_use,crop_group,rule,mi_planted_acres_per_year,status
+SOYBEANS,COMMON,Grain,FIELD_CROP,field crop,2035192.4,proposed
+CORN,YELLOW,Grain,FIELD_CROP,field crop,2013713.3,proposed
+WHEAT,SOFT RED WINTER,Grain,FIELD_CROP,field crop,290302.6,proposed
+WHEAT,SOFT WHITE WINTER,Grain,FIELD_CROP,field crop,171413.4,proposed
+BEANS,BLACK TURTLE,Dry Edible,FIELD_CROP,field crop,116514.5,proposed
+CORN,YELLOW,Seed,FIELD_CROP,field crop,86835.8,proposed
+BEANS,PEA,Dry Edible,FIELD_CROP,field crop,58871.6,proposed
+OATS,SPRING,Grain,FIELD_CROP,field crop,29551.9,proposed
+SOYBEANS,COMMON,Seed,FIELD_CROP,field crop,17277.9,proposed
+BEANS,SMALL RED,Dry Edible,FIELD_CROP,field crop,17146.9,proposed
+SOYBEANS,LARGE SEEDED FOOD GRADE,Processed,FIELD_CROP,field crop,15116.1,proposed
+SUGAR BEETS,,Processed,FIELD_CROP,field crop,15003.5,proposed
+BEANS,LIGHT RED KIDNEY,Dry Edible,FIELD_CROP,field crop,5766.0,proposed
+BARLEY,SPRING BARLEY,Grain,FIELD_CROP,field crop,3875.3,proposed
+WHEAT,SOFT RED WINTER,Seed,FIELD_CROP,field crop,3598.1,proposed
+BEANS,PINTO,Dry Edible,FIELD_CROP,field crop,3219.9,proposed
+BEANS,CRANBERRY,Dry Edible,FIELD_CROP,field crop,2922.5,proposed
+SORGHUM,GRAIN,Grain,FIELD_CROP,field crop,2150.5,proposed
+SOYBEANS,LARGE SEEDED FOOD GRADE,Grain,FIELD_CROP,field crop,2112.4,proposed
+WHEAT,HARD RED WINTER,Grain,FIELD_CROP,field crop,1996.9,proposed
+BEANS,DARK RED KIDNEY,Dry Edible,FIELD_CROP,field crop,1884.1,proposed
+BEANS,WHITE KIDNEY,Dry Edible,FIELD_CROP,field crop,1664.3,proposed
+SOYBEANS,LSD,Processed,FIELD_CROP,field crop,1556.6,proposed
+POTATOES,WHITES,Seed,FIELD_CROP,vegetable crop with use SEED (check),1508.0,proposed
+RYE,,Grain,FIELD_CROP,field crop,1379.3,proposed
+SOYBEANS,SMALL SEEDED FOOD GRADE,Processed,FIELD_CROP,field crop,1373.8,proposed
+BEANS,GREAT NORTHERN,Dry Edible,FIELD_CROP,field crop,1359.2,proposed
+BEANS,ADZUKI,Dry Edible,FIELD_CROP,field crop,1218.9,proposed
+SOYBEANS,LARGE SEEDED FOOD GRADE,Fresh,FIELD_CROP,field crop,1133.5,proposed
+SOYBEANS,HIGH PROTEIN,Processed,FIELD_CROP,field crop,1056.1,proposed
+WHEAT,SOFT WHITE WINTER,Seed,FIELD_CROP,field crop,994.9,proposed
+CORN,BLUE,Grain,FIELD_CROP,field crop,953.9,proposed
+SUNFLOWERS,SUNFLOWER OIL,Seed,FIELD_CROP,field crop,903.5,proposed
+SOYBEANS,HIGH PROTEIN,Grain,FIELD_CROP,field crop,885.4,proposed
+CANOLA,FALL SEEDED,Grain,FIELD_CROP,field crop,718.8,proposed
+WHEAT,HARD RED SPRING,Grain,FIELD_CROP,field crop,539.5,proposed
+SOYBEANS,LOW SATURATED FAT,Grain,FIELD_CROP,field crop,452.2,proposed
+CORN,POPCORN,Seed,FIELD_CROP,field crop,450.2,proposed
+OATS,SPRING,Seed,FIELD_CROP,field crop,429.6,proposed
+SOYBEANS,SMALL SEEDED FOOD GRADE,Grain,FIELD_CROP,field crop,419.4,proposed
+RYE,,Cover Only,FIELD_CROP,field crop,410.8,proposed
+POTATOES,RUSSETS,Seed,FIELD_CROP,vegetable crop with use SEED (check),409.0,proposed
+SUNFLOWERS,SUNFLOWER OIL,Grain,FIELD_CROP,field crop,363.2,proposed
+OATS,SPRING,Green Manure,FIELD_CROP,field crop,361.0,proposed
+PEAS,YELLOW VARIETY,Dry Edible,FIELD_CROP,field crop,342.7,proposed
+BARLEY,WINTER BARLEY,Grain,FIELD_CROP,field crop,335.5,proposed
+SOYBEANS,LARGE SEEDED FOOD GRADE,Seed,FIELD_CROP,field crop,304.1,proposed
+SOYBEANS,LOW LINOLENIC ACID,Processed,FIELD_CROP,field crop,286.4,proposed
+RYE,,Green Manure,FIELD_CROP,field crop,216.1,proposed
+SOYBEANS,COMMON,Fresh,FIELD_CROP,field crop,190.2,proposed
+RYE,,Seed,FIELD_CROP,field crop,186.9,proposed
+WHEAT,SOFT RED WINTER,Cover Only,FIELD_CROP,field crop,185.8,proposed
+SOYBEANS,LSD,Fresh,FIELD_CROP,field crop,183.8,proposed
+BEANS,MAYOCOBA,Dry Edible,FIELD_CROP,field crop,175.2,proposed
+WHEAT,SOFT WHITE SPRING,Grain,FIELD_CROP,field crop,148.5,proposed
+BEANS,PINK,Dry Edible,FIELD_CROP,field crop,133.4,proposed
+WHEAT,HARD WHITE WINTER,Grain,FIELD_CROP,field crop,132.7,proposed
+SOYBEANS,SSD,Processed,FIELD_CROP,field crop,131.8,proposed
+PEAS,GREEN,Dry Edible,FIELD_CROP,field crop,119.3,proposed
+CORN,POPCORN,Grain,FIELD_CROP,field crop,115.8,proposed
+CORN,WHITE,Seed,FIELD_CROP,field crop,107.0,proposed
+SOYBEANS,LOW LINOLENIC ACID,Grain,FIELD_CROP,field crop,103.7,proposed
+SOYBEANS,EDAMAME SOYBEANS,Processed,FIELD_CROP,field crop,102.5,proposed
+POTATOES,SPECIALITY,Seed,FIELD_CROP,vegetable crop with use SEED (check),101.9,proposed
+SOYBEANS,LSF,Grain,FIELD_CROP,field crop,94.0,proposed
+BEANS,TEBO,Dry Edible,FIELD_CROP,field crop,91.5,proposed
+SOYBEANS,LOW SATURATED FAT,Processed,FIELD_CROP,field crop,90.5,proposed
+BEANS,SMALL WHITE/NAVY,Dry Edible,FIELD_CROP,field crop,85.2,proposed
+WHEAT,SOFT RED WINTER,Green Manure,FIELD_CROP,field crop,85.0,proposed
+RADISHES,HYBRID,Seed,FIELD_CROP,vegetable crop with use SEED (check),74.4,proposed
+WHEAT,HAW,Grain,FIELD_CROP,field crop,71.8,proposed
+WHEAT,SOFT WHITE WINTER,Green Manure,FIELD_CROP,field crop,61.0,proposed
+BARLEY,SPRING BARLEY,Green Manure,FIELD_CROP,field crop,60.5,proposed
+HERBS,CILANTRO/CORIANDER,Seed,FIELD_CROP,vegetable crop with use SEED (check),56.7,proposed
+MILLET,COMMON,Grain,FIELD_CROP,field crop,54.9,proposed
+OATS,SPRING,Cover Only,FIELD_CROP,field crop,54.5,proposed
+CANOLA,FALL SEEDED,Processed,FIELD_CROP,field crop,53.9,proposed
+PEAS,GREEN,Seed,FIELD_CROP,field crop,49.6,proposed
+BEANS,SMALL WHITE,Dry Edible,FIELD_CROP,field crop,49.5,proposed
+PEAS,YELLOW VARIETY,Seed,FIELD_CROP,field crop,49.2,proposed
+RICE  WILD,NATIVE,Grain,FIELD_CROP,field crop,48.2,proposed
+RADISHES,DAIKON,Cover Only,FIELD_CROP,vegetable crop with use COVER ONLY (check),47.3,proposed
+SOYBEANS,SMALL SEEDED FOOD GRADE,Fresh,FIELD_CROP,field crop,43.6,proposed
+WHEAT,HARD AMBER DURUM  WINTER,Grain,FIELD_CROP,field crop,41.9,proposed
+RADISHES,OILSEED,Seed,FIELD_CROP,vegetable crop with use SEED (check),41.8,proposed
+RADISHES,OILSEED,Green Manure,FIELD_CROP,vegetable crop with use GREEN MANURE (check),40.0,proposed
+SUNFLOWERS,CONFECTIONERY - SUNFLOWER,Seed,FIELD_CROP,field crop,39.1,proposed
+MILLET,COMMON,Green Manure,FIELD_CROP,field crop,36.4,proposed
+BEANS,BLACK TURTLE,Seed,FIELD_CROP,field crop,35.3,proposed
+PEAS,SPECKLED/COLORED,Seed,FIELD_CROP,field crop,33.6,proposed
+SOYBEANS,LOW LINOLENIC ACID,Seed,FIELD_CROP,field crop,31.2,proposed
+BARLEY,SPRING BARLEY,Seed,FIELD_CROP,field crop,30.0,proposed
+WHEAT,SOFT WHITE WINTER,Cover Only,FIELD_CROP,field crop,29.2,proposed
+BUCKWHEAT,,Grain,FIELD_CROP,field crop,28.3,proposed
+BARLEY,SPRING BARLEY,Grain/Graze,FIELD_CROP,field crop,26.8,proposed
+SORGHUM,GRAIN,Seed,FIELD_CROP,field crop,26.6,proposed
+SOYBEANS,LSF,Processed,FIELD_CROP,field crop,26.1,proposed
+OATS,WINTER,Cover Only,FIELD_CROP,field crop,25.1,proposed
+BEANS,SNAP WAX,Dry Edible,FIELD_CROP,field crop,24.5,proposed
+CANOLA,SPRING CANOLA,Seed,FIELD_CROP,field crop,23.4,proposed
+TRITICALE,,Seed,FIELD_CROP,field crop,22.8,proposed
+TRITICALE,,Grain,FIELD_CROP,field crop,21.5,proposed
+BARLEY,WINTER BARLEY,Seed,FIELD_CROP,field crop,21.1,proposed
+SOYBEANS,LSD,Seed,FIELD_CROP,field crop,20.5,proposed
+BEANS,GREEN,Dry Edible,FIELD_CROP,field crop,19.4,proposed
+SUNFLOWERS,CONOIL,Processed,FIELD_CROP,field crop,19.0,proposed
+SORGHUM,HYBRID STANDARDPLANT GR,Grain,FIELD_CROP,field crop,17.3,proposed
+CANOLA,SPRING CANOLA,Grain,FIELD_CROP,field crop,17.2,proposed
+WHEAT,HARD WHITE SPRING,Grain,FIELD_CROP,field crop,16.4,proposed
+CANOLA,FALL SEEDED,Seed,FIELD_CROP,field crop,15.6,proposed
+PEAS,COW,Seed,FIELD_CROP,field crop,15.3,proposed
+MILLET,PEARL,Grain,FIELD_CROP,field crop,14.4,proposed
+MILLET,DOVE PROSO,Grain,FIELD_CROP,field crop,12.2,proposed
+SUNFLOWERS,CONOIL,Seed,FIELD_CROP,field crop,9.8,proposed
+SOYBEANS,EDAMAME SOYBEANS,Fresh,FIELD_CROP,field crop,9.7,proposed
+OATS,"HULLESS, SPRING",Grain,FIELD_CROP,field crop,9.5,proposed
+PEAS,SNAP,Dry Edible,FIELD_CROP,field crop,8.6,proposed
+SUNFLOWERS,SUNFLOWER OIL,Processed,FIELD_CROP,field crop,8.6,proposed
+MILLET,JAPANESE,Grain,FIELD_CROP,field crop,8.2,proposed
+SOYBEANS,SSD,Fresh,FIELD_CROP,field crop,8.1,proposed
+CORN,"SWEET, BICOLOR",Grain,FIELD_CROP,vegetable crop with use GRAIN (check),8.1,proposed
+WHEAT,SOFT RED WINTER,Grain/Graze,FIELD_CROP,field crop,7.6,proposed
+CORN,SWEET  BICOLOR,Grain,FIELD_CROP,vegetable crop with use GRAIN (check),7.4,proposed
+SUNFLOWERS,CONFECTIONERY - SUNFLOWER,Grain,FIELD_CROP,field crop,7.4,proposed
+OATS,HULLESS  SPRING,Grain,FIELD_CROP,field crop,7.0,proposed
+SUNFLOWERS,MAXIMILIAN,Grain,FIELD_CROP,field crop,6.7,proposed
+WHEAT,SOFT WHITE SPRING,Green Manure,FIELD_CROP,field crop,6.7,proposed
+SUNFLOWERS,MAXIMILIAN,Seed,FIELD_CROP,field crop,6.3,proposed
+CORN,PURPLE,Grain,FIELD_CROP,field crop,6.2,proposed
+RADISHES,OPEN POLLINATED,Green Manure,FIELD_CROP,vegetable crop with use GREEN MANURE (check),6.1,proposed
+CORN,ORNAMENTAL/ CALICO/ INDIGENOUS,Grain,FIELD_CROP,field crop,5.9,proposed
+POTATOES,YELLOW,Seed,FIELD_CROP,vegetable crop with use SEED (check),5.5,proposed
+PEAS,AUSTRIAN,Seed,FIELD_CROP,field crop,5.5,proposed
+SOYBEANS,EDAMAME SOYBEANS,Grain,FIELD_CROP,field crop,5.1,proposed
+RADISHES,HYBRID,Green Manure,FIELD_CROP,vegetable crop with use GREEN MANURE (check),5.1,proposed
+BEANS,SMALL RED,Seed,FIELD_CROP,field crop,4.9,proposed
+FLAX,COMMON,Seed,FIELD_CROP,field crop,4.8,proposed
+SUNFLOWERS,CON,Seed,FIELD_CROP,field crop,4.5,proposed
+SOYBEANS,HPT,Grain,FIELD_CROP,field crop,4.2,proposed
+SUNFLOWERS,CONOIL,Grain,FIELD_CROP,field crop,4.2,proposed
+OATS,WINTER,Grain,FIELD_CROP,field crop,4.0,proposed
+OATS,WINTER,Green Manure,FIELD_CROP,field crop,3.9,proposed
+BUCKWHEAT,,Green Manure,FIELD_CROP,field crop,3.9,proposed
+MILLET,PEARL,Seed,FIELD_CROP,field crop,3.6,proposed
+BEANS,YELLOW EYE,Dry Edible,FIELD_CROP,field crop,3.4,proposed
+TRITICALE,,Cover Only,FIELD_CROP,field crop,3.2,proposed
+RADISHES,DAIKON,Seed,FIELD_CROP,vegetable crop with use SEED (check),3.2,proposed
+RADISHES,OPEN POLLINATED,Cover Only,FIELD_CROP,vegetable crop with use COVER ONLY (check),3.1,proposed
+CORN,ORNAMENTAL,Seed,FIELD_CROP,field crop,2.9,proposed
+WHEAT,HARD RED SPRING,Seed,FIELD_CROP,field crop,2.8,proposed
+CORN,ORNAMENTAL,Grain,FIELD_CROP,field crop,2.6,proposed
+MILLET,DOVE PROSO,Green Manure,FIELD_CROP,field crop,2.3,proposed
+OATS,HLS,Grain,FIELD_CROP,field crop,2.2,proposed
+CORN,RED,Grain,FIELD_CROP,field crop,2.2,proposed
+TURNIPS,FORAGE TURNIP,Seed,FIELD_CROP,vegetable crop with use SEED (check),2.2,proposed
+SORGHUM,HYBRID,Grain,FIELD_CROP,field crop,2.1,proposed
+WHEAT,HARD RED WINTER,Green Manure,FIELD_CROP,field crop,1.9,proposed
+CANOLA,SPRING CANOLA,Processed,FIELD_CROP,field crop,1.8,proposed
+BEANS,FAVA/FABA,Dry Edible,FIELD_CROP,field crop,1.5,proposed
+OATS,HLS,Seed,FIELD_CROP,field crop,1.4,proposed
+WHEAT,HARD RED SPRING,Green Manure,FIELD_CROP,field crop,1.4,proposed
+CORN,WHITE,Grain,FIELD_CROP,field crop,1.3,proposed
+WHEAT,HARD AMBER DURUM  SPRING,Grain,FIELD_CROP,field crop,1.1,proposed
+WHEAT,SOFT WHITE SPRING,Seed,FIELD_CROP,field crop,1.0,proposed
+OATS,HULLESS  SPRING,Green Manure,FIELD_CROP,field crop,0.9,proposed
+BUCKWHEAT,,Seed,FIELD_CROP,field crop,0.8,proposed
+BEANS,JACOBS CATTLE,Dry Edible,FIELD_CROP,field crop,0.8,proposed
+PUMPKINS,JACK-O-LANTERN,Seed,FIELD_CROP,vegetable crop with use SEED (check),0.8,proposed
+MILLET,PEARL,Green Manure,FIELD_CROP,field crop,0.8,proposed
+GOURDS,ORNAMENTAL,Seed,FIELD_CROP,vegetable crop with use SEED (check),0.7,proposed
+POTATOES,REDS,Seed,FIELD_CROP,vegetable crop with use SEED (check),0.7,proposed
+CORN,ORNAMENTAL/ CALICO/ INDIGENOUS,Seed,FIELD_CROP,field crop,0.6,proposed
+FLAX,COMMON,Grain,FIELD_CROP,field crop,0.6,proposed
+PUMPKINS,SUGAR,Seed,FIELD_CROP,vegetable crop with use SEED (check),0.6,proposed
+CABBAGE,HYBRID CABBAGE,Seed,FIELD_CROP,vegetable crop with use SEED (check),0.6,proposed
+WHEAT,HARD RED SPRING,Cover Only,FIELD_CROP,field crop,0.6,proposed
+SUNFLOWERS,CONFECTIONERY - SUNFLOWER,Processed,FIELD_CROP,field crop,0.5,proposed
+BEANS,FAVA,Seed,FIELD_CROP,field crop,0.5,proposed
+TURNIPS,FORAGE TURNIP,Cover Only,FIELD_CROP,vegetable crop with use COVER ONLY (check),0.5,proposed
+PEAS,SPECKLED/COLORED,Dry Edible,FIELD_CROP,field crop,0.4,proposed
+CORN,SWEET,Grain,FIELD_CROP,vegetable crop with use GRAIN (check),0.4,proposed
+RYE,,Grain/Graze,FIELD_CROP,field crop,0.4,proposed
+SAFFLOWER,,Seed,FIELD_CROP,field crop,0.4,proposed
+BEANS,BUTTER,Dry Edible,FIELD_CROP,field crop,0.3,proposed
+MUSTARD,YELLOW,Grain,FIELD_CROP,field crop,0.3,proposed
+PUMPKINS,HOWDEN PUMPKINS,Seed,FIELD_CROP,vegetable crop with use SEED (check),0.2,proposed
+FLAX,LEWIS/WILD BLUE,Grain,FIELD_CROP,field crop,0.2,proposed
+PEAS,COW,Green Manure,FIELD_CROP,field crop,0.2,proposed
+SOYBEANS,SMALL SEEDED FOOD GRADE,Seed,FIELD_CROP,field crop,0.2,proposed
+RADISHES,DAIKON,Green Manure,FIELD_CROP,vegetable crop with use GREEN MANURE (check),0.2,proposed
+HERBS,NATIVE SPEARMINT,Seed,FIELD_CROP,vegetable crop with use SEED (check),0.1,proposed
+BEANS,GARBANZO  LG KABULI (CHICKPEAS),Dry Edible,FIELD_CROP,field crop,0.1,proposed
+GARLIC,COMMON,Seed,FIELD_CROP,vegetable crop with use SEED (check),0.1,proposed
+PEAS,GREEN,Green Manure,FIELD_CROP,field crop,0.1,proposed
+CORN,"SWEET, YELLOW/GOLDEN EARLY",Grain,FIELD_CROP,vegetable crop with use GRAIN (check),0.1,proposed
+SUGAR BEETS,,Processed,FIELD_CROP,field crop,0.0,proposed
+RYE,,Grain,FIELD_CROP,field crop,0.0,proposed
+RYE,,Seed,FIELD_CROP,field crop,0.0,proposed
+SPELT,,Grain,FIELD_CROP,field crop,0.0,proposed
+RYE,,Green Manure,FIELD_CROP,field crop,0.0,proposed
+TRITICALE,,Grain,FIELD_CROP,field crop,0.0,proposed
+TRITICALE,,Seed,FIELD_CROP,field crop,0.0,proposed
+BUCKWHEAT,,Grain,FIELD_CROP,field crop,0.0,proposed
+HEMP,,Grain,FIELD_CROP,field crop,0.0,proposed
+HEMP,,Cannabidiol,FIELD_CROP,field crop,0.0,proposed
+HEMP,,CBD,FIELD_CROP,field crop,0.0,proposed
+HEMP,,Seed,FIELD_CROP,field crop,0.0,proposed
+HEMP,,Processed,FIELD_CROP,field crop,0.0,proposed
+RICE  WILD,,Grain,FIELD_CROP,field crop,0.0,proposed
+EINKORN,,Grain,FIELD_CROP,field crop,0.0,proposed
+BUCKWHEAT,,Green Manure,FIELD_CROP,field crop,0.0,proposed
+TEFF,,Grain,FIELD_CROP,field crop,0.0,proposed
+HEMP,,Fiber,FIELD_CROP,field crop,0.0,proposed
+TRITICALE,,Green Manure,FIELD_CROP,field crop,0.0,proposed
+BUCKWHEAT,,Seed,FIELD_CROP,field crop,0.0,proposed
+SORGHUM  DUAL PURPOSE,,Green Manure,FIELD_CROP,field crop,0.0,proposed
+HEMP,,Oil,FIELD_CROP,field crop,0.0,proposed
+SAFFLOWER,,Seed,FIELD_CROP,field crop,0.0,proposed
+EMMER,,Grain,FIELD_CROP,field crop,0.0,proposed
+SPELT,,Green Manure,FIELD_CROP,field crop,0.0,proposed
+SUGAR BEETS,,Seed,FIELD_CROP,field crop,0.0,proposed
+RYE,,Grain/Graze,FIELD_CROP,field crop,0.0,proposed
+ASPARAGUS,,Seed,FIELD_CROP,vegetable crop with use SEED (check),0.0,proposed
+SAFFLOWER,,Fresh,FIELD_CROP,field crop,0.0,proposed
+HEMP,,Sets,FIELD_CROP,field crop,0.0,proposed
+LENTILS,,Dry Edible,FIELD_CROP,field crop,0.0,proposed
+SORGHUM  DUAL PURPOSE,,Grain,FIELD_CROP,field crop,0.0,proposed
+WHEAT,HARD WHITE WINTER,Green Manure,FIELD_CROP,field crop,0.0,proposed
+BEANS,POLE,Dry Edible,FIELD_CROP,field crop,0.0,proposed
+MIXED FORAGE,ALFALFA GRASS MIXTURE,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,110193.6,proposed
+MIXED FORAGE,GRASS MIX - < 25% ALFALFA,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,78101.2,proposed
+CORN,YELLOW,Silage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,58224.7,proposed
+ALFALFA,,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,34187.0,proposed
+GRASS,NATIVE,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,31405.0,proposed
+CORN,YELLOW,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,30229.3,proposed
+MIXED FORAGE,LEGUME/GRASS MIXTURE,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,28996.5,proposed
+GRASS,NATIVE,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,27421.5,proposed
+MIXED FORAGE,LEGUME/GRASS MIXTURE,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,18304.8,proposed
+GRASS,NATIVE,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,12733.9,proposed
+MIXED FORAGE,2+ INTERSEEDED GRASS MIX,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,8755.2,proposed
+MIXED FORAGE,GRASS MIX-BELOW 25% ALFALFA,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,8437.4,proposed
+MIXED FORAGE,GRASS MIX - < 25% ALFALFA,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,8395.7,proposed
+MIXED FORAGE,2+ INTERSEEDED GRASS MIX,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,5744.2,proposed
+SORGHUM FORAGE,SUDEX,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,4948.4,proposed
+MIXED FORAGE,ALFALFA GRASS MIXTURE,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,4078.6,proposed
+CLOVER,RED CLOVER,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,3516.8,proposed
+OATS,SPRING,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,2917.1,proposed
+MIXED FORAGE,HAY OATS AND PEAS,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,2757.6,proposed
+MIXED FORAGE,LEGUME/GRASS MIXTURE,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,1453.8,proposed
+GRASS,SUDAN,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,1236.2,proposed
+MIXED FORAGE,GRASS MIX-BELOW 25% ALFALFA,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,1206.6,proposed
+MIXED FORAGE,GRASS MIX - < 25% ALFALFA,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,1141.6,proposed
+MIXED FORAGE,2 OR MORE INTERSEEDED GRASS MI,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,972.7,proposed
+GRASS,TIMOTHY,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,727.8,proposed
+SORGHUM FORAGE,SUDEX,Green Manure,FORAGE_PASTURE,forage crop or forage/grazing/silage use,723.3,proposed
+CLOVER,RED CLOVER,Seed,FORAGE_PASTURE,forage crop or forage/grazing/silage use,633.7,proposed
+CLOVER,RED CLOVER,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,504.8,proposed
+GRASS,TIMOTHY,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,472.0,proposed
+GRASS,ORCHARD,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,397.9,proposed
+MIXED FORAGE,2 OR MORE INTERSEEDED GRASS MI,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,326.5,proposed
+WHEAT,SOFT RED WINTER,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,276.1,proposed
+MIXED FORAGE,LEGUME/SMALL GRAIN,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,260.7,proposed
+CLOVER,RED CLOVER,Green Manure,FORAGE_PASTURE,forage crop or forage/grazing/silage use,244.7,proposed
+MIXED FORAGE,2+ LEGUMES INTERSEEDED,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,215.1,proposed
+MIXED FORAGE,2+ INTERSEEDED SMALL GR,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,205.3,proposed
+OATS,SPRING,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,203.2,proposed
+SORGHUM,GRAIN,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,178.4,proposed
+MIXED FORAGE,ALFALFA/SML GRN INTERSEEDED,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,167.6,proposed
+TRITICALE,,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,165.8,proposed
+GRASS,SWITCH,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,156.5,proposed
+SORGHUM,HYBRID STANDARDPLANT FG,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,147.2,proposed
+BIRDSFOOT/TREFOIL,,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,144.4,proposed
+SORGHUM FORAGE,SUDEX,Silage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,140.9,proposed
+BARLEY,SPRING BARLEY,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,134.1,proposed
+GRASS,FESCUE  TALL,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,132.9,proposed
+MILLET,PEARL,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,129.8,proposed
+GRASS,ORCHARD,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,128.1,proposed
+GRASS,MEADOW,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,127.5,proposed
+CLOVER,WHITE CLOVER,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,121.4,proposed
+GRASS,SWITCH,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,111.2,proposed
+SORGHUM FORAGE,SUDEX,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,108.0,proposed
+SORGHUM,GRAIN,Silage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,101.5,proposed
+RYE,,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,96.3,proposed
+WHEAT,SOFT RED WINTER,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,94.6,proposed
+MIXED FORAGE,GRASS MIX - < 25% ALFALFA,Green Manure,FORAGE_PASTURE,forage crop or forage/grazing/silage use,91.6,proposed
+GRASS,OTHER BROME,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,90.9,proposed
+ALFALFA,,Cover Only,FORAGE_PASTURE,forage crop or forage/grazing/silage use,85.7,proposed
+SUNFLOWERS,SUNFLOWER OIL,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,85.3,proposed
+GRASS,PERENNIAL RYEGRASS,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,82.7,proposed
+SORGHUM FORAGE,SWEET,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,81.7,proposed
+GRASS,SUDAN,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,81.2,proposed
+SUGAR BEETS,,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,81.1,proposed
+MIXED FORAGE,2+ LEGUMES INTERSEEDED,Seed,FORAGE_PASTURE,forage crop or forage/grazing/silage use,73.3,proposed
+MIXED FORAGE,LGV,Green Manure,FORAGE_PASTURE,forage crop or forage/grazing/silage use,73.2,proposed
+MILLET,COMMON,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,71.6,proposed
+MIXED FORAGE,ALFALFA GRASS MIXTURE,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,71.3,proposed
+GRASS,ANNUAL RYEGRASS,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,68.9,proposed
+GRASS,SMOOTH BROME,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,66.7,proposed
+CLOVER,MAMMOTH CLOVER,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,62.8,proposed
+SORGHUM,HYBRID STANDARDPLANT GR,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,60.5,proposed
+MIXED FORAGE,GRASS/SML GRN INTERSEEDED,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,60.1,proposed
+GRASS,PERENNIAL RYEGRASS,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,59.0,proposed
+SORGHUM FORAGE,SUDEX,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,57.1,proposed
+WHEAT,SOFT WHITE WINTER,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,55.8,proposed
+ALFALFA,,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,55.3,proposed
+WHEAT,SOFT WHITE WINTER,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,55.3,proposed
+CLOVER,MAMMOTH CLOVER,Seed,FORAGE_PASTURE,forage crop or forage/grazing/silage use,52.4,proposed
+MILLET,JAPANESE,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,50.9,proposed
+OATS,SPRING,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,49.8,proposed
+GRASS,PRAIRIE,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,49.0,proposed
+MIXED FORAGE,SMALL GRAIN/GRASS/VEGTB,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,49.0,proposed
+SOYBEANS,COMMON,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,48.7,proposed
+GRASS,CANARY,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,47.2,proposed
+CLOVER,YELLOW,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,46.9,proposed
+GRASS,"FESCUE, TALL",Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,45.0,proposed
+GRASS,TUFTED HAIRGRASS,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,43.1,proposed
+GRASS,SUDAN,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,43.1,proposed
+GRASS,SUDAN,Green Manure,FORAGE_PASTURE,forage crop or forage/grazing/silage use,41.6,proposed
+GRASS,SMOOTH BROME,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,38.9,proposed
+MIXED FORAGE,OILSEED/GRAIN INTERSEEDED,Green Manure,FORAGE_PASTURE,forage crop or forage/grazing/silage use,38.4,proposed
+RADISHES,OILSEED,Left Standing,FORAGE_PASTURE,vegetable crop with use LEFT STANDING (check),36.6,proposed
+SORGHUM FORAGE,SWEET,Green Manure,FORAGE_PASTURE,forage crop or forage/grazing/silage use,36.2,proposed
+SORGHUM,HYBRID STANDARDPLANT SU,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,36.0,proposed
+MIXED FORAGE,NATIVE GRASS INTERSEEDED,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,35.8,proposed
+MIXED FORAGE,HAY OATS AND PEAS,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,34.9,proposed
+GRASS,PERENNIAL RYEGRASS,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,34.5,proposed
+MIXED FORAGE,GRASS MIX-BELOW 25% ALFALFA,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,32.8,proposed
+CLOVER,CRIMSON CLOVER,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,32.7,proposed
+MIXED FORAGE,2 OR MORE LEGUMES INTERSEEDED,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,32.3,proposed
+GRASSLAND RESERVE PROGRAM,,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,32.0,proposed
+MIXED FORAGE,LEGUME/SMALL GRAIN/GRASS,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,31.8,proposed
+SORGHUM FORAGE,SUDEX,Cover Only,FORAGE_PASTURE,forage crop or forage/grazing/silage use,31.3,proposed
+MIXED FORAGE,2 OR MORE LEGUMES INTERSEEDED,Seed,FORAGE_PASTURE,forage crop or forage/grazing/silage use,30.6,proposed
+GRASS,ORCHARD,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,30.6,proposed
+SORGHUM,HYBRID,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,29.6,proposed
+GRASS,OTHER BROME,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,29.2,proposed
+MIXED FORAGE,ALFALFA SMALL GRAIN INTERSEEDE,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,29.0,proposed
+MIXED FORAGE,LEGUME/SMALL GRAIN/GRASS,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,29.0,proposed
+MIXED FORAGE,NATIVE GRASS INTERSEEDED,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,26.8,proposed
+GRASS,TIMOTHY,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,23.4,proposed
+MIXED FORAGE,LEGUME/SMALL GRAIN,Seed,FORAGE_PASTURE,forage crop or forage/grazing/silage use,22.9,proposed
+GRASS,REED CANARY,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,22.1,proposed
+TEFF,,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,21.8,proposed
+CORN,YELLOW,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,20.7,proposed
+GRASS,ANNUAL RYEGRASS,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,20.6,proposed
+CORN,GRAINLESS FORAGE,Silage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,20.4,proposed
+RYE,,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,19.7,proposed
+CLOVER,ALSIKE CLOVER,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,19.6,proposed
+CLOVER,RED CLOVER,Cover Only,FORAGE_PASTURE,forage crop or forage/grazing/silage use,19.0,proposed
+MIXED FORAGE,2 OR MORE INTERSEEDED COARSE G,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,17.8,proposed
+BIRDSFOOT/TREFOIL,,Seed,FORAGE_PASTURE,forage crop or forage/grazing/silage use,17.5,proposed
+GRASS,PRAIRIE,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,17.1,proposed
+MIXED FORAGE,2+ INTERSEEDED COARSE GRAINS,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,16.9,proposed
+GRASS,NATIVE,Green Manure,FORAGE_PASTURE,forage crop or forage/grazing/silage use,16.8,proposed
+PEAS,GREEN,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,16.7,proposed
+GRASS,BIG BLUESTEM,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,16.6,proposed
+GRASS,INTERMEDIATE RYEGRASS,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,16.6,proposed
+GRASS,FESCUE- TALL,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,16.5,proposed
+CORN,YELLOW,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,16.5,proposed
+MIXED FORAGE,HAY OATS AND PEAS,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,16.3,proposed
+MIXED FORAGE,LEGUME/SMALL GRAIN,Green Manure,FORAGE_PASTURE,forage crop or forage/grazing/silage use,15.8,proposed
+CLOVER,KURA CLOVER,Seed,FORAGE_PASTURE,forage crop or forage/grazing/silage use,15.3,proposed
+MIXED FORAGE,LEGUME/SMALL GRAIN,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,15.1,proposed
+GRASS,NORTRAN TUFTED HAIRGRASS,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,14.3,proposed
+MIXED FORAGE,LEGUME/GRASS MIXTURE,Green Manure,FORAGE_PASTURE,forage crop or forage/grazing/silage use,14.3,proposed
+BARLEY,WINTER BARLEY,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,14.3,proposed
+MIXED FORAGE,2+ LEGUMES INTERSEEDED,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,14.0,proposed
+PEAS,YELLOW VARIETY,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,13.6,proposed
+MIXED FORAGE,2+ INTERSEEDED COURSE GRAINS,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,13.2,proposed
+MIXED FORAGE,SMALL GRAIN/GRASS/VEGTB,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,12.8,proposed
+WHEAT,HARD WHITE WINTER,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,12.7,proposed
+GRASS,TUFTED HAIRGRASS,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,12.4,proposed
+SOYBEANS,COMMON,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,12.2,proposed
+BARLEY,SPRING BARLEY,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,12.0,proposed
+GRASS,"FESCUE, MEADOW",Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,11.9,proposed
+GRASS,"FESCUE, MEADOW",Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,11.4,proposed
+GRASSLAND RESERVE PROGRAM,,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,10.5,proposed
+SORGHUM FORAGE,SWEET,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,10.3,proposed
+WHEAT,HARD RED WINTER,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,10.3,proposed
+BARLEY,WINTER BARLEY,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,10.2,proposed
+SOYBEANS,LOW LINOLENIC ACID,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,9.9,proposed
+CLOVER,SWEET,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,9.8,proposed
+VETCH,COMMON VETCH,Seed,FORAGE_PASTURE,forage crop or forage/grazing/silage use,9.6,proposed
+CLOVER,MAMMOTH CLOVER,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,9.1,proposed
+CLOVER,MAMMOTH CLOVER,Green Manure,FORAGE_PASTURE,forage crop or forage/grazing/silage use,9.0,proposed
+SORGHUM FORAGE,CANE,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,8.9,proposed
+VETCH,HAIRY VETCH,Seed,FORAGE_PASTURE,forage crop or forage/grazing/silage use,8.5,proposed
+MIXED FORAGE,LEGUME/SML GRN/GRASS/VEGTB,Green Manure,FORAGE_PASTURE,forage crop or forage/grazing/silage use,8.4,proposed
+RYE,,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,8.3,proposed
+MIXED FORAGE,2+ INTERSEEDED SMALL GR,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,8.2,proposed
+WHEAT,SOFT WHITE WINTER,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,8.2,proposed
+CLOVER,WHITE CLOVER,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,7.8,proposed
+OATS,WINTER,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,7.7,proposed
+MILLET,FOXTAIL,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,7.3,proposed
+MIXED FORAGE,GRASS/SMALL GRAIN INTERSEEDING,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,7.3,proposed
+SORGHUM FORAGE,ALUM,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,7.2,proposed
+GRASS,ANNUAL RYEGRASS,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,7.1,proposed
+MIXED FORAGE,LEGUME/SML GRN/GRASS/VEGTB,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,7.0,proposed
+ALFALFA,,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,6.6,proposed
+TURNIPS,FORAGE TURNIP,Forage,FORAGE_PASTURE,vegetable crop with use FORAGE (check),6.5,proposed
+GRASS,FESCUE  RED,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,6.3,proposed
+ALFALFA,,Seed,FORAGE_PASTURE,forage crop or forage/grazing/silage use,6.2,proposed
+CHICORY/RADICCHIO,COMMON,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,6.0,proposed
+CLOVER,WHITE CLOVER,Green Manure,FORAGE_PASTURE,forage crop or forage/grazing/silage use,6.0,proposed
+GRASS,FESCUE  TALL,Seed,FORAGE_PASTURE,forage crop or forage/grazing/silage use,5.8,proposed
+MIXED FORAGE,SMALL GRAIN/LEGUME/VEGTB,Green Manure,FORAGE_PASTURE,forage crop or forage/grazing/silage use,5.8,proposed
+SPELTZ,,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,5.7,proposed
+MIXED FORAGE,ALFALFA GRASS MIXTURE,Green Manure,FORAGE_PASTURE,forage crop or forage/grazing/silage use,5.5,proposed
+MIXED FORAGE,2 OR MORE INTERSEEDED SMALL GR,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,5.4,proposed
+GRASS,"FESCUE, TALL",Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,5.4,proposed
+MIXED FORAGE,SMALL GRAIN/GRASS/VEGTB,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,5.1,proposed
+SORGHUM,HYBIRD INTERPLANTING FORAGE,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,4.8,proposed
+GRASS,NATIVE,Seed,FORAGE_PASTURE,forage crop or forage/grazing/silage use,4.8,proposed
+GRASS,KENTUCKY BLUEGRASS,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,4.8,proposed
+PEAS,COW,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,4.6,proposed
+GRASS,FESCUE  RED,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,4.5,proposed
+PEAS,AUSTRIAN,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,4.4,proposed
+WHEAT,SOFT RED WINTER,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,4.4,proposed
+MIXED FORAGE,LEGUME/SMALL GRAIN/GRASS,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,4.4,proposed
+GRASS,FESCUE  TALL,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,4.3,proposed
+GRASS,BIG BLUESTEM,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,4.3,proposed
+WHEAT,HARD RED SPRING,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,4.2,proposed
+OATS,WINTER,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,4.2,proposed
+MIXED FORAGE,NATIVE GRASS INTERSEEDED,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,4.2,proposed
+GRASS,COMMON BERMUDA,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,4.1,proposed
+CLOVER,WHITE CLOVER,Seed,FORAGE_PASTURE,forage crop or forage/grazing/silage use,4.0,proposed
+GRASS,FESCUE  MEADOW,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,4.0,proposed
+TURNIPS,FORAGE TURNIP,Grazing,FORAGE_PASTURE,vegetable crop with use GRAZING (check),3.9,proposed
+SUNFLOWERS,CONFECTIONERY - SUNFLOWER,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,3.9,proposed
+MIXED FORAGE,LEGUME/COARSE GRAIN,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,3.8,proposed
+MIXED FORAGE,2+ INTERSEEDED GRASS MIX,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,3.8,proposed
+MIXED FORAGE,OILSEED/GRAIN INTERSEEDED,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,3.7,proposed
+MIXED FORAGE,2 OR MORE LEGUMES INTERSEEDED,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,3.7,proposed
+MILLET,PEARL,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,3.6,proposed
+MILLET,FXT,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,3.5,proposed
+SORGHUM-  DUAL PURPOSE,,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,3.5,proposed
+CLOVER,ALSIKE CLOVER,Green Manure,FORAGE_PASTURE,forage crop or forage/grazing/silage use,3.5,proposed
+BEANS,PEA,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,3.5,proposed
+CLOVER,KURA CLOVER,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,3.4,proposed
+CLOVER,BERSEEM CLOVER,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,3.4,proposed
+MIXED FORAGE,2+ INTERSEEDED SMALL GR,Seed,FORAGE_PASTURE,forage crop or forage/grazing/silage use,3.0,proposed
+OATS,HULLESS  SPRING,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,3.0,proposed
+CLOVER,CRIMSON CLOVER,Green Manure,FORAGE_PASTURE,forage crop or forage/grazing/silage use,2.9,proposed
+CLOVER,PURPLE PRAIRIE,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,2.9,proposed
+MIXED FORAGE,LGV,Cover Only,FORAGE_PASTURE,forage crop or forage/grazing/silage use,2.8,proposed
+CORN,ORNAMENTAL/ CALICO/ INDIGENOUS,Silage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,2.7,proposed
+GRASS,FESCUE- RED,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,2.7,proposed
+MIXED FORAGE,2+ INTERSEEDED GRASS MIX,Green Manure,FORAGE_PASTURE,forage crop or forage/grazing/silage use,2.7,proposed
+SORGHUM FORAGE,SWEET,Silage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,2.6,proposed
+OATS,"HULLESS, SPRING",Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,2.6,proposed
+MIXED FORAGE,2+ INTERSEEDED COURSE GRAINS,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,2.6,proposed
+MIXED FORAGE,HAY OATS AND PEAS,Seed,FORAGE_PASTURE,forage crop or forage/grazing/silage use,2.6,proposed
+GRASS,BIG BLUE,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,2.6,proposed
+SORGHUM,GRAIN,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,2.5,proposed
+MIXED FORAGE,GRASS MIX-BELOW 25% ALFALFA,Cover Only,FORAGE_PASTURE,forage crop or forage/grazing/silage use,2.5,proposed
+SORGHUM,HYBRID,Silage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,2.5,proposed
+GRASS,SAINFOIN,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,2.4,proposed
+GRASS,FESCUE  RED,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,2.3,proposed
+GRASS,SWITCH,Seed,FORAGE_PASTURE,forage crop or forage/grazing/silage use,2.2,proposed
+SUNFLOWERS,MAXIMILIAN,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,2.2,proposed
+SOYBEANS,COMMON,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,2.0,proposed
+MIXED FORAGE,OILSEED/GRAIN INTERSEEDED,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,2.0,proposed
+MIXED FORAGE,ALFALFA GRASS MIXTURE,Cover Only,FORAGE_PASTURE,forage crop or forage/grazing/silage use,2.0,proposed
+MIXED FORAGE,GRASS/SML GRN INTERSEEDED,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,2.0,proposed
+OATS,"HULLESS, SPRING",Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,1.9,proposed
+SORGHUM FORAGE,CANE,Silage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,1.8,proposed
+PEAS,ARVIKA/4010,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,1.8,proposed
+MIXED FORAGE,SMALL GRAIN/LEGUME/VEGTB,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,1.8,proposed
+GRASS,REED CANARY,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,1.8,proposed
+GRASS,KENTUCKY BLUEGRASS,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,1.8,proposed
+MIXED FORAGE,LEGUME/GRASS MIXTURE,Cover Only,FORAGE_PASTURE,forage crop or forage/grazing/silage use,1.7,proposed
+GRASS,FESCUE  CHEWING,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,1.7,proposed
+MIXED FORAGE,LEGUME/COARSE GRAIN,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,1.7,proposed
+GRASS,"BROME, MEADOW",Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,1.7,proposed
+BARLEY,SPRING BARLEY,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,1.7,proposed
+MIXED FORAGE,LEGUME/SMALL GRAIN/GRASS,Seed,FORAGE_PASTURE,forage crop or forage/grazing/silage use,1.7,proposed
+SORGHUM,HYBRID STANDARDPLANT SU,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,1.5,proposed
+CLOVER,MAMMOTH CLOVER,Cover Only,FORAGE_PASTURE,forage crop or forage/grazing/silage use,1.5,proposed
+VETCH,COMMON VETCH,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,1.5,proposed
+GRASS,SUDAN,Cover Only,FORAGE_PASTURE,forage crop or forage/grazing/silage use,1.4,proposed
+MILLET,COMMON,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,1.4,proposed
+MIXED FORAGE,2+ INTERSEEDED SMALL GR,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,1.4,proposed
+GRASS,SAND LOVEGRASS,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,1.4,proposed
+GRASS,INTERMEDIATE RYEGRASS,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,1.4,proposed
+GRASS,BLUESTEM  CAUCASIAN,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,1.3,proposed
+MIXED FORAGE,ALFALFA/SML GRN INTERSEEDED,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,1.3,proposed
+PEAS,SNAP,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,1.2,proposed
+GRASS,BIG BLUE,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,1.1,proposed
+GRASS,FESCUE- RED,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,1.1,proposed
+RADISHES,GRAZA,Grazing,FORAGE_PASTURE,vegetable crop with use GRAZING (check),1.1,proposed
+BIRDSFOOT/TREFOIL,,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,1.1,proposed
+GRASS,BIG BLUE,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,1.1,proposed
+GRASS,TIMOTHY,Green Manure,FORAGE_PASTURE,forage crop or forage/grazing/silage use,1.0,proposed
+GRASS,SOFT STEM BLURUSH,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,1.0,proposed
+GRASS,TUFTED HAIRGRASS,Seed,FORAGE_PASTURE,forage crop or forage/grazing/silage use,1.0,proposed
+GRASS,EGYPTIAN WHEAT,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,1.0,proposed
+MIXED FORAGE,2 OR MORE INTERSEEDED COARSE G,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,1.0,proposed
+MILLET,FXT,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.9,proposed
+WHEAT,SOFT WHITE SPRING,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.9,proposed
+BEANS,GREEN,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.9,proposed
+MIXED FORAGE,2+ INTERSEEDED GRASS MIX,Seed,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.8,proposed
+SUNN HEMP,,Green Manure,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.8,proposed
+GRASS,BROADLEAF SIGNAL,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.8,proposed
+GRASS,SWITCH,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.8,proposed
+MILLET,JPN,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.8,proposed
+RADISHES,DAIKON,Left Standing,FORAGE_PASTURE,vegetable crop with use LEFT STANDING (check),0.8,proposed
+GRASS,OTHER BENT,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.8,proposed
+SUNFLOWERS,MAX,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.8,proposed
+SORGHUM,HYBRID STANDARDPLANT GR,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.8,proposed
+SUNFLOWERS,MAXIMILIAN,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.8,proposed
+MIXED FORAGE,2+ LEGUMES INTERSEEDED,Green Manure,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.7,proposed
+GRASS,BROADLEAF SIGNAL,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.7,proposed
+MIXED FORAGE,GLV,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.7,proposed
+MIXED FORAGE,LEGUME/SML GRN/GRASS/VEGTB,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.7,proposed
+CLOVER,YELLOW,Green Manure,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.7,proposed
+VETCH,COMMON VETCH,Green Manure,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.7,proposed
+MIXED FORAGE,ALFALFA/SML GRN INTERSEEDED,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.7,proposed
+BIRDSFOOT/TREFOIL,,Cover Only,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.6,proposed
+GRASS,NATIVE,Cover Only,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.6,proposed
+PEAS,CHICKLING (VETCH),Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.6,proposed
+MIXED FORAGE,LEGUME/COARSE GRAIN,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.6,proposed
+CLOVER,ALSIKE CLOVER,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.6,proposed
+GRASS,MOUNTAIN BROME,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.6,proposed
+OATS,HLS,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.5,proposed
+SORGHUM FORAGE,SUDEX,Seed,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.5,proposed
+GRASS,WILMON LOVEGRASS,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.5,proposed
+MIXED FORAGE,GGV,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.5,proposed
+GRASS,CRABGRASS,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.5,proposed
+VETCH,HAIRY VETCH,Cover Only,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.5,proposed
+SORGHUM FORAGE,SWEET,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.5,proposed
+GRASS,NAPIER,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.5,proposed
+MIXED FORAGE,GRASS/SMALL GRAIN INTERSEEDING,Green Manure,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.4,proposed
+CLOVER,YELLOW,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.4,proposed
+CLOVER,CRIMSON CLOVER,Seed,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.4,proposed
+WHEAT,SOFT WHITE SPRING,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.4,proposed
+MIXED FORAGE,2 OR MORE INTERSEEDED GRASS MI,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.4,proposed
+MIXED FORAGE,GRASS/SMALL GRAIN INTERSEEDING,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.3,proposed
+GRASS,WHITE PRAIRIE CLOVER,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.3,proposed
+MIXED FORAGE,GRASS/SML GRN INTERSEEDED,Green Manure,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.3,proposed
+GRASS,INDIAN,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.3,proposed
+GRASS,REGAR BROME,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.3,proposed
+GRASS,CRABGRASS,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.2,proposed
+MIXED FORAGE,ALFALFA SMALL GRAIN INTERSEEDE,Green Manure,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.2,proposed
+RADISHES,DAIKON,Grazing,FORAGE_PASTURE,vegetable crop with use GRAZING (check),0.2,proposed
+GRASS,FESCUE  TALL,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.2,proposed
+GRASS,LITTLE BLUESTEM,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.2,proposed
+CORN,WHITE,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.2,proposed
+CORN,ORNAMENTAL,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.2,proposed
+MIXED FORAGE,LEGUME/SMALL GRAIN/GRASS,Green Manure,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.2,proposed
+CORN,ORNAMENTAL,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.2,proposed
+CANOLA,FALL SEEDED,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.2,proposed
+MIXED FORAGE,2 OR MORE INTERSEEDED SMALL GR,Seed,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.2,proposed
+WHEAT,SOFT WHITE SPRING,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.2,proposed
+GRASS,"FESCUE, RED",Seed,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.1,proposed
+CLOVER,PURPLE PRAIRIE,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.1,proposed
+MIXED FORAGE,HAY OATS AND PEAS,Green Manure,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.1,proposed
+CORN,"SWEET, BICOLOR",Left Standing,FORAGE_PASTURE,vegetable crop with use LEFT STANDING (check),0.1,proposed
+SPELTZ,,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.1,proposed
+CORN,BLUE,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.1,proposed
+TURNIPS,OPEN POLLINATED,Grazing,FORAGE_PASTURE,vegetable crop with use GRAZING (check),0.1,proposed
+BARLEY,WINTER BARLEY,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.1,proposed
+CLOVER,WHITE CLOVER,Cover Only,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.1,proposed
+CHICORY/RADICCHIO,COMMON,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.1,proposed
+MIXED FORAGE,2+ INTERSEEDED SMALL GR,Green Manure,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.1,proposed
+GRASS,INTERMEDIATE WHEAT,Grain,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.1,proposed
+GRASS,"BROME, MEADOW",Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.1,proposed
+ALFALFA,,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+TRITICALE,,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+BIRDSFOOT/TREFOIL,,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+RYE,,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+SUGAR BEETS,,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+ALFALFA,,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+TEFF,,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+BIRDSFOOT/TREFOIL,,Seed,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+ALFALFA,,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+RYE,,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+SPELT,,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+GRASSLAND RESERVE PROGRAM,,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+RYE,,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+SORGHUM  DUAL PURPOSE,,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+GRASSLAND RESERVE PROGRAM,,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+"SORGHUM, DUAL PURPOSE",,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+BIRDSFOOT/TREFOIL,,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+ALFALFA,,Seed,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+TRITICALE,,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+"SORGHUM, DUAL PURPOSE",,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+SORGHUM  DUAL PURPOSE,,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+TEFF,,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+RAPESEED,,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+HYBRID POPLAR TREES,,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+SAINFOIN,,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+FORAGE SOYBEAN/SORGHUM,,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+SPELT,,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+SUNN HEMP,,Green Manure,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+TRITICALE,,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+GREENS,LEAF SPINACH,Forage,FORAGE_PASTURE,vegetable crop with use FORAGE (check),0.0,proposed
+BEANS,PINTO,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+GRASS,FESCUE  MEADOW,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+MIXED FORAGE,LEGUME/SMALL GRAIN/GRASS,Cover Only,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+GREENS,COLLARDS,Forage,FORAGE_PASTURE,vegetable crop with use FORAGE (check),0.0,proposed
+MILLET,PEARL,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+GRASS,SWITCH,Processed,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+GREENS,COMMON KALE,Forage,FORAGE_PASTURE,vegetable crop with use FORAGE (check),0.0,proposed
+PEAS,SNOW,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+GRASS,ORCHARD,Seed,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+GRASS,NEEDLE AND THREAD,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+GRASS,SMOOTH BROME,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+GRASS,THICK SPIKE WHEATGRASS,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+CLOVER,SUB CLOVER,Forage,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+GRASS,OTHER BROME,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+MIXED FORAGE,2+ LEGUMES INTERSEEDED,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+GRASS,"FESCUE, CHEWING",Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+GRASS,FESCUE- CHEWING,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+GRASS,CANARY,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+GRASS,CANARY,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+VETCH,HAIRY VETCH,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+GRASS,FESCUE  CHEWING,Grazing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+GRASS,CRABGRASS,Left Standing,FORAGE_PASTURE,forage crop or forage/grazing/silage use,0.0,proposed
+APPLES,COMMON,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",8363.7,proposed
+APPLES,SPECIALTY,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",6856.3,proposed
+BLUEBERRIES,HIGHBUSH,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",3470.4,proposed
+PEACHES,FREESTONE PEACHES,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",662.8,proposed
+CHERRIES,SWEET,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",593.5,proposed
+PEACHES,FREESTONE MID SEASON,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",305.0,proposed
+CANEBERRIES,RED RASPBERRIES,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",129.8,proposed
+PEACHES,FREESTONE EARLY SEASON,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",100.9,proposed
+CHERRIES,TART,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",96.9,proposed
+PLUMS,MIDSEASON,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",81.7,proposed
+PEARS,GREEN BARTLETT,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",81.4,proposed
+GRAPES,CONCORD,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",72.3,proposed
+STRAWBERRIES,,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",63.9,proposed
+PEACHES,CLING PEACHES,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",46.1,proposed
+CANEBERRIES,BLACK RASPBERRIES,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",38.0,proposed
+PLUMS,EARLY,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",29.9,proposed
+PLUMS,LATE,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",28.4,proposed
+PEARS,BOSC PEARS,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",26.6,proposed
+APPLES,COMMON,Rootstock,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",22.8,proposed
+PEACHES,FREESTONE LATE SEASON,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",21.8,proposed
+BLUEBERRIES,LOW BUSH BLUEBERRIES,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",19.0,proposed
+PEARS,COMMON,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",12.2,proposed
+GRAPES,NIAGARA,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",11.2,proposed
+GRAPES,MARQUIS,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",8.1,proposed
+PLUMS,EUROPEAN,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",7.6,proposed
+NECTARINES,MID SEASON,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",5.5,proposed
+PEARS,COMMON/EUROPEAN,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",5.4,proposed
+GRAPES,RED ZINFANDEL,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",5.3,proposed
+NECTARINES,COMMON,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",5.2,proposed
+APRICOTS,,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",4.3,proposed
+CANEBERRIES,CHESTER BLACKBERRIES,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",3.8,proposed
+PEARS,ASIAN PEARS,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",3.6,proposed
+GRAPES,MARQUETTE,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",3.4,proposed
+GRAPES,FREDONIA,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",3.1,proposed
+CANEBERRIES,NATCHEZ,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",2.8,proposed
+PEARS,SPECIALITY,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",2.7,proposed
+PRUNES,,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",2.6,proposed
+CANEBERRIES,KIOWA/OUACHITA,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",2.2,proposed
+CANEBERRIES,TRIPLE CROWN BLACKBERRIES,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",1.8,proposed
+ELDERBERRIES,BRUSH HILLS,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",1.7,proposed
+PLUMS,ORIENTAL,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",1.5,proposed
+GRAPES,VANESSA,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",1.5,proposed
+GRAPES,MARS,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",1.2,proposed
+GRAPES,THOMPSON SEEDLESS,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",1.2,proposed
+PLUMS,MIDSEASON,Rootstock,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",1.0,proposed
+GRAPES,KAY GRAY,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",1.0,proposed
+CANEBERRIES,PRIME ARK 45,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.8,proposed
+NECTARINES,COM,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.8,proposed
+PEACHES,SF CLING EXT EARLY,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.7,proposed
+GRAPES,ST CROIX,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.7,proposed
+GRAPES,LACRESENT,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.7,proposed
+PLUMS,CLINGSTONE PLUMS,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.7,proposed
+PEACHES,SEMI-FREESTONE CLING EXTRA EARLY,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.6,proposed
+GRAPES,MARQUE,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.6,proposed
+GRAPES,RUBY RED SEEDLESS,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.5,proposed
+JUNEBERRIES,,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.5,proposed
+GRAPES,FRONTENAC BLANC,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.5,proposed
+PEACHES,SEMI-FREESTONE CLING EARLIES,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.5,proposed
+GRAPES,CABERNET FRANC,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.4,proposed
+GRAPES,RIESLING,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.4,proposed
+GRAPES,MUSCADINE,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.4,proposed
+CANEBERRIES,APACHE,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.4,proposed
+GRAPES,CATAWBA,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.4,proposed
+CANEBERRIES,BLACKBERRIES,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.4,proposed
+PEARS,ANJOU PEARS,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.4,proposed
+NECTARINES,CLINGSTONE NECTARINES,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.3,proposed
+PEACHES,SEMI-FREESTONE CLING,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.3,proposed
+GRAPES,VALIANT,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.3,proposed
+CANEBERRIES,DOYLE BLACKBERRIES,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.3,proposed
+CRANBERRIES,,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.3,proposed
+GRAPES,COROT NOIR,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.3,proposed
+CURRANTS,,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.3,proposed
+CANEBERRIES,NAVAHO,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.2,proposed
+PLUMS,FREESTONE PLUMS,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.2,proposed
+CANEBERRIES,PRIME-JAN,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.2,proposed
+GRAPES,SWW,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.2,proposed
+CHERRIES,CHOCKCHERRY,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.2,proposed
+GRAPES,ELVIRA,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.2,proposed
+GRAPES,FRONTENAC,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.2,proposed
+GRAPES,PRAIRIE STAR,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.2,proposed
+CANEBERRIES,ARAPAHO,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.2,proposed
+PEARS,COMICE,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.1,proposed
+GRAPES,VIGNOLES,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.1,proposed
+GRAPES,JUPITER,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.1,proposed
+GRAPES,MERLOT,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.1,proposed
+FIGS,BLACK MISSION,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.1,proposed
+NECTARINES,LATE SEASON,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.1,proposed
+NECTARINES,EARLY SEASON,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.1,proposed
+GRAPES,PETITE PEARL,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.1,proposed
+GRAPES,FRONTENAC GRIS,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.1,proposed
+CANEBERRIES,MARIONBERRIES,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.1,proposed
+GRAPES,LOUISE SWENSON,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.1,proposed
+LONGAN,,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.1,proposed
+GRAPES,CABERNET SAUVIGNON,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.1,proposed
+PLUMCOTS,,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.1,proposed
+STRAWBERRIES,,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.0,proposed
+CRANBERRIES,,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.0,proposed
+APRICOTS,,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.0,proposed
+PRUNES,,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.0,proposed
+GOOSEBERRIES,,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.0,proposed
+JUNEBERRIES,,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.0,proposed
+CURRANTS,,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.0,proposed
+PERSIMMONS,,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.0,proposed
+HONEYBERRIES,,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.0,proposed
+MULBERRIES,,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.0,proposed
+LONGAN,,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.0,proposed
+ELDERBERRIES,CHEROKEE,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.0,proposed
+CANEBERRIES,PRIME-JIM,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.0,proposed
+GRAPES,BRIANNA,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.0,proposed
+PLUMCOTS,,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.0,proposed
+PLUMS,SEMI-FREESTONE PLUMS,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.0,proposed
+GRAPES,ZINFANDEL,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.0,proposed
+GRAPES,TRAMINETTE,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.0,proposed
+GRAPES,SYRAH/FRENCH SYRH SHIRAZ,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.0,proposed
+GOOSEBERRIES,,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.0,proposed
+GRAPES,SUPERIOR SEEDLESS,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.0,proposed
+CANEBERRIES,OLALLIEBERRIES,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.0,proposed
+GRAPES,SOMERSET SEEDLESS,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.0,proposed
+GRAPES,CABERNET,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.0,proposed
+GRAPES,GAMAY/NAPA GAMAY,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.0,proposed
+PERSIMMONS,,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.0,proposed
+CANEBERRIES,KOTATA BLACKBERRIES,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.0,proposed
+NECTARINES,FREESTONE NECTARINES,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.0,proposed
+ELDERBERRIES,MILL CREEK,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.0,proposed
+GRAPES,CANADICE,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.0,proposed
+GRAPES,MARSANNE,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.0,proposed
+GRAPES,FOCH,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.0,proposed
+GRAPES,MARECHAL FOCH,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.0,proposed
+GRAPES,VENUS,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.0,proposed
+GRAPES,RELIANCE,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.0,proposed
+BLUEBERRIES,RABBITEYE BLUEBERRIES,Fresh,FRESH_FRUIT,"fruit, intended use Fresh/Blank/other (Blank treated as fresh: review)",0.0,proposed
+POTATOES,RUSSETS,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",5406.5,proposed
+CABBAGE,HYBRID CABBAGE,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",2469.3,proposed
+PUMPKINS,JACK-O-LANTERN,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",2310.1,proposed
+CUCUMBERS,COMMON,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",1941.8,proposed
+CORN,SWEET  BICOLOR,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",1702.5,proposed
+POTATOES,WHITES,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",1651.7,proposed
+BEANS,GREEN,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",1217.7,proposed
+WATERMELON,SEEDLESS,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",1207.1,proposed
+PEPPERS,GREEN BELL,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",936.6,proposed
+CORN,"SWEET, BICOLOR",Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",836.9,proposed
+SQUASH,WINTER SQUASH,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",721.7,proposed
+ONIONS,YELLOW HYBRID,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",686.5,proposed
+CARROTS,HYBRID,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",670.8,proposed
+TOMATOES,HYBRID,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",638.1,proposed
+CUCUMBERS,PICKLING,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",635.3,proposed
+SQUASH,ZUCCHINI SQUASH,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",596.4,proposed
+CABBAGE,RED CABBAGE,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",500.5,proposed
+SQUASH,SUMMER SQUASH,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",497.9,proposed
+CORN,SWEET,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",382.9,proposed
+PEAS,SNAP,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",346.8,proposed
+BEETS,HYBRID,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",343.5,proposed
+PARSNIP,HYBRID,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",314.7,proposed
+PUMPKINS,SUGAR,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",298.0,proposed
+TURNIPS,HYBRID TURNIP,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",264.5,proposed
+SQUASH,BUTTERNUT SQUASH,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",261.0,proposed
+ASPARAGUS,,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",235.8,proposed
+LETTUCE,ROMAINE LETTUCE,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",216.5,proposed
+BEANS,SNAP WAX,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",191.7,proposed
+WATERMELON,COMMON,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",185.2,proposed
+BEANS,GREAT NORTHERN,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",169.1,proposed
+CORN,SWEET  YELLOW/GOLDEN EARLY,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",167.1,proposed
+POTATOES,REDS,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",162.8,proposed
+PUMPKINS,MINI PUMPKINS,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",145.1,proposed
+SQUASH,ACORN SQUASH,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",140.9,proposed
+RADISHES,HYBRID,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",139.5,proposed
+CORN,POPCORN,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",139.5,proposed
+PUMPKINS,HOWDEN PUMPKINS,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",122.8,proposed
+SQUASH,SPAGHETTI SQUASH,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",119.7,proposed
+POTATOES,YELLOW,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",114.3,proposed
+PEPPERS,JALAPENO,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",96.4,proposed
+BEETS,MANGEL BEETS,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",89.9,proposed
+WATERMELON,STRIPED,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",77.5,proposed
+HERBS,CILANTRO/CORIANDER,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",73.7,proposed
+ONIONS,REDS,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",70.4,proposed
+GREENS,COMMON KALE,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",68.9,proposed
+CORN,"SWEET, YELLOW/GOLDEN EARLY",Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",67.4,proposed
+CORN,ORNAMENTAL,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",58.9,proposed
+SQUASH,BUTTERCUP,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",49.4,proposed
+GOURDS,ORNAMENTAL,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",46.9,proposed
+TOMATOES,PLUM,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",41.7,proposed
+HERBS,PARSLEY,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",40.6,proposed
+TURNIPS,OPEN POLLINATED,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",36.8,proposed
+EGGPLANT,EUROPEAN,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",36.1,proposed
+CORN,SWEET  WHITE,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",33.2,proposed
+WATERMELON,CRIMSON SWEET,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",28.2,proposed
+CELERY,,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",24.2,proposed
+POTATOES,SPECIALITY,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",22.8,proposed
+TOMATOES,GRAPE,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",22.1,proposed
+PUMPKINS,CINDERELLA,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",21.5,proposed
+GOURDS,COMMON,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",21.3,proposed
+TOMATOES,HEIRLOOM,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",21.0,proposed
+CORN,"SWEET, WHITE",Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",20.9,proposed
+CANTALOUPES,,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",20.0,proposed
+POTATOES,FINGERLING POTATOES,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",19.8,proposed
+PUMPKINS,MAMMOTH,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",19.6,proposed
+PUMPKINS,GHOST,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",17.7,proposed
+LETTUCE,LEAF LETTUCE,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",17.2,proposed
+RADISHES,OPEN POLLINATED,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",15.1,proposed
+ASPARAGUS,,Rootstock,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",15.1,proposed
+CORN,SWEET  YELLOW/GOLDEN LATE,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",15.0,proposed
+RADISHES,OILSEED,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",14.9,proposed
+PEPPERS,POBLANO,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",14.5,proposed
+LETTUCE,CRISPHEAD,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",14.4,proposed
+GARLIC,COMMON,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",13.0,proposed
+ONIONS,"SWEET, EARLY",Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",12.9,proposed
+GREENS,TURNIP,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",11.2,proposed
+CABBAGE,SAVOY,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",11.0,proposed
+TOMATOES,CHERRY,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",10.7,proposed
+HERBS,DILL,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",10.5,proposed
+GREENS,HYBRID MUSTARD,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",9.5,proposed
+RHUBARB,,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",9.4,proposed
+BEANS,BLACK TURTLE,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",9.2,proposed
+CABBAGE,NAPA CABBAGE,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",8.3,proposed
+GREENS,COLLARDS,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",7.9,proposed
+CARROTS,OPEN POLLINATED,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",7.6,proposed
+HERBS,FENUGREEK,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",7.4,proposed
+PEPPERS,SERRANO,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",7.2,proposed
+PEPPERS,BANANA,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",6.9,proposed
+BEETS,OPEN POLLINATED,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",6.5,proposed
+BROCCOLI,,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",6.5,proposed
+PEAS,SUGAR,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",6.3,proposed
+RADISHES,DAIKON,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",6.3,proposed
+CAULIFLOWER,,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",6.2,proposed
+ONIONS,WHITES,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",6.1,proposed
+CABBAGE,CHOY SUM CABBAGE,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",5.2,proposed
+PEPPERS,HOT CHERRY,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",5.1,proposed
+RUTABAGA,,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",3.9,proposed
+ONIONS,SWEET  EARLY,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",3.4,proposed
+CABBAGE,OPEN POLLINATED,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",3.3,proposed
+LEEKS,,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",3.2,proposed
+PEPPERS,CUBANELLS,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",3.0,proposed
+EGGPLANT,AFRICAN,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",2.8,proposed
+CORN,ORNAMENTAL/ CALICO/ INDIGENOUS,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",2.8,proposed
+WATERMELON,ICE BOX/SUGAR BABIES,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",2.8,proposed
+GREENS,GREEN SWISSCHARD,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",2.5,proposed
+PEPPERS,HUNGARIAN HOT WAX,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",2.4,proposed
+PARSNIP,OPEN POLLINATED,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",2.3,proposed
+ONIONS,STORAGE,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",2.2,proposed
+HERBS,CATNIP,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",2.1,proposed
+CELERIAC,,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",2.1,proposed
+PEPPERS,ITALIAN,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",2.0,proposed
+ONIONS,GREEN,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",2.0,proposed
+BRUSSEL SPROUTS,,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",1.9,proposed
+HERBS,PARSLEY,Root,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",1.8,proposed
+WATERMELON,PERSONAL/MINI,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",1.8,proposed
+PEAS,ENGLISH/GARDEN,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",1.7,proposed
+PEPPERS,ANAHEIM,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",1.6,proposed
+EGGPLANT,MINI EGGPLANT,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",1.6,proposed
+GREENS,SHANGHI BOK CHOY,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",1.5,proposed
+PEPPERS,HABANERO,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",1.4,proposed
+PEAS,SNOW,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",1.3,proposed
+WATERMELON,JUBILEE,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",1.2,proposed
+GREENS,LEAF SPINACH,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",1.2,proposed
+PUMPKINS,KOBACHA/CALABAZA,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",1.2,proposed
+ONIONS,HYBRID,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",1.2,proposed
+ONIONS,SWEET- EARLY,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",1.1,proposed
+SQUASH,SINGUA,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",1.0,proposed
+POTATOES SWEET,BEAUREGARD,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",1.0,proposed
+BEANS,BABY LIMA,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.9,proposed
+ONIONS,YELLOW HYBRID,Sets,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.7,proposed
+PEPPERS,RED CHILI,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.7,proposed
+GREENS,FLOWERING KALE,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.6,proposed
+TOMATILLOS,,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.5,proposed
+HERBS,BASIL,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.5,proposed
+POTATOES,IRISH REDSKINNED POTATOES,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.5,proposed
+GREENS,RED SWISSCHARD,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.4,proposed
+LETTUCE,BUTTERHEAD,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.4,proposed
+EGGPLANT,ORIENTAL,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.4,proposed
+BEANS,CHINESE STRING,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.4,proposed
+POTATOES SWEET,COVINGTON,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.3,proposed
+PEPPERS,YELLOW,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.3,proposed
+SQUASH,BANANA,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.3,proposed
+HONEYDEW,,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.3,proposed
+CORN,"SWEET, YELLOW/GOLDEN LATE",Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.3,proposed
+BEANS,LARGE LIMA,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.3,proposed
+PEPPERS,CAYENNE,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.2,proposed
+KOHLRABI,,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.2,proposed
+BEANS,SMALL WHITE,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.2,proposed
+CABBAGE,HYBRID CABBAGE,Sets,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.2,proposed
+BEANS,YELLOW EYE,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.2,proposed
+HERBS,MINT,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.2,proposed
+ONIONS,SWEET- LATE,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.2,proposed
+ONIONS,"SWEET, LATE",Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.2,proposed
+SQUASH,SUNBURST,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.2,proposed
+EGGPLANT,CHERRY EGGPLANT,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.2,proposed
+POTATOES SWEET,GARNET,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.1,proposed
+PEPPERS,PIMENTO,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.1,proposed
+LETTUCE,BOSTON,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.1,proposed
+OKRA,,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.1,proposed
+GARLIC,ELEPHANT GARLIC,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.1,proposed
+SQUASH,BITTERMELON SQUASH,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.1,proposed
+TOMATOES,GREEN,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.1,proposed
+ONIONS,SWEET  LATE,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.1,proposed
+PEPPERS,SWEET CHERRY,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.1,proposed
+GREENS,ARUGULA,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.1,proposed
+SHALLOTS,,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.1,proposed
+ASPARAGUS,,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+GARDEN  COMMERCIAL,,Blank,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+ASPARAGUS,,Rootstock,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+CELERY,,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+CANTALOUPES,,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+BROCCOLI,,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+RHUBARB,,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+CELERIAC,,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+RUTABAGA,,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+CAULIFLOWER,,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+GARDEN  COMMERCIAL,,,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+TOMATILLOS,,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+LEEKS,,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+BRUSSEL SPROUTS,,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+HORSERADISH,,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+HONEYDEW,,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+KOHLRABI,,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+OKRA,,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+SHALLOTS,,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+BEANS,CRANBERRY,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+BEANS,BUTTER,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+TOMATOES,YELLOW,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+GREENS,OPEN POLLINATED MUSTARD,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+RADISHES,CHINESE,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+PEAS,COW,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+SQUASH,CROOKNECK,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+ONIONS,BUNCHING,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+HERBS,FENNEL/ANISE,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+GREENS,VINE SPINACH,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+POTATOES SWEET,RED GLOW,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+CARROTS,MINI,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+PEPPERS,FINGERHOTS,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+HERBS,SAGE,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+BEANS,POLE,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+PEAS,PURPLE HULL,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+HORSERADISH,,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+PEPPERS,GREEN CHILI,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+BEANS,ROMA,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+LETTUCE,BIBB,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+GREENS,ASIAN,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+GREENS,MIZUNA/JAPANESE MUSTARD,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+PEAS,BLACK EYE,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+GREENS,DANDELIONS,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+BEANS,GREEN BABY FRENCH,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+PEPPERS,MINI,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+BEANS,PINK,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+BEANS,SMALL RED,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+CUCUMBERS,ENGLISH,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+GREENS,CRESSIE,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+HERBS,CHIVES,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+ARTICHOKES,,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+GREENS,CHINESE SPINACH/AMARANTH,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+GREENS,RAPE/RAPINI/CHINESE BROCCOLI,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+POTATOES SWEET,JAPANESE,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+RADISHES,KOREAN,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+GREENS,PERILLA/SHISO/JAPANESE BASIL,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+HERBS,ROSEMARY,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+PEPPERS,ORIENTAL RED,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+HERBS,ECHINACEA,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+GREENS,TOC CHOY,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+HERBS,TARRAGON,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+BEETS,HYBRID,Leaves,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+HERBS,OREGANO,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+HERBS,THYME,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+HERBS,BORAGE,Fresh,FRESH_VEG,"vegetable, intended use Fresh/Table/Blank/other",0.0,proposed
+CHRISTMAS TREES,FRASIER FIR,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,2227.6,proposed
+GRASS,KENTUCKY BLUEGRASS,Sod,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,1879.4,proposed
+CHRISTMAS TREES,DOUGLAS,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,1869.7,proposed
+CHRISTMAS TREES,SCOTCH PINE,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,1295.6,proposed
+NURSERY,FIELD,Blank,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,986.4,proposed
+CHRISTMAS TREES,BLUE SPRUCE,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,932.3,proposed
+CHRISTMAS TREES,BALSAM FIR,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,676.6,proposed
+FLOWERS,GLADIOLI,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,509.7,proposed
+GRASS,NATIVE,Sod,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,346.3,proposed
+FLOWERS,ARTEMESIA,Oil,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,324.8,proposed
+CHRISTMAS TREES,WHITE PINE,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,272.0,proposed
+CHRISTMAS TREES,CONCOLOR FIR,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,192.5,proposed
+GRASS,OTHER BENT,Sod,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,188.0,proposed
+NURSERY,FIELD,,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,170.2,proposed
+CHRISTMAS TREES,NORWAY SPRUCE,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,143.6,proposed
+CHRISTMAS TREES,WHITE SPRUCE,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,124.7,proposed
+CHRISTMAS TREES,GRAND FIR,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,85.5,proposed
+CHRISTMAS TREES,NORWAY PINE/RED PINE,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,85.1,proposed
+FLOWERS,GLADIOLI,Seed,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,77.0,proposed
+FLOWERS,SUNFLOWERS,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,74.9,proposed
+FLOWERS,WILDFLOWERS,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,68.8,proposed
+FLOWERS,GOLDENROD,Oil,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,62.0,proposed
+CHRISTMAS TREES,CANAAN FIR,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,59.4,proposed
+NURSERY,CONTAINER,Blank,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,46.6,proposed
+NURSERY,EDIBLE FIELD,Blank,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,42.8,proposed
+FLOWERS,PEONY,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,31.4,proposed
+GRASS,FESCUE  TALL,Sod,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,16.8,proposed
+CHRISTMAS TREES,SERBIAN SPRUCE,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,16.2,proposed
+GRASS,BLUEGRASS  ALPINE,Sod,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,13.1,proposed
+FLOWERS,STATICE GERMAN,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,11.5,proposed
+SHRUBS/FORBS,MIXED WILDFLOWERS/POLLINATOR HABITAT,Left Standing,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,11.1,proposed
+FLOWERS,MIXED CUT,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,11.1,proposed
+GRASS,"FESCUE, TALL",Sod,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,10.7,proposed
+CHRISTMAS TREES,COLORADO BLUE SPRUCE,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,10.2,proposed
+CHRISTMAS TREES,AUSTRIAN PINE,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,7.3,proposed
+NURSERY,CONTAINER,,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,6.5,proposed
+FLOWERS,SUNFLOWERS,Seed,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,6.4,proposed
+FLOWERS,LAVENDER,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,6.0,proposed
+FLOWERS,DAY LILY,Sets,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,5.9,proposed
+FLOWERS,SUNFLOWERS,Edible,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,5.1,proposed
+CHRISTMAS TREES,KOREAN FIR,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,4.3,proposed
+FLOWERS,WILDFLOWERS,Seed,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,4.0,proposed
+GRASS,FESCUE  HARD,Sod,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,3.6,proposed
+FLOWERS,TULIP,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,3.3,proposed
+SHRUBS/FORBS,MWF,Left Standing,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,3.2,proposed
+CHRISTMAS TREES,NORWAY SPRUCE,Rootstock,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,2.8,proposed
+CHRISTMAS TREES,NOBLE FIR,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,2.7,proposed
+CHRISTMAS TREES,NORDMAN FIR,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,2.7,proposed
+FLOWERS,"STATICE, GERMAN",Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,2.6,proposed
+FLOWERS,BUTTERFLY MILKWEED,Seed,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,2.4,proposed
+FLOWERS,LAVENDER,Oil,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,2.2,proposed
+FLOWERS,ZINNIA,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,1.9,proposed
+GRASS,SUDAN,Sod,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,1.8,proposed
+CHRISTMAS TREES,WHITE SPRUCE,Rootstock,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,1.8,proposed
+GRASS,LITTLE BLUESTEM,Sod,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,1.5,proposed
+FLOWERS,CHRYSANTHEMUM,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,1.5,proposed
+FLOWERS,DAY LILY,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,1.4,proposed
+GRASS,FESCUE- HARD,Sod,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,1.3,proposed
+FLOWERS,CELOSIA PLUME,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,1.0,proposed
+FLOWERS,SNAPDRAGON,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.9,proposed
+FLOWERS,DAHLIA,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.8,proposed
+FLOWERS,EUPHORBIA,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.7,proposed
+CHRISTMAS TREES,BLUE SPRUCE,Rootstock,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.7,proposed
+MIXED FORAGE,ALFALFA GRASS MIXTURE,Sod,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.7,proposed
+CHRISTMAS TREES,RED CEDAR,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.7,proposed
+FLOWERS,COCKSCOMB,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.7,proposed
+FLOWERS,GOMPHRENA,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.7,proposed
+FLOWERS,SUNFLOWERS,Oil,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.7,proposed
+FLOWERS,STOCK,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.5,proposed
+FLOWERS,SALVA,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.4,proposed
+FLOWERS,COSMOS,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.4,proposed
+FLOWERS,STATICE,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.4,proposed
+FLOWERS,CELESIA,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.2,proposed
+FLOWERS,MIXED CUT,Edible,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.2,proposed
+FLOWERS,MARIGOLD,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.2,proposed
+GRASS,ORCHARD,Sod,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.2,proposed
+FLOWERS,LUPINE,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.2,proposed
+FLOWERS,ASTER,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.2,proposed
+FLOWERS,EUCALYPTUS,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.2,proposed
+FLOWERS,STRAWFLOWERS,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.2,proposed
+FLOWERS,AGERATUM,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.2,proposed
+FLOWERS,LISIANTHUS,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.1,proposed
+FLOWERS,WILDFLOWERS,Sets,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.1,proposed
+GRASS,CANADIAN BLUEGRASS,Sod,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.1,proposed
+FLOWERS,BUTTERFLY MILKWEED,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.1,proposed
+FLOWERS,FORGET-ME-NOT,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.1,proposed
+FLOWERS,VERBENA,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.1,proposed
+FLOWERS,PUSSY WILLOW,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.1,proposed
+FLOWERS,SWEET WILLIAM,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.1,proposed
+FLOWERS,LAVENDER,Edible,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.1,proposed
+FLOWERS,NARCISSUS,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.1,proposed
+FLOWERS,PWL,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.1,proposed
+FLOWERS,TANSY,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.1,proposed
+NURSERY,FIELD,,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.0,proposed
+NURSERY,EDIBLE FIELD,,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.0,proposed
+NURSERY,CONTAINER,,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.0,proposed
+FLOWERS,EUCALYPTUS,Oil,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.0,proposed
+FLOWERS,SUNFLOWERS,Sets,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.0,proposed
+FLOWERS,YARROW,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.0,proposed
+FLOWERS,ACHILLEA,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.0,proposed
+FLOWERS,DELPHINIUM,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.0,proposed
+FLOWERS,PETUNIA,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.0,proposed
+FLOWERS,IRIS,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.0,proposed
+FLOWERS,LILY ASIATIC,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.0,proposed
+GRASS,INDIAN,Sod,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.0,proposed
+FLOWERS,QUEEN ANNES LACE,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.0,proposed
+FLOWERS,AMARANTH,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.0,proposed
+FLOWERS,ORNAMENTAL PEPPERS,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.0,proposed
+FLOWERS,BABYS BREATH,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.0,proposed
+FLOWERS,"LILY, EASTER",Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.0,proposed
+FLOWERS,CANNA LILY,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.0,proposed
+FLOWERS,DAISY SHASTA,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.0,proposed
+FLOWERS,VERONICA,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.0,proposed
+FLOWERS,COREOPSIS,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.0,proposed
+FLOWERS,TUBEROSE,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.0,proposed
+FLOWERS,GYPOCHILLA,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.0,proposed
+FLOWERS,PANSY,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.0,proposed
+FLOWERS,ORNAMENTAL PEPPERS,Edible,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.0,proposed
+FLOWERS,SCABIOSA,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.0,proposed
+FLOWERS,BELLADONNA,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.0,proposed
+FLOWERS,RUDBECKIA,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.0,proposed
+FLOWERS,BLACK EYED SUSANS,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.0,proposed
+FLOWERS,ILIMA LANTERN,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.0,proposed
+FLOWERS,BACHELOR BUTTONS,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.0,proposed
+FLOWERS,COSMOS,Edible,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.0,proposed
+FLOWERS,SPIDERWORT,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.0,proposed
+FLOWERS,CALENDULA,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.0,proposed
+FLOWERS,NORTHERN SEA OATS,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.0,proposed
+FLOWERS,LIATRIS,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.0,proposed
+FLOWERS,CAMOMILE,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.0,proposed
+FLOWERS,COLEUS,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.0,proposed
+FLOWERS,SWEET ANNIE,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.0,proposed
+FLOWERS,CARNATION/DIANTHUS,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.0,proposed
+FLOWERS,CORNFLOWER,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.0,proposed
+FLOWERS,WILD GYP,Fresh,NURSERY_HORT,nursery/Christmas trees/flowers or sod use,0.0,proposed
+COVER CROP,CEREALS AND OTHER GRASSES,Cover Only,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",140139.3,proposed
+COVER CROP,MIXTURES,Cover Only,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",26053.5,proposed
+CRP,CP21 FILTER STRIPS,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",12697.7,proposed
+CRP,CP38E SAFE GRASS,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",12682.5,proposed
+COVER CROP,LEGUMES,Cover Only,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",9699.4,proposed
+MAPLE SAP,,Processed,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",9493.0,proposed
+CRP,CP88 PERM NAT GRASS LEGUME,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",9003.2,proposed
+CRP,CP1 EST PERM INTRO GRASS AND LEGUME,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",8177.8,proposed
+CRP,CP23A WETLAND RESTOR NONFLOODPL,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",7753.5,proposed
+CRP,CP2 EST PERM NATIVE GRASSES,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",6826.2,proposed
+FALLOW,,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",5212.7,proposed
+COVER CROP,BRASSICAS AND OTHER BROADLEAVES,Cover Only,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",4532.9,proposed
+CRP,CP42 POLLINATOR HABITAT,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",4160.5,proposed
+CRP,CP21 FILTER STRIPS,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",4035.8,proposed
+CRP,CP87 PERM INTR GRASS LEGUME,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",3544.1,proposed
+CRP,CP23 WETLAND RESTORATION,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",3449.5,proposed
+CRP,CP4D PERM WL HABITAT NONEASE,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",2703.2,proposed
+CRP,CP1 EST PERM INTRO GRASS AND LEGUME,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",2475.7,proposed
+CRP,CP2 EST PERM NATIVE GRASSES,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",1863.7,proposed
+CRP,CP3 TREE PLANTING,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",1511.4,proposed
+CRP,CP23 WETLAND RESTORATION,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",1383.8,proposed
+CRP,"CP10 VEG COVER, GRASS ALREADY EST",,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",1337.0,proposed
+HONEY,,Table,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",1204.8,proposed
+CRP,CP4D PERM WL HABITAT NONEASE,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",1014.1,proposed
+CRP,CP10 VEG COVER  GRASS ALREADY EST,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",923.6,proposed
+CRP,CP3A HARDWOOD TREE PLANTING,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",846.5,proposed
+CRP,CP23A WETLAND RESTOR NONFLOODPL,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",830.5,proposed
+CRP,CP87A PERM INTR GRASS LEG LVSTCK,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",790.2,proposed
+CRP,CP5A FIELD WINDBREAK NONEASE,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",779.5,proposed
+CRP,CP38E SAFE GRASS,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",764.9,proposed
+CRP,CP22 RIPARIAN BUFFER,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",727.6,proposed
+CRP,CP9 SHALLOW WATER AREAS FOR WL,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",684.3,proposed
+WETLAND RESERVE PROGRAM,,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",542.1,proposed
+SPELTZ,,Grain,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",456.7,proposed
+WILDLIFE FOOD PLOT,,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",427.3,proposed
+CRP,CP33 HABITAT BUFRS UPLAND BIRDS,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",422.7,proposed
+CRP,CP12 WILDLIFE(WL) FOOD PLOT,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",387.0,proposed
+CRP,CP3 TREE PLANTING,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",359.4,proposed
+TREES- Timber,,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",314.5,proposed
+CRP,CP4 PERMANENT WL HABITAT,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",300.3,proposed
+CRP,CP22 RIPARIAN BUFFER,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",285.7,proposed
+CRP,CP11 VEG COVER  TREES ALREADY EST,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",266.6,proposed
+FINFISH,PERCH,Fresh,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",256.5,proposed
+CRP,"CP11 VEG COVER, TREES ALREADY EST",,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",240.3,proposed
+CRP,CP3A HARDWOOD TREE PLANTING,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",232.7,proposed
+CRP,CP5A FIELD WINDBREAK NONEASE,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",194.7,proposed
+CRP,CP8A GRASS WATERWAY NONEASE,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",176.7,proposed
+CRP,CP9 SHALLOW WATER AREAS FOR WL,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",172.8,proposed
+CRP,CP12 WILDLIFE(WL) FOOD PLOT,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",107.5,proposed
+CRP,CP38B SAFE WETLANDS,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",104.1,proposed
+CRP,CP4 PERMANENT WL HABITAT,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",97.1,proposed
+CRP,CP33 HABITAT BUFRS UPLAND BIRDS,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",89.1,proposed
+CRP,CP4B PERM WL (CORRIDOR) NONEASE,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",88.4,proposed
+CRP,CP5 FIELD WINDBREAK EST,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",79.7,proposed
+CRP,CP30 MPL WETLAND BUFFER,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",69.1,proposed
+CRP,"CP10 VEG COVER, GRASS ALREADY EST",Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",68.1,proposed
+CRP,CP38A SAFE BUFFERS,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",64.1,proposed
+FINFISH,WALLEYE,Fresh,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",60.5,proposed
+CRP,CP42 POLLINATOR HABITAT,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",59.8,proposed
+HONEY,,Fresh,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",56.2,proposed
+CRP,CP8A GRASS WATERWAY NONEASE,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",51.9,proposed
+HOME GARDEN,,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",51.3,proposed
+CRP,CP43 PRAIRIE STRIPS,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",49.0,proposed
+CRP,CP5 FIELD WINDBREAK EST,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",33.2,proposed
+CRP,CP8 GRASS WATERWAYS,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",26.0,proposed
+GRASSLAND RESERVE PROGRAM,,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",24.8,proposed
+CRP,CP4B PERM WL (CORRIDOR) NONEASE,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",23.8,proposed
+FINFISH,MINNOWS,Fresh,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",23.0,proposed
+CRP,CP30 MPL WETLAND BUFFER,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",22.9,proposed
+CRP,CP29 MPL WL HABITAT BUFFER,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",20.0,proposed
+CRP,CP26 SEDIMT RETN CONTRL STRUCTR MI,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",19.9,proposed
+CRP,CP28 FWP BUFFER,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",17.4,proposed
+TURN AREAS,,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",16.1,proposed
+CRP,CP25 RARE AND DECLINING HABITAT,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",16.0,proposed
+COMMERCIAL GARDEN,,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",16.0,proposed
+WALNUTS,BLACK,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",15.6,proposed
+SORGHUM-  DUAL PURPOSE,,Green Manure,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",15.4,proposed
+CRP,CP24 EST PERM VEG CVR CROSS WIND TR,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",13.7,proposed
+CONSERVATION STEWARDSHIP PROGRAM,,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",12.1,proposed
+CRP,CP38A SAFE BUFFERS,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",12.0,proposed
+CHESTNUTS,,Fresh,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",10.5,proposed
+CRP,CP25 RARE AND DECLINING HABITAT,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",8.7,proposed
+CRP,CP88A PERM NAT GRASS LEG LVSTCK,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",8.6,proposed
+HOPS,,Fresh,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",8.3,proposed
+CRP,CP16A SHELTERBELT EST NONEASE,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",8.2,proposed
+CRP,CP27 FWP WETLAND,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",7.6,proposed
+CRP,CP4A PERM WL HABITAT (CORRIDOR),Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",7.3,proposed
+"RICE, WILD",NATIVE,Grain,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",6.9,proposed
+CRP,CP17A LIVING SNOW FENCE NONEASE,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",6.6,proposed
+CRP,CP28 FWP BUFFER,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",6.4,proposed
+MANGOS,,Fresh,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",6.3,proposed
+CRP,CP8 GRASS WATERWAYS,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",5.0,proposed
+RICE,LONG GRAIN,Grain,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",4.5,proposed
+HOPS,,Processed,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",4.4,proposed
+CRP,CP26 SEDIMT RETN CONTRL STRUCTR MI,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",4.0,proposed
+SORGHUM-  DUAL PURPOSE,,Grain,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",3.9,proposed
+CRP,CP4A PERM WL HABITAT (CORRIDOR),,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",3.8,proposed
+CRP,CP16A SHELTERBELT EST NONEASE,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",3.4,proposed
+CRP,"CP11 VEG COVER, TREES ALREADY EST",Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",3.3,proposed
+CRP,CP27 FWP WETLAND,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",3.3,proposed
+RAPESEED,,Green Manure,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",3.0,proposed
+WILDLIFE HABITAT INCENTIVE PROGRAM,,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",2.8,proposed
+CRP,CP16 SHELTERBELT EST,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",2.7,proposed
+CRP,CP15A EST CONTR GRASS STRPS NONEASE,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",2.2,proposed
+CRP,CP17A LIVING SNOW FENCE NONEASE,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",1.4,proposed
+CRP,CP15A EST CONTR GRASS STRPS NONEASE,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",1.2,proposed
+CRP,CP35B EFCRP LONGLEAF PINE EXIST,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",1.1,proposed
+CRP,CP31 BOTTOMLAND TIMBR EST ON WETLD,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",1.1,proposed
+RAPESEED,"CARINATA/ETHIOPIAN MUSTARD, SPRING",Seed,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",1.0,proposed
+RAPESEED,CARINATA/ETHIOPIAN MUSTARD  SPRING,Seed,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.6,proposed
+CRP,CP32 EXPIRED HARDWOOD TREES,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.6,proposed
+WALNUTS,BLACK,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.6,proposed
+EQIP,,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.5,proposed
+GINSENG,,Fresh,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.4,proposed
+CRP,CP29 MPL WL HABITAT BUFFER,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.4,proposed
+WALNUTS,ENGLISH,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.4,proposed
+CRP,CP37 DUCK NESTING HABITAT,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.4,proposed
+CHESTNUTS,,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.3,proposed
+RAPESEED,,Grain,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.3,proposed
+CRP,CP32 EXPIRED HARDWOOD TREES,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.2,proposed
+CRP,CP6 DIVERSIONS,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.2,proposed
+RAPESEED,"CARINATA/ETHIOPIAN MUSTARD, SPRING",Green Manure,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.2,proposed
+CRP,CP16 SHELTERBELT EST,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.2,proposed
+WALNUTS,ENGLISH,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.2,proposed
+RAPESEED,CAS,Cover Only,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.2,proposed
+CRP,CP18A EST PERM SALT TOL VEG CVR,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.1,proposed
+CRP,CP18A EST PERM SALT TOL VEG CVR,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.1,proposed
+CRP,CP6 DIVERSIONS,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.1,proposed
+HAZEL NUTS,,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.1,proposed
+MAPLE SAP,,Processed,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+CRP,,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+IDLE,,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+HONEY,,Table,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+FALLOW,,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+WETLAND RESERVE PROGRAM,,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+FALLOW,,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+IDLE,,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+CRP,CP23A WETLAND RESTOR NONFLOODPL,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+CRP,CP38E SAFE GRASS,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+CRP,CP4D PERM WL HABITAT NONEASE,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+WILDLIFE FOOD PLOT,,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+HONEY,,Nontable,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+WETLAND RESERVE PROGRAM,,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+TREES  TIMBER,,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+WILDLIFE FOOD PLOT,,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+"TREES, TIMBER",,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+TREES  TIMBER,,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+CRP,CP3A HARDWOOD TREE PLANTING,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+CRP,CP5A FIELD WINDBREAK NONEASE,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+GARDEN  HOME,,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+"GARDEN, HOME",,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+GARDEN  HOME,,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+CONSERVATION STEWARDSHIP PROGRAM,,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+HONEY,,Fresh,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+"GARDEN, COMMERCIAL",,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+CRP,CP8A GRASS WATERWAY NONEASE,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+CHESTNUTS,,Fresh,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+WILDLIFE HABITAT INCENTIVE PROGRAM,,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+GRASSLAND RESERVE PROGRAM,,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+GRASSLAND RESERVE PROGRAM,,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+HOPS,,Processed,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+CRP,CP4B PERM WL (CORRIDOR) NONEASE,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+MANGOS,,Fresh,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+CONSERVATION STEWARDSHIP PROGRAM,,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+EQIP,,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+HOPS,,Fresh,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+CRP,CP38A SAFE BUFFERS,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+WILDLIFE HABITAT INCENTIVE PROGRAM,,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+"SORGHUM, DUAL PURPOSE",,Grain,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+"RICE, WILD",,Grain,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+CRP,CP4A PERM WL HABITAT (CORRIDOR),,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+"SORGHUM, DUAL PURPOSE",,Green Manure,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+CRP,CP16A SHELTERBELT EST NONEASE,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+KENAF,,Fresh,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+EQIP,,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+CHESTNUTS,,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+RAPESEED,,Seed,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+CRP,CP17A LIVING SNOW FENCE NONEASE,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+GINSENG,,Fresh,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+HAZEL NUTS,,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+WALNUTS,BLACK,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+CHESTNUTS,,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+PINE NUTS,,Fresh,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+MILKWEED,,Fresh,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+HAZEL NUTS,,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+WALNUTS,ENGLISH,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+CRP,CP18A EST PERM SALT TOL VEG CVR,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+CRP,CP15A EST CONTR GRASS STRPS NONEASE,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+RAPESEED,,Green Manure,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+BROCCOFLOWER,,Fresh,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+COCONUTS,,Fresh,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+PAWPAW,,Fresh,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+KIWIBERRY,,Fresh,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+ARONIA (CHOKEBERRY),,Fresh,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+MILKWEED,,Fresh,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+HUCKLEBERRIES,,Fresh,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+JERUSALEM ARTICHOKES,,Fresh,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+JERUSALEM ARTICHOKES,,Fresh,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+MELONGENE,,Fresh,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+BROCCOFLOWER,,Fresh,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+SCALLIONS,,Fresh,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+KIWIFRUIT,,Fresh,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+BROCCOLINI,,Fresh,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+YAM,SWEET,Fresh,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+HONEY,,Nontable,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+SKIP ROWS,,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+INDUSTRIAL RICE,,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+WATER IMPOUNDMENT STRUCTURE,,Blank,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+WATER IMPOUNDMENT STRUCTURE,,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+WATER IMPOUNDMENT STRUCTURE,,,OTHER,"programme, fallow, cover, timber, nuts, hops, ginseng, etc.",0.0,proposed
+CHERRIES,TART,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",23888.9,proposed
+APPLES,COMMON,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",5437.6,proposed
+CHERRIES,SWEET,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",5166.7,proposed
+GRAPES,CONCORD,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",4427.1,proposed
+GRAPES,NIAGARA,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",1713.6,proposed
+BLUEBERRIES,HIGHBUSH,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",612.2,proposed
+PEACHES,CLING PEACHES,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",592.4,proposed
+GRAPES,RIESLING,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",413.5,proposed
+PEARS,GREEN BARTLETT,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",307.4,proposed
+GRAPES,CHARDONNAY,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",167.3,proposed
+GRAPES,PINOT GRIS,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",132.9,proposed
+GRAPES,PINOT NOIR,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",109.1,proposed
+GRAPES,CABERNET FRANC,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",89.3,proposed
+GRAPES,VIDAL BLANC,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",88.2,proposed
+GRAPES,MERLOT,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",75.5,proposed
+APPLES,SPECIALTY,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",72.7,proposed
+GRAPES,CHAMBOURCIN,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",68.8,proposed
+GRAPES,TRAMINETTE,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",61.0,proposed
+PLUMS,LATE,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",46.5,proposed
+GRAPES,VIGNOLES,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",45.1,proposed
+GRAPES,GEWURTZTRAMINER,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",38.5,proposed
+GRAPES,FOCH,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",38.2,proposed
+GRAPES,CHANCELLOR,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",31.1,proposed
+GRAPES,CABERNET SAUVIGNON,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",28.5,proposed
+GRAPES,LEMBERGER,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",28.4,proposed
+GRAPES,SAUVIGON BLANC/FUME BLANC,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",25.9,proposed
+GRAPES,GAMAY/NAPA GAMAY,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",24.5,proposed
+GRAPES,SEYVAL/SEYVE-VILLARD 5276,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",23.9,proposed
+GRAPES,PINOT BLANC,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",23.8,proposed
+GRAPES,MARQUETTE,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",22.3,proposed
+GRAPES,CAYUGA,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",20.0,proposed
+PLUMS,MIDSEASON,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",18.0,proposed
+GRAPES,DORNFELDER,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",11.2,proposed
+GRAPES,LACRESENT,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",10.7,proposed
+GRAPES,SEYVAL/SEYVAL VILLARD,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",10.1,proposed
+GRAPES,BACO NOIR,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",10.1,proposed
+GRAPES,MALBEC,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",9.9,proposed
+GRAPES,DECHAUNAC,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",9.1,proposed
+GRAPES,MUSCAT,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",8.9,proposed
+GRAPES,ALBARINO,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",8.8,proposed
+GRAPES,SYRAH/FRENCH SYRH SHIRAZ,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",8.5,proposed
+GRAPES,FRONTENAC GRIS,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",8.3,proposed
+GRAPES,CHARDONEL,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",6.9,proposed
+GRAPES,VIDAL,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",6.8,proposed
+GRAPES,VERONA,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",6.6,proposed
+GRAPES,CATAWBA,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",6.3,proposed
+GRAPES,VOIGNIER,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",6.0,proposed
+GRAPES,VALVIN MUSCAT,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",6.0,proposed
+GRAPES,ITASCA,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",5.8,proposed
+GRAPES,FREDONIA,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",5.4,proposed
+GRAPES,FRONTENAC,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",5.4,proposed
+GRAPES,NOIRET,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",5.2,proposed
+GRAPES,MEUNIER,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",4.8,proposed
+GRAPES,PETITE PEARL,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",3.5,proposed
+GRAPES,ROUGEON,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",3.5,proposed
+GRAPES,GRUNER VELTLINER,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",3.3,proposed
+GRAPES,TEMPRANILLO/VALDEPENAS,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",3.1,proposed
+GRAPES,LEON MILLOT/MILLOT,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",3.0,proposed
+PEARS,COMMON,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",2.6,proposed
+GRAPES,FRONTENAC BLANC,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",2.6,proposed
+BLUEBERRIES,LOW BUSH BLUEBERRIES,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",2.4,proposed
+PEACHES,FREESTONE PEACHES,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",2.3,proposed
+GRAPES,CABERNET,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",2.2,proposed
+GRAPES,CRIMSON,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",2.1,proposed
+GRAPES,VILLARD NOIR,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",2.1,proposed
+GRAPES,GRENACHE,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",1.8,proposed
+PEARS,BOSC PEARS,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",1.8,proposed
+GRAPES,MARSANNE,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",1.8,proposed
+GRAPES,THOMPSON SEEDLESS,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",1.7,proposed
+GRAPES,DOLCETTO,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",1.6,proposed
+GRAPES,BARBERA,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",1.5,proposed
+GRAPES,MARECHAL FOCH,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",1.5,proposed
+GRAPES,CINSAUT,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",1.5,proposed
+GRAPES,MUSCAT OTTONEL,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",1.4,proposed
+GRAPES,KING OF THE NORTH,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",1.3,proposed
+GRAPES,ZWEIGELTREBE,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",1.3,proposed
+GRAPES,MATARO/MOURVEDRE,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",1.2,proposed
+GRAPES,KERNER,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",1.2,proposed
+CRANBERRIES,,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",1.2,proposed
+GRAPES,ZINFANDEL,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",1.1,proposed
+GRAPES,DELAWARE,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",1.0,proposed
+GRAPES,ZWEIGELT/ZWEIGELTREBE,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",1.0,proposed
+PEARS,COMMON/EUROPEAN,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.8,proposed
+GRAPES,ABR,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.8,proposed
+GRAPES,PETIT VERDOT,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.7,proposed
+GRAPES,CHENIN BLANC,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.7,proposed
+GRAPES,CARMENERE,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.7,proposed
+PEARS,SPECIALITY,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.7,proposed
+JUNEBERRIES,,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.6,proposed
+GRAPES,MARCHEL FOCH,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.6,proposed
+NECTARINES,COMMON,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.5,proposed
+PLUMS,EARLY,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.4,proposed
+GRAPES,MARQUE,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.4,proposed
+GRAPES,KAY GRAY,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.4,proposed
+GRAPES,CHELOIS,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.4,proposed
+GRAPES,PERLETTE,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.4,proposed
+GRAPES,ROUSSANNE,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.4,proposed
+GRAPES,TEROLDEGO,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.4,proposed
+GRAPES,ST VINCENT,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.3,proposed
+GRAPES,ZWE,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.3,proposed
+GRAPES,SEMILLON,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.2,proposed
+GRAPES,ST CROIX,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.2,proposed
+GRAPES,PETITA VARDOT,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.2,proposed
+GRAPES,MALVASIA BIANCA,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.2,proposed
+GRAPES,BRIANNA,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.2,proposed
+GRAPES,CARMENET,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.2,proposed
+GRAPES,MARQUIS,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.2,proposed
+GRAPES,VALIANT,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.1,proposed
+GRAPES,TANNAT,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.1,proposed
+GRAPES,SANGIOVET/SANGIOVESE,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.1,proposed
+GRAPES,SABREVOIS,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.1,proposed
+GRAPES,SCHUREBE,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.1,proposed
+GRAPES,TOKAY,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.1,proposed
+GRAPES,CRIMSON PEARL,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.1,proposed
+GRAPES,MUSCADINE,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.1,proposed
+GRAPES,LANDOT NOIR,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.1,proposed
+GRAPES,MARS,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.1,proposed
+GRAPES,SCHEUREBE,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.1,proposed
+APRICOTS,,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.1,proposed
+GRAPES,MUSCAT  GOLDEN,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.1,proposed
+GRAPES,VENUS,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.1,proposed
+GRAPES,ELVIRA,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.1,proposed
+GRAPES,SUPERIOR SEEDLESS,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.1,proposed
+CRANBERRIES,,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.0,proposed
+JUNEBERRIES,,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.0,proposed
+PRUNES,,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.0,proposed
+APRICOTS,,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.0,proposed
+CURRANTS,,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.0,proposed
+GRAPES,CANADICE,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.0,proposed
+GRAPES,SAPERAVI,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.0,proposed
+GRAPES,PRAIRIE STAR,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.0,proposed
+GRAPES,DIAMOND,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.0,proposed
+GRAPES,MUSCAT BLANC/MUSCAT CANELLI,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.0,proposed
+GRAPES,"MUSCAT, GOLDEN",Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.0,proposed
+GRAPES,LACADIE BLANC,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.0,proposed
+GRAPES,NORTON,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.0,proposed
+GRAPES,MUSCAT- GOLDEN,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.0,proposed
+GRAPES,SWENSON RED,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.0,proposed
+CANEBERRIES,MARIONBERRIES,Processed,PROCESSED_FRUIT,"fruit, intended use Processed",0.0,proposed
+POTATOES,WHITES,Processed,PROCESSED_VEG,"vegetable, intended use Processed",27620.7,proposed
+CUCUMBERS,PICKLING,Processed,PROCESSED_VEG,"vegetable, intended use Processed",18348.1,proposed
+BEANS,GREEN,Processed,PROCESSED_VEG,"vegetable, intended use Processed",7509.7,proposed
+POTATOES,SPECIALITY,Processed,PROCESSED_VEG,"vegetable, intended use Processed",5621.1,proposed
+TOMATOES,HYBRID,Processed,PROCESSED_VEG,"vegetable, intended use Processed",1710.6,proposed
+HERBS,NATIVE SPEARMINT,Processed,PROCESSED_VEG,"vegetable, intended use Processed",1647.9,proposed
+CARROTS,HYBRID,Processed,PROCESSED_VEG,"vegetable, intended use Processed",1629.5,proposed
+PEAS,SNAP,Processed,PROCESSED_VEG,"vegetable, intended use Processed",1132.9,proposed
+SQUASH,WINTER SQUASH,Processed,PROCESSED_VEG,"vegetable, intended use Processed",729.5,proposed
+SQUASH,ZUCCHINI SQUASH,Processed,PROCESSED_VEG,"vegetable, intended use Processed",698.3,proposed
+POTATOES,RUSSETS,Processed,PROCESSED_VEG,"vegetable, intended use Processed",568.8,proposed
+ASPARAGUS,,Processed,PROCESSED_VEG,"vegetable, intended use Processed",531.9,proposed
+TOMATOES,PLUM,Processed,PROCESSED_VEG,"vegetable, intended use Processed",500.5,proposed
+PEAS,SNOW,Processed,PROCESSED_VEG,"vegetable, intended use Processed",497.5,proposed
+PEAS,ENGLISH/GARDEN,Processed,PROCESSED_VEG,"vegetable, intended use Processed",435.7,proposed
+SQUASH,BUTTERNUT SQUASH,Processed,PROCESSED_VEG,"vegetable, intended use Processed",393.4,proposed
+BEANS,SNAP WAX,Processed,PROCESSED_VEG,"vegetable, intended use Processed",336.5,proposed
+PEPPERS,BANANA,Processed,PROCESSED_VEG,"vegetable, intended use Processed",318.0,proposed
+CORN,POPCORN,Processed,PROCESSED_VEG,"vegetable, intended use Processed",305.9,proposed
+HERBS,PEPPERMINT,Processed,PROCESSED_VEG,"vegetable, intended use Processed",294.7,proposed
+CABBAGE,HYBRID CABBAGE,Processed,PROCESSED_VEG,"vegetable, intended use Processed",279.5,proposed
+PEPPERS,JALAPENO,Processed,PROCESSED_VEG,"vegetable, intended use Processed",152.6,proposed
+BEANS,BLACK TURTLE,Processed,PROCESSED_VEG,"vegetable, intended use Processed",142.6,proposed
+BEETS,HYBRID,Processed,PROCESSED_VEG,"vegetable, intended use Processed",88.7,proposed
+BEANS,ROMA,Processed,PROCESSED_VEG,"vegetable, intended use Processed",81.1,proposed
+TURNIPS,HYBRID TURNIP,Processed,PROCESSED_VEG,"vegetable, intended use Processed",70.2,proposed
+BEANS,LIGHT RED KIDNEY,Processed,PROCESSED_VEG,"vegetable, intended use Processed",66.7,proposed
+POTATOES,REDS,Processed,PROCESSED_VEG,"vegetable, intended use Processed",59.4,proposed
+PEPPERS,GREEN BELL,Processed,PROCESSED_VEG,"vegetable, intended use Processed",47.6,proposed
+PEAS,SUGAR,Processed,PROCESSED_VEG,"vegetable, intended use Processed",44.6,proposed
+CUCUMBERS,ENGLISH,Processed,PROCESSED_VEG,"vegetable, intended use Processed",40.7,proposed
+CORN,BLUE,Processed,PROCESSED_VEG,"vegetable, intended use Processed",39.8,proposed
+PUMPKINS,JACK-O-LANTERN,Processed,PROCESSED_VEG,"vegetable, intended use Processed",30.1,proposed
+CABBAGE,RED CABBAGE,Processed,PROCESSED_VEG,"vegetable, intended use Processed",30.1,proposed
+BEANS,DARK RED KIDNEY,Processed,PROCESSED_VEG,"vegetable, intended use Processed",17.8,proposed
+SQUASH,SUMMER SQUASH,Processed,PROCESSED_VEG,"vegetable, intended use Processed",17.6,proposed
+BEANS,PINTO,Processed,PROCESSED_VEG,"vegetable, intended use Processed",17.3,proposed
+PEPPERS,HOT CHERRY,Processed,PROCESSED_VEG,"vegetable, intended use Processed",13.1,proposed
+POTATOES,YELLOW,Processed,PROCESSED_VEG,"vegetable, intended use Processed",12.7,proposed
+PEPPERS,SWEET CHERRY,Processed,PROCESSED_VEG,"vegetable, intended use Processed",12.0,proposed
+HERBS,SCOTCH SPEARMINT,Processed,PROCESSED_VEG,"vegetable, intended use Processed",10.7,proposed
+CORN,ORNAMENTAL/ CALICO/ INDIGENOUS,Processed,PROCESSED_VEG,"vegetable, intended use Processed",10.6,proposed
+HERBS,MINT,Processed,PROCESSED_VEG,"vegetable, intended use Processed",7.2,proposed
+CUCUMBERS,COMMON,Processed,PROCESSED_VEG,"vegetable, intended use Processed",6.5,proposed
+CELERY,,Processed,PROCESSED_VEG,"vegetable, intended use Processed",5.4,proposed
+CORN,SWEET  BICOLOR,Processed,PROCESSED_VEG,"vegetable, intended use Processed",4.3,proposed
+SQUASH,BUTTERCUP,Processed,PROCESSED_VEG,"vegetable, intended use Processed",4.3,proposed
+BEANS,WHITE KIDNEY,Processed,PROCESSED_VEG,"vegetable, intended use Processed",4.1,proposed
+HERBS,TARRAGON,Processed,PROCESSED_VEG,"vegetable, intended use Processed",3.7,proposed
+GREENS,COMMON KALE,Processed,PROCESSED_VEG,"vegetable, intended use Processed",3.5,proposed
+SQUASH,SPAGHETTI SQUASH,Processed,PROCESSED_VEG,"vegetable, intended use Processed",3.2,proposed
+BEANS,MAYOCOBA,Processed,PROCESSED_VEG,"vegetable, intended use Processed",2.8,proposed
+CORN,ORNAMENTAL,Processed,PROCESSED_VEG,"vegetable, intended use Processed",2.6,proposed
+HERBS,CAMOMILE,Processed,PROCESSED_VEG,"vegetable, intended use Processed",1.8,proposed
+RUTABAGA,,Processed,PROCESSED_VEG,"vegetable, intended use Processed",1.7,proposed
+BROCCOLI,,Processed,PROCESSED_VEG,"vegetable, intended use Processed",1.6,proposed
+SQUASH,ACORN SQUASH,Processed,PROCESSED_VEG,"vegetable, intended use Processed",0.8,proposed
+GARLIC,COMMON,Processed,PROCESSED_VEG,"vegetable, intended use Processed",0.8,proposed
+PUMPKINS,SUGAR,Processed,PROCESSED_VEG,"vegetable, intended use Processed",0.6,proposed
+BEANS,KENTUCKY BLUE,Processed,PROCESSED_VEG,"vegetable, intended use Processed",0.4,proposed
+PUMPKINS,HOWDEN PUMPKINS,Processed,PROCESSED_VEG,"vegetable, intended use Processed",0.3,proposed
+CABBAGE,SAVOY,Processed,PROCESSED_VEG,"vegetable, intended use Processed",0.1,proposed
+ASPARAGUS,,Processed,PROCESSED_VEG,"vegetable, intended use Processed",0.0,proposed
+BROCCOLI,,Processed,PROCESSED_VEG,"vegetable, intended use Processed",0.0,proposed
+CELERY,,Processed,PROCESSED_VEG,"vegetable, intended use Processed",0.0,proposed
+CAULIFLOWER,,Processed,PROCESSED_VEG,"vegetable, intended use Processed",0.0,proposed
+RUTABAGA,,Processed,PROCESSED_VEG,"vegetable, intended use Processed",0.0,proposed
+GOURDS,ORNAMENTAL,Processed,PROCESSED_VEG,"vegetable, intended use Processed",0.0,proposed
+SQUASH,SUNBURST,Processed,PROCESSED_VEG,"vegetable, intended use Processed",0.0,proposed
+HERBS,ROSEMARY,Processed,PROCESSED_VEG,"vegetable, intended use Processed",0.0,proposed
+HERBS,CHIVES,Processed,PROCESSED_VEG,"vegetable, intended use Processed",0.0,proposed

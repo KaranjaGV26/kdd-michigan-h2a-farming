@@ -1,0 +1,41 @@
+waterfall,step,rows_in,removed,rows_out,reason
+h2a_mi_funnel,FY2016 all rows,11597,0,11597,national file
+h2a_mi_funnel,FY2016 MI worksite,11597,11509,88,WORKSITE_STATE not Michigan
+h2a_mi_funnel,FY2016 certified,88,5,83,status lacks CERTIFICATION
+h2a_mi_funnel,FY2016 one row per case,83,0,83,sub/duplicate rows of a case
+h2a_mi_funnel,FY2017 all rows,12930,0,12930,national file
+h2a_mi_funnel,FY2017 MI worksite,12930,12777,153,WORKSITE_STATE not Michigan
+h2a_mi_funnel,FY2017 certified,153,5,148,status lacks CERTIFICATION
+h2a_mi_funnel,FY2017 one row per case,148,0,148,sub/duplicate rows of a case
+h2a_mi_funnel,FY2018 all rows,14452,0,14452,national file
+h2a_mi_funnel,FY2018 MI worksite,14452,14227,225,WORKSITE_STATE not Michigan
+h2a_mi_funnel,FY2018 certified,225,6,219,status lacks CERTIFICATION
+h2a_mi_funnel,FY2018 one row per case,219,1,218,sub/duplicate rows of a case
+h2a_mi_funnel,FY2019 all rows,15877,0,15877,national file
+h2a_mi_funnel,FY2019 MI worksite,15877,15604,273,WORKSITE_STATE not Michigan
+h2a_mi_funnel,FY2019 certified,273,11,262,status lacks CERTIFICATION
+h2a_mi_funnel,FY2019 one row per case,262,2,260,sub/duplicate rows of a case
+h2a_mi_funnel,FY2020 all rows,14063,0,14063,national file
+h2a_mi_funnel,FY2020 MI worksite,14063,13761,302,WORKSITE_STATE not Michigan
+h2a_mi_funnel,FY2020 certified,302,6,296,status lacks CERTIFICATION
+h2a_mi_funnel,FY2020 one row per case,296,0,296,sub/duplicate rows of a case
+h2a_mi_funnel,FY2021 all rows,16334,0,16334,national file
+h2a_mi_funnel,FY2021 MI worksite,16334,15964,370,WORKSITE_STATE not Michigan
+h2a_mi_funnel,FY2021 certified,370,16,354,status lacks CERTIFICATION
+h2a_mi_funnel,FY2021 one row per case,354,0,354,sub/duplicate rows of a case
+h2a_mi_funnel,FY2022 all rows,19088,0,19088,national file
+h2a_mi_funnel,FY2022 MI worksite,19088,18612,476,WORKSITE_STATE not Michigan
+h2a_mi_funnel,FY2022 certified,476,11,465,status lacks CERTIFICATION
+h2a_mi_funnel,FY2022 one row per case,465,0,465,sub/duplicate rows of a case
+h2a_mi_funnel,FY2023 all rows,20881,0,20881,national file
+h2a_mi_funnel,FY2023 MI worksite,20881,20350,531,WORKSITE_STATE not Michigan
+h2a_mi_funnel,FY2023 certified,531,6,525,status lacks CERTIFICATION
+h2a_mi_funnel,FY2023 one row per case,525,0,525,sub/duplicate rows of a case
+h2a_mi_funnel,FY2024 all rows,22621,0,22621,national file
+h2a_mi_funnel,FY2024 MI worksite,22621,22054,567,WORKSITE_STATE not Michigan
+h2a_mi_funnel,FY2024 certified,567,5,562,status lacks CERTIFICATION
+h2a_mi_funnel,FY2024 one row per case,562,0,562,sub/duplicate rows of a case
+h2a_mi_funnel,FY2025 all rows,24526,0,24526,national file
+h2a_mi_funnel,FY2025 MI worksite,24526,23892,634,WORKSITE_STATE not Michigan
+h2a_mi_funnel,FY2025 certified,634,30,604,status lacks CERTIFICATION
+h2a_mi_funnel,FY2025 one row per case,604,0,604,sub/duplicate rows of a case

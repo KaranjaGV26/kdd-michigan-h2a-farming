@@ -1,0 +1,125 @@
+# Run config for kdd-michigan-h2a-farming. Validated by src/h2a_exposure/config.py:
+# unknown keys are errors. Relative paths resolve against THIS file's folder.
+# Copy this file to make a variant (e.g. configs/experiment_02.yaml) instead of
+# editing parameters in code.
+
+project:
+  name: kdd-michigan-h2a-farming
+  seed: 42                      # every random draw in the pipeline derives from this
+
+paths:
+  raw: ../data/raw              # immutable inputs (read-only after staging); never written
+  interim: ../data/interim      # intermediate, safe to delete and rebuild
+  processed: ../data/processed  # final datasets for modelling / reporting
+  external: ../data/external    # third-party reference data collected later (aewr/, zip_county/ ...)
+  models: ../models             # trained models + .meta.json sidecars
+  reports: ../reports           # metrics.json, figures, discovery reports
+  legacy: ../data/legacy        # old notebook outputs: reference only, never a pipeline input
+  manifest: ../data/MANIFEST.csv
+  raw_cache: ../data/interim/raw_cache   # Excel read once (dtype=str) -> parquet
+  docs: ../docs
+
+# ── S0-2 staging ──────────────────────────────────────────────────────────────
+data:
+  # Folder to copy new raw files FROM. Only stage_raw reads it. null = data/raw already
+  # holds the Drive mirror (it does): staging registers, hashes and locks it in place.
+  # To stage the missing FY2026 files / record layouts, download them into one folder and run
+  #   uv run python -m h2a_exposure.data.stage_raw --source <that folder>
+  source_data_root: null
+  layout:                       # destination sub-folders (under paths.raw) for copied files
+    h2a_main: h2a/main
+    h2a_addendum_a: h2a/addendum_a
+    h2a_addendum_b_employment: h2a/addendum_b
+    h2a_addendum_b_housing: h2a/addendum_b
+    h2a_record_layout: h2a/record_layouts
+    fsa_snapshot: fsa/{year}
+    fsa_doc: fsa
+    nass: nass
+    nass_cache: nass/cache
+  all_fsa_snapshots: false      # in-place staging keeps every snapshot; selection is in MANIFEST
+  min_free_gb: 2.0
+  make_read_only: true
+  required:
+    h2a_main: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
+    h2a_addendum_a: [2020, 2021, 2022, 2023, 2024, 2025, 2026]
+    fsa_snapshot: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+  required_nass_files:
+    - nass_census_county_mi.csv
+    - nass_survey_state_mi.csv
+    - nass_survey_county_mi.csv
+    - mi_county_asd_crosswalk.csv
+
+# ── H-2A ──────────────────────────────────────────────────────────────────────
+h2a:
+  fiscal_years: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
+  michigan_values: [MI, MICHIGAN]     # compared after strip + upper-case; worksite state only
+  certified_substring: CERTIFICATION  # every status containing it (PARTIAL, EXPIRED incl.)
+  field_map: field_map.csv            # configs/field_map.csv (approved + proposed rows)
+  wage_thresholds:                    # $/hr, Michigan; sources in docs/context
+    mi_min_wage_2026: 13.73
+    skill_i_base_2026: 13.78          # MSU Extension reports observed offers at 13.77 (Q-list)
+    skill_ii_aca_2026: 16.15
+    skill_ii_base_2026: 17.47
+    aewr_fls_2025: 18.15
+    skill_i_base_aug2026: 14.45
+    skill_ii_aca_aug2026: 16.25
+    skill_ii_base_aug2026: 17.64
+  skill_ii_min_experience_months: 3
+
+# ── FSA ───────────────────────────────────────────────────────────────────────
+fsa:
+  crop_years: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+  sheet: county_data
+  michigan_state_code: "26"
+  snapshot_check_year: 2019           # every staged snapshot of this year proves cumulativeness
+
+# ── NASS ──────────────────────────────────────────────────────────────────────
+nass:
+  census_years: [2017, 2022]
+  state_series_crops: [APPLES, BLUEBERRIES, CUCUMBERS, SQUASH, ASPARAGUS]
+
+# ── discovery anchors (S0-4/S0-5): a mismatch means the loader behaves differently ─
+discovery:
+  anchors:
+    main_rows: {2019: 15877, 2020: 14063, 2021: 16334, 2022: 19088, 2023: 20881, 2024: 22621, 2025: 24526, 2026: 20638}
+    addendum_a_rows: {"2020": 30075, "2021": 43291, "2022": 49665, "2023": 58860, "2024": 61622, "2025_old": 67783, "2025_new": 2313, "2026": 65232}
+    fy2019_mi_rows: 273
+    fy2019_mi_cases: 271
+    fy2019_mi_status: {"CERTIFICATION": 216, "CERTIFICATION EXPIRED": 43, "DENIED": 8, "WITHDRAWN": 3, "PARTIAL CERTIFICATION": 2, "PARTIAL CERTIFICATION EXPIRED": 1}
+    fy2019_mi_certified_rows: 262
+    fy2020_2025_rows: 117513
+    fy2020_2025_mi_rows: 2880
+    fy2020_2025_mi_certified: 2806
+    fy2020_2025_mi_cases: 2806
+    fy2020_2025_mi_workers: 82905
+    addendum_a_case_share: {2020: 0.47, 2021: 0.49, 2022: 0.38, 2023: 0.34, 2024: 0.35, 2025: 0.33}
+    fsa_2019_mi_rows: {"010220": 6206, "080119": 5996}
+
+# ── scaffold example stages (template code; replaced from Sprint 1) ───────────
+# They read synthetic samples from data/interim/samples, never from data/raw.
+tabular:
+  input: tabular_sample.csv
+  target: target
+  task: classification          # classification | regression
+  id_columns: [id]              # kept out of the features
+  test_size: 0.2
+  model:                        # passed to HistGradientBoosting{Classifier,Regressor}
+    max_iter: 200
+    learning_rate: 0.1
+
+geospatial:
+  points: points_sample.geojson
+  zones: zones_sample.geojson
+  zone_id: zone_id
+  value_column: value
+  storage_crs: EPSG:4326        # files and maps
+  compute_crs: null             # projected CRS for area/distance; null = local UTM zone
+
+forecasting:
+  input: series_sample.csv
+  time_column: date
+  target: y
+  freq: D                       # pandas offset alias
+  horizon: 14                   # steps ahead
+  season_length: 7
+  n_folds: 3                    # rolling-origin backtest folds

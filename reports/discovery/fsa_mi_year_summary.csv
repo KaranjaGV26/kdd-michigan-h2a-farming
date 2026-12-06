@@ -1,0 +1,11 @@
+crop_year,file,mi_rows,distinct_fips,fips_format_ok,fips_not_in_crosswalk,crosswalk_counties_missing,state_name_spellings,county_name_spellings,duplicate_cell_keys,planted_acres,failed_acres,prevented_acres,distinct_crops,national_rows,padding_rows_no_state
+2016,2016_fsa_acres_010417.xlsx,6326,82,True,,26039,MICHIGAN,82,14,6481524.4,3635.9,2977.7,116,185445,0
+2017,2017_fsa_acres_010418.xlsx,5762,82,True,,26039,Michigan,82,0,6386675.6,9589.4,52218.8,113,183960,15160
+2018,2018_fsa_acres_012819.xlsx,5716,82,True,,26039,Michigan,82,0,6440933.6,3116.7,57010.4,111,168302,0
+2019,2019_fsa_acres_web_010220.xlsx,6206,81,True,,"26039,26083",Michigan,81,0,5903153.0,50295.8,923178.7,117,185028,0
+2020,2020_fsa_acres_web_010521.xlsx,6292,81,True,,"26039,26083",Michigan,81,0,6521914.9,19052.6,76750.0,125,185797,0
+2021,2021_fsa_acres_web_010322.xlsx,6318,81,True,,"26039,26083",Michigan,81,0,6924588.7,5604.8,6816.0,126,185978,1977
+2022,2022_fsa_acres_web_010323.xlsx,5929,81,True,,"26039,26083",Michigan,81,0,6665734.4,15095.3,110493.5,122,180690,0
+2023,2023_fsa_acres_web_010224.xlsx,5869,81,True,,"26039,26083",Michigan,81,0,6552485.8,5595.3,3987.5,119,181150,0
+2024,2024_fsa_acres_010225.xlsx,5796,81,True,,"26039,26083",Michigan,81,0,6271200.9,13471.3,110151.0,125,185978,7027
+2025,2025_fsa_acres_web_010526.xlsx,6107,81,True,,"26039,26083",Michigan,81,0,6412845.5,4630.0,24458.3,119,185978,1772
