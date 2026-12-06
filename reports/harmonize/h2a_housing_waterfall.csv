@@ -1,0 +1,14 @@
+waterfall,step,rows_in,removed,rows_out,reason,fiscal_year
+h2a_housing,FY2020 rows of MI certified cases,15191,14731,460,case not a MI certified case,2020.0
+h2a_housing,FY2020 site in Michigan,460,7,453,housing site outside Michigan,2020.0
+h2a_housing,FY2021 rows of MI certified cases,19212,18535,677,case not a MI certified case,2021.0
+h2a_housing,FY2021 site in Michigan,677,9,668,housing site outside Michigan,2021.0
+h2a_housing,FY2022 rows of MI certified cases,22299,21456,843,case not a MI certified case,2022.0
+h2a_housing,FY2022 site in Michigan,843,3,840,housing site outside Michigan,2022.0
+h2a_housing,FY2023 rows of MI certified cases,22716,21848,868,case not a MI certified case,2023.0
+h2a_housing,FY2023 site in Michigan,868,2,866,housing site outside Michigan,2023.0
+h2a_housing,FY2024 rows of MI certified cases,26998,26023,975,case not a MI certified case,2024.0
+h2a_housing,FY2024 site in Michigan,975,3,972,housing site outside Michigan,2024.0
+h2a_housing,FY2025 rows of MI certified cases,29689,28634,1055,case not a MI certified case,2025.0
+h2a_housing,FY2025 site in Michigan,1055,0,1055,housing site outside Michigan,2025.0
+h2a_housing,site county resolved,4854,2,4852,no county text or ZIP,
