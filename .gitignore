@@ -58,3 +58,5 @@ Thumbs.db
 
 # street addresses handed to the Census Geocoder (BT-08): regenerate, never commit
 reports/harmonize/geo_conflicts_for_geocoder.csv
+
+!/data/**/README.md
