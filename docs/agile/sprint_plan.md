@@ -54,7 +54,7 @@ All validation commands assume the repo root and `PYTHONUTF8=1`. Commands use `u
 **DoD.** Panel row count = 830. Zero and NaN kept apart; missing FSA counties are NaN + `fsa_missing_county` (D17). Data dictionary updated.
 **Demo.** Scatter of fruit/veg acres vs. workers. **Validate.** `uv run python -m h2a_exposure.panel.spine`; `uv run pytest -q`.
 
-## Sprint 3: Baselines, revealed intensity, first exposure table (E7-1, E9-1, E9-2): the MVP: S3-1/S3-2 DONE; S3-3/S3-4 code done, output waiting for BT-04 (see `sprint_3_report.md`)
+## Sprint 3: Baselines, revealed intensity, first exposure table (E7-1, E9-1, E9-2): the MVP: DONE 2026-12-06, see `sprint_3_report.md`
 **Branch:** `sprint-3-baselines-exposure`.
 **Goal.** Persistence and NNLS baselines with a rolling-origin backtest, β per crop group (H1), and the scenario A/B/C wage bill per county.
 
@@ -67,7 +67,7 @@ All validation commands assume the repo root and `PYTHONUTF8=1`. Commands use `u
 
 **DoD.** Baselines reported. Exposure ranked. **Demo.** Top-15 exposure table. **Validate.** `uv run python -m h2a_exposure.models.baselines`; `uv run python -m h2a_exposure.scenarios.exposure`.
 
-## Sprint 4: Hurdle model and reliance gap (E7-2, E7-3, E7-4)
+## Sprint 4: Hurdle model and reliance gap (E7-2, E7-3, E7-4): DONE 2026-12-06, see `sprint_4_report.md`; H3 moved to Stretch (FY2026 deferred)
 Tasks:
 - logistic + GBM classifier;
 - log/Tweedie regressor vs. persistence;

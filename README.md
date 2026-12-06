@@ -89,9 +89,11 @@ uv run python -m h2a_exposure.features.nass           # NASS Census features, ma
 uv run python -m h2a_exposure.features.addenda        # Addendum A crop shares, Addendum B worksites (FY2020+)
 uv run python -m h2a_exposure.panel.spine             # the 830-row panel -> data/processed/panel.parquet
 uv run python -m h2a_exposure.models.baselines        # persistence / mean3 / NNLS rolling-origin backtest
+uv run python -m h2a_exposure.models.hurdle           # hurdle models, any-use metrics, importance, 2025 forecast
+uv run python -m h2a_exposure.models.gap              # reliance gap ranking (H2)
 uv run python -m h2a_exposure.scenarios.rate_sources  # BT-04: rates read from the saved official documents
 uv run python -m h2a_exposure.scenarios.exposure      # wage bill A/B/C, AEWR rows checked against the data
-uv run python notebooks/build_notebooks.py            # notebooks 01-09, executed on the data
+uv run python notebooks/build_notebooks.py            # notebooks 01-11, executed on the data
 ```
 
 Outputs go to `data/interim/` and `data/processed/` (git-ignored). Waterfalls and diagnostics go to `reports/harmonize/`, `reports/features/` and `reports/panel/`.
@@ -106,6 +108,8 @@ unfinished, remove it when fixed.
 | BT-04 rates not hand-checked | `aewr_mi.csv` is extracted by code from 13 official documents; the AEWR rows match the data, the OEWS/minimum-wage rows need a human look | Q13; D43 |
 | Scenario B/C use base OEWS rates | The housing-adjusted H-2A rates are in the file but not used | Q14 |
 | Hand-typed rates in config | `h2a.wage_thresholds` (Sprint 0): all 8 values equal the official documents (D44); only notebook 02 uses one. Removal awaits Q15 | D44; Q15 |
+| Hurdle models do not beat persistence | Best on validation is delta_gbm 47.5 vs persistence 29.2; on test hurdle_gbm 31.1 vs 28.5. The county forecast is persistence | D45; notebook 10 |
+| Reliance-gap sign test is optimistic | It treats the 9 years as independent; use `persistent_gap` as a screen. Headline model pending | D46; Q16; notebook 11 |
 | NNLS acreage baseline | Worse than persistence (test MAE 97.7 vs 28.5) and under-predicts the total by 29%; it measures intensity (H1), not next year | notebook 08 |
 | FY2026 deferred | Data window ends FY2025 (D26). FY2026 Q3 is on Drive only; crop year 2025 is flagged `h2a_year_truncated` | BT-01 (not blocking); `configs/default.yaml` |
 | Record layouts, legacy notebook + outputs not staged | Notebook audit is PROVISIONAL; FSA consolidated-CSV stacking check not run | BT-02, BT-03; `docs/notebook_audit.md` |

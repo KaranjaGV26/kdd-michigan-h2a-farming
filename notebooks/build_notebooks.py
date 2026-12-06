@@ -1043,6 +1043,187 @@ rank.head(15).round(3)
 """),
 ]
 
+# ── 11 reliance gap ───────────────────────────────────────────────────────────
+NB11 = [
+    md("""
+# 11 · Reliance gap: counties that use more H-2A labor than their crops explain (H2)
+
+**KDD step: data mining → interpretation.** What the crops explain is estimated from crop
+structure only: no lagged workers, no labor columns. Complete crop years 2016–2024, FSA counties.
+
+- **nnls_loyo:** workers ~ planted acres by crop group, non-negative slopes, leave one year out.
+- **gbm_loco:** gradient boosting on acres + NASS crop-sales Census values + crop year,
+  leave one county out (a flexible model would recognise a county from its own other years).
+
+Each year's predictions are scaled to that year's state total, so the residual is the county's
+departure from its crop-implied share, not the statewide growth. A county has a **persistent
+gap** if its residual is positive in at least 7 of 9 years and a one-sided sign test gives
+p < 0.05. The sign test treats years as independent, which they are not, so its p-values are
+optimistic: use it as a screen. Code: `src/h2a_exposure/models/gap.py`.
+"""),
+    code(SETUP),
+    code("""
+from h2a_exposure.models import gap
+
+g = gap.run(config)
+print(g.groupby("model").agg(counties=("county_fips", "size"), persistent_gap=("persistent_gap", "sum")))
+"""),
+    md("## 1. Ranking by mean residual (workers per year above the crop-implied share)"),
+    code("""
+cols = ["rank", "county_key", "workers_total", "predicted_total", "mean_residual", "gap_ratio", "years_positive", "sign_test_p", "persistent_gap"]
+for m in ["nnls_loyo", "gbm_loco"]:
+    print(f"--- {m}")
+    print(g[g["model"] == m].head(15)[cols].round(3).to_string(index=False))
+"""),
+    md("## 2. Do the two models agree?"),
+    code("""
+w = g.pivot(index="county_key", columns="model", values="mean_residual")
+print("Spearman rank correlation of mean residual:", round(w.corr(method="spearman").iloc[0, 1], 3))
+p = g[g["persistent_gap"]].groupby("model")["county_key"].apply(set)
+both = sorted(p["nnls_loyo"] & p["gbm_loco"])
+print("persistent gap in both models:", both)
+print("only nnls_loyo:", sorted(p["nnls_loyo"] - p["gbm_loco"]))
+print("only gbm_loco:", sorted(p["gbm_loco"] - p["nnls_loyo"]))
+"""),
+    code("""
+import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots(figsize=(6.5, 5), facecolor="white")
+ax.set_facecolor("white")
+pg = g.pivot(index="county_key", columns="model", values="persistent_gap")
+col = ["#C8553D" if a and b else ("#E8A87C" if a or b else "#B8C4CC") for a, b in zip(pg["nnls_loyo"], pg["gbm_loco"])]
+ax.scatter(w["nnls_loyo"], w["gbm_loco"], c=col, s=30)
+for k in w.index[(w.abs() > 100).any(axis=1)]:
+    ax.annotate(k.title(), (w.loc[k, "nnls_loyo"], w.loc[k, "gbm_loco"]), fontsize=7, xytext=(3, 3), textcoords="offset points")
+ax.axhline(0, color="#999", lw=0.8)
+ax.axvline(0, color="#999", lw=0.8)
+ax.set_xlabel("mean residual, nnls_loyo (workers/year)")
+ax.set_ylabel("mean residual, gbm_loco (workers/year)")
+ax.set_title("Reliance gap: dark = persistent in both models", fontsize=10, loc="left")
+ax.spines[["top", "right"]].set_visible(False)
+plt.tight_layout()
+"""),
+    md("## 3. Residuals by year for the counties with a persistent gap in both models"),
+    code("""
+r = pd.read_csv(config.paths.reports / "models" / "gap_residuals.csv", dtype={"county_fips": str})
+r[r["county_key"].isin(both) & (r["model"] == "nnls_loyo")].pivot(index="county_key", columns="crop_year", values="residual").round(0)
+"""),
+]
+
+# ── 10 hurdle ─────────────────────────────────────────────────────────────────
+NB10 = [
+    md("""
+# 10 · Hurdle models: can next season be forecast better than persistence?
+
+**KDD step: data mining → evaluation.** Same design as notebook 08: fit on crop years ≤ *t*,
+predict *t + 1*; validation 2023, test 2024; every model scored on the same 81 FSA counties.
+
+| model | prediction |
+|---|---|
+| persistence | workers in *t* (the bar to beat) |
+| hurdle_glm | P(workers > 0) from a logistic regression × E[workers \\| > 0] from a log-linear regression |
+| hurdle_gbm | the same two parts with gradient boosting (Poisson loss for the amount) |
+| tweedie_glm | one-part Tweedie GLM with log link |
+| delta_gbm | persistence + a gradient-boosting correction learned on the change from last year |
+
+Features: lagged workers (from the target of earlier years), FSA planted acres of the target
+year ("given what a county plants") and, for the GBMs, NASS Census values. Nothing is imputed:
+the GBMs take NaN as is, the GLMs use only fully observed columns.
+Code: `src/h2a_exposure/models/hurdle.py`.
+"""),
+    code(SETUP),
+    code("""
+from h2a_exposure.models import hurdle
+
+scores = hurdle.run(config)
+scores.pivot_table(index=["crop_year", "split"], columns="model", values="mae").round(1)
+"""),
+    md("""
+## 1. Validation and test
+
+Model choice is made on the validation year only; the test year is reported once.
+"""),
+    code("""
+cols = ["model", "n", "mae", "rmse", "mae_active_counties", "total_error_pct", "spearman"]
+for y in (config.models.val_year, config.models.test_year):
+    print(f"--- crop year {y}")
+    print(scores[scores["crop_year"] == y][cols].round(2).to_string(index=False))
+val = scores[scores["crop_year"] == config.models.val_year].set_index("model")["mae"]
+chosen = val.drop("persistence").idxmin()
+test = scores[scores["crop_year"] == config.models.test_year].set_index("model")["mae"]
+print()
+print(f"best model on validation (excluding persistence): {chosen} ({val[chosen]:.1f} vs persistence {val['persistence']:.1f})")
+print(f"its test MAE: {test[chosen]:.1f} vs persistence {test['persistence']:.1f}")
+print("beats persistence on validation:", bool(val[chosen] < val["persistence"]), "| on test:", bool(test[chosen] < test["persistence"]))
+"""),
+    md("""
+## 2. Where the models help: backtest years where some model beats persistence
+"""),
+    code("""
+mae = scores.pivot_table(index="crop_year", columns="model", values="mae")
+better = mae[hurdle.MODELS].lt(mae["persistence"], axis=0)
+print(better.to_string())
+tot = scores.pivot_table(index="crop_year", columns="model", values="total_actual").iloc[:, 0]
+print()
+print("state total of certified workers in the scored counties:")
+print(tot.astype(int).to_string())
+"""),
+    code("""
+import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots(figsize=(8, 3.8), facecolor="white")
+ax.set_facecolor("white")
+colors = {"persistence": "#2E6F95", "hurdle_glm": "#8FB8D4", "hurdle_gbm": "#C8553D", "tweedie_glm": "#E8A87C", "delta_gbm": "#6A994E"}
+for m in mae.columns:
+    ax.plot(mae.index, mae[m], marker="o", lw=2.5 if m == "persistence" else 1.5, color=colors[m], label=m)
+ax.axvspan(config.models.val_year - 0.5, config.models.test_year + 0.5, color="#F2F2F2", zorder=0)
+ax.set_xlabel("target crop year (2023 validation, 2024 test shaded)")
+ax.set_ylabel("MAE, workers per county")
+ax.spines[["top", "right"]].set_visible(False)
+ax.legend(frameon=False, ncol=3, loc="upper left", fontsize=8)
+plt.tight_layout()
+"""),
+    md("""
+## 2b. The any-use stage: does a county use H-2A at all next season?
+
+ROC-AUC, PR-AUC and F1 (probability ≥ 0.5) of the two hurdle classifiers, next to the naive
+classifier "used H-2A last year".
+"""),
+    code("""
+clf = pd.read_csv(config.paths.reports / "models" / "hurdle_classifier.csv")
+clf[clf["crop_year"] >= config.models.val_year].round(3)
+"""),
+    code("""
+clf.pivot_table(index="crop_year", columns="classifier", values="f1").round(3)
+"""),
+    md("""
+## 3. Permutation importance (hurdle_gbm, test year)
+
+hurdle_gbm fitted on crop years ≤ 2023 and scored on 2024; each feature is shuffled across
+counties and the rise in MAE is recorded (mean and SD over repeats).
+"""),
+    code("""
+imp = pd.read_csv(config.paths.reports / "models" / "hurdle_importance.csv")
+print("base MAE:", imp["base_mae"].iloc[0], "| counties:", imp["n"].iloc[0], "| repeats:", config.models.hurdle.permutation_repeats)
+imp[["feature", "mae_increase_mean", "mae_increase_sd"]].round(2)
+"""),
+    md("""
+## 4. County forecast for crop year 2025 (origin 2024)
+
+Crop year 2025 is truncated (FY2026 not loaded), so the actual value is an undercount and is not
+scored. Persistence is the recommended forecast (section 1); the models are shown next to it.
+"""),
+    code("""
+pred = pd.read_parquet(config.paths.processed / "predictions_hurdle.parquet")
+fc = pred[pred["origin"] == config.models.hurdle.forecast_origin]
+names = pd.read_parquet(config.paths.processed / "panel.parquet")[["county_fips", "county_key"]].drop_duplicates()
+fc = fc.merge(names, on="county_fips")
+print("split label:", fc["split"].iloc[0])
+print("state totals:", fc[["persistence", *hurdle.MODELS]].sum().round(0).to_dict())
+fc.nlargest(15, "persistence")[["county_key", "persistence", *hurdle.MODELS, "actual"]].round(0)
+"""),
+]
+
 NOTEBOOKS = {
     "01_data_ingestion.ipynb": NB01,
     "02_h2a_preprocessing.ipynb": NB02,
@@ -1053,6 +1234,8 @@ NOTEBOOKS = {
     "07_panel_join_and_hypotheses.ipynb": NB07,
     "08_baselines_backtest.ipynb": NB08,
     "09_wage_bill_exposure.ipynb": NB09,
+    "10_hurdle_forecast.ipynb": NB10,
+    "11_reliance_gap.ipynb": NB11,
 }
 
 
