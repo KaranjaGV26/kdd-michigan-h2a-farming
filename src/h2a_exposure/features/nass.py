@@ -53,6 +53,7 @@ def parse_value(value: pd.Series) -> tuple[pd.Series, pd.Series]:
     v = value.astype("string").str.strip()
     flag = v.str.extract(r"^\((\w)\)$", expand=False).fillna("")
     num = pd.to_numeric(v.str.replace(",", "", regex=False).where(flag == ""), errors="coerce")
+    num = num.astype("float64")  # plain NaN, not pd.NA
     return num, flag
 
 
