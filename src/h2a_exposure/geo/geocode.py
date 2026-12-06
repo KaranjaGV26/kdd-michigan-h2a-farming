@@ -126,6 +126,33 @@ def geocode(
     return out
 
 
+def lookup_validation(geo: pd.DataFrame) -> pd.DataFrame:
+    """How often the external ZIP and city lookups agree with the data's own county text.
+
+    The ZIP -> county and city -> county tables come from the `zipcodes` package, not from
+    the attached datasets, so they are only trusted as far as this check supports them: on
+    cases where the county text resolves, the share of lookups giving the same county.
+    """
+    rows = []
+    has_text = geo["county_fips_text"].notna()
+    for source, col in [("zip", "county_fips_zip"), ("city", "county_fips_city")]:
+        both = has_text & geo[col].notna()
+        agree = both & (geo[col] == geo["county_fips_text"])
+        rows.append(
+            {
+                "lookup": source,
+                "cases_with_county_text": int(has_text.sum()),
+                "lookup_resolved": int(both.sum()),
+                "agree_with_text": int(agree.sum()),
+                "agreement_rate": round(float(agree.sum() / both.sum()), 4)
+                if both.any()
+                else np.nan,
+                "cases_resolved_by_this_lookup_only": int((geo["geo_method"] == source).sum()),
+            }
+        )
+    return pd.DataFrame(rows)
+
+
 def geocoder_batch(geo: pd.DataFrame) -> pd.DataFrame:
     """Census Geocoder batch rows (id, street, city, state, ZIP) for the conflicts."""
     c = geo[(geo["geo_conflict"] == 1) & geo["worksite_address"].notna()]
@@ -178,6 +205,9 @@ def run(config: Config) -> pd.DataFrame:
     rep = config.paths.reports / "harmonize"
     rep.mkdir(parents=True, exist_ok=True)
     summary(geo).to_csv(rep / "geo_method_counts.csv", index=False)
+    val = lookup_validation(geo)
+    val.to_csv(rep / "geo_lookup_validation.csv", index=False)
+    log.info("external lookup check against county text:\n%s", val.to_string(index=False))
     cols = [
         "fiscal_year",
         "case_number",

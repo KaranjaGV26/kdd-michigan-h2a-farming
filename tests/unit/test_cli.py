@@ -8,7 +8,7 @@ from h2a_exposure.cli import main
 def test_help() -> None:
     result = CliRunner().invoke(main, ["--help"])
     assert result.exit_code == 0
-    assert "run" in result.output
+    assert "validate" in result.output
 
 
 def test_validate_prints_hash(config_file: Path) -> None:

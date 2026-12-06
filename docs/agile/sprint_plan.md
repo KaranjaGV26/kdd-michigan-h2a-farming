@@ -89,7 +89,9 @@ Tasks:
 - run-all target;
 - README appendix;
 - report sections (KDD order, limitations);
-- slide figures;
+- slides (E10-3): last, only after the notebooks are reviewed; white background; every number traced to a notebook cell;
 - final stop report.
+
+Every sprint also extends the lifecycle notebooks (E10-4): Sprint 2 adds `05_fsa_nass_features` and `06_panel_join`; Sprints 3–4 add the model notebooks. A sprint is done only when its notebooks run on the real data.
 
 Each sprint's tasks trace to the business question (forecast → E7, reliance gap → E7-3, archetypes → E8, exposure → E9) or to the rubric (two joined datasets → E5, KDD process → E10).

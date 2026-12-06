@@ -13,7 +13,7 @@ Answer by number. Until an open question is answered, work uses its **default** 
 | Q7 | Target | **Certified workers per county × crop year** | D15 |
 | Q8 | Raw layout | **Keep the data in place**; no duplicate copy | D08 |
 | Q10 | Multi-worksite / addenda | "**The addenda provide further H-2A information**": Addendum A (crop activities, wages, piece rates) and Addendum B (worksites with workers, housing) become FY2020+ enrichment features and the worksite-allocation sensitivity. The target stays on the primary worksite so the 2016–2025 series is comparable | D19, D27 |
-| Q3 | 2026 Skill I wage | **$13.78**, the published DOL OFLC AEWR for Michigan (Skill II $17.47), with checkable references: flag.dol.gov AEWR table; Federal Register 91(147), Aug 3 2026; MSU Extension. MSU's $13.77 is the observed certified offer, one cent lower | D29 |
+| Q3 | 2026 Skill I wage | **Withdrawn (D34).** No web-sourced rate is used. The 2026 values stay as unverified config parameters until FY2026 data can check them | D34 |
 | — | Data window | **Up to FY2025 for now.** FY2026 is deferred and BT-01 is no longer blocking | D26 |
 
 ## Open

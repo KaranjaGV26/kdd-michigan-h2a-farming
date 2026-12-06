@@ -73,7 +73,9 @@ Personas:
 | ID | Story | AC | Size | Deps | Pri |
 |---|---|---|---|---|---|
 | E10-1 | As a grader I want run-all from a fresh clone | `make stage-data && make all` documented; README appendix link | S | all | M |
-| E10-2 | As a grader I want a KDD-structured report and slides | Limitations section; figures; tables | M | E6–E9 | M |
+| E10-2 | As a grader I want a KDD-structured report | Limitations section; figures; tables, every number traced to a notebook output | M | E6–E9 | M |
+| E10-3 | As the team I want the presentation slides **last**, built only from reviewed notebook outputs | Slides start only after the lifecycle notebooks (ingestion → preprocessing → joins → models) run top to bottom on the attached data and the human has reviewed them; every number on a slide cites the notebook and cell it comes from; no number from web sources or hand-typed; **white background on every slide** (content and accent colors may vary, the background stays white) | M | E10-2, E10-4 | M |
+| E10-4 | As a grader I want runnable lifecycle notebooks with outputs | `notebooks/NN_*.ipynb` (ingestion, preprocessing, geocoding, county-year + joins; then FSA/NASS features, panel join, models) execute cleanly via `uv run python notebooks/build_notebooks.py`; outputs kept in git; assertions on anchors and invariants | M | each sprint | M |
 
 ## Stretch (W this term unless time remains)
 E11 pooled multi-state training · E12 case-level FY2026 tier classifier · E13 QCEW denominator.
