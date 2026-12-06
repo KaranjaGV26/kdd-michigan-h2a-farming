@@ -30,6 +30,7 @@ dependencies = [
     # offline ZIP -> county lookup (FY2016-18 geocoding, county/ZIP agreement)
     "zipcodes>=1.2",
     "tabulate>=0.10.0",
+    "pypdf>=5",
 ]
 
 [project.scripts]

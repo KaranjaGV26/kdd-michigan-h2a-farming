@@ -149,6 +149,28 @@ scenarios:
       description: B with Skill I raised to the Michigan minimum wage in force in 2027
       skill_i:  [{rate_type: OEWS, skill_level: I, in_force_on: 2026-08-03}, {rate_type: MI_MIN_WAGE, in_force_on: 2027-01-01}]
       skill_ii: [{rate_type: OEWS, skill_level: II, in_force_on: 2026-08-03}, {rate_type: MI_MIN_WAGE, in_force_on: 2027-01-01}]
+  # BT-04 (D43): aewr_file is extracted by `scenarios.rate_sources` from these official files
+  # (saved under paths.external/<dir>). No rate is typed here: only file names and URLs.
+  rate_sources:
+    dir: aewr/sources
+    state: Michigan
+    state_code: "26"
+    documents:
+      - {file: FR_2015-32114.pdf, parser: fr_aewr, citation: 80 FR 79614, url: "https://www.govinfo.gov/content/pkg/FR-2015-12-22/pdf/2015-32114.pdf"}
+      - {file: FR_2016-30928.pdf, parser: fr_aewr, citation: 81 FR 94422, url: "https://www.govinfo.gov/content/pkg/FR-2016-12-23/pdf/2016-30928.pdf"}
+      - {file: FR_2017-27528.pdf, parser: fr_aewr, citation: 82 FR 60628, url: "https://www.govinfo.gov/content/pkg/FR-2017-12-21/pdf/2017-27528.pdf"}
+      - {file: FR_2018-28030.pdf, parser: fr_aewr, citation: 83 FR 66306, url: "https://www.govinfo.gov/content/pkg/FR-2018-12-26/pdf/2018-28030.pdf"}
+      - {file: FR_2019-27410.pdf, parser: fr_aewr, citation: 84 FR 69774, url: "https://www.govinfo.gov/content/pkg/FR-2019-12-19/pdf/2019-27410.pdf"}
+      - {file: FR_2021-03752.pdf, parser: fr_aewr, citation: 86 FR 10996, url: "https://www.govinfo.gov/content/pkg/FR-2021-02-23/pdf/2021-03752.pdf"}
+      - {file: FR_2021-27119.pdf, parser: fr_aewr, citation: 86 FR 71282, url: "https://www.govinfo.gov/content/pkg/FR-2021-12-15/pdf/2021-27119.pdf"}
+      - {file: FR_2022-27332.pdf, parser: fr_aewr, citation: 87 FR 77142, url: "https://www.govinfo.gov/content/pkg/FR-2022-12-16/pdf/2022-27332.pdf"}
+      - {file: FR_2023-27435.pdf, parser: fr_aewr, citation: 88 FR 86677, url: "https://www.govinfo.gov/content/pkg/FR-2023-12-14/pdf/2023-27435.pdf"}
+      - {file: FR_2024-29549.pdf, parser: fr_aewr, citation: 89 FR 101628, url: "https://www.govinfo.gov/content/pkg/FR-2024-12-16/pdf/2024-29549.pdf"}
+      - {file: FR_2025-19365.pdf, parser: fr_oews_table, citation: 90 FR 47914, url: "https://www.govinfo.gov/content/pkg/FR-2025-10-02/pdf/2025-19365.pdf"}
+      - {file: DOL-OFLC_2026-2027_AEWRs_FINAL_valuesonly.xlsx, parser: flag_xlsx, dates_from: FR_2026-15673.pdf, citation: 91 FR 48946, url: "https://flag.dol.gov/sites/default/files/2026-08/DOL-OFLC_2026-2027_AEWRs_FINAL_valuesonly.xlsx"}
+      - {file: MCL-408-934.pdf, parser: mcl_min_wage, citation: MCL 408.934, url: "https://www.legislature.mi.gov/documents/mcl/pdf/MCL-408-934.pdf"}
+    cross_checks:
+      - [DOL-OFLC_2025-2026_AEWRs_FINAL.xlsx, FR_2025-19365.pdf]
 
 # ── discovery anchors (S0-4/S0-5): a mismatch means the loader behaves differently ─
 discovery:

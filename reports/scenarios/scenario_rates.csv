@@ -1,0 +1,7 @@
+scenario,skill_level,floor_usd,from,description
+A,I,18.15,AEWR on 2025-07-01: 18.15,AEWR in force for 2025 for every worker at the floor
+A,II,18.15,AEWR on 2025-07-01: 18.15,AEWR in force for 2025 for every worker at the floor
+B,I,14.45,OEWS I on 2026-08-03: 14.45,"2026 OEWS-based rule, Skill I / Skill II rates in force on 2026-08-03 (PROVISIONAL, Q11)"
+B,II,17.64,OEWS II on 2026-08-03: 17.64,"2026 OEWS-based rule, Skill I / Skill II rates in force on 2026-08-03 (PROVISIONAL, Q11)"
+C,I,15.0,OEWS I on 2026-08-03: 14.45 | MI_MIN_WAGE on 2027-01-01: 15.00,B with Skill I raised to the Michigan minimum wage in force in 2027
+C,II,17.64,OEWS II on 2026-08-03: 17.64 | MI_MIN_WAGE on 2027-01-01: 15.00,B with Skill I raised to the Michigan minimum wage in force in 2027

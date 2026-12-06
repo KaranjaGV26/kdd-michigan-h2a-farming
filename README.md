@@ -89,7 +89,8 @@ uv run python -m h2a_exposure.features.nass           # NASS Census features, ma
 uv run python -m h2a_exposure.features.addenda        # Addendum A crop shares, Addendum B worksites (FY2020+)
 uv run python -m h2a_exposure.panel.spine             # the 830-row panel -> data/processed/panel.parquet
 uv run python -m h2a_exposure.models.baselines        # persistence / mean3 / NNLS rolling-origin backtest
-uv run python -m h2a_exposure.scenarios.exposure      # wage bill A/B/C (stops until BT-04 rates are staged)
+uv run python -m h2a_exposure.scenarios.rate_sources  # BT-04: rates read from the saved official documents
+uv run python -m h2a_exposure.scenarios.exposure      # wage bill A/B/C, AEWR rows checked against the data
 uv run python notebooks/build_notebooks.py            # notebooks 01-09, executed on the data
 ```
 
@@ -102,12 +103,12 @@ unfinished, remove it when fixed.
 
 | Item | Detail | Where |
 |---|---|---|
-| Exposure table blocked | `scenarios.exposure` stops until `data/external/aewr/aewr_mi.csv` is staged (BT-04); hours by county and skill are done | BT-04; notebook 09 |
-| Hand-typed rates in config | `h2a.wage_thresholds` (Sprint 0) still holds typed rates; only notebook 02 uses `aewr_fls_2025`, and it is checked there against the offers. To be removed once BT-04 is staged | D34, D41 |
+| BT-04 rates not hand-checked | `aewr_mi.csv` is extracted by code from 13 official documents; the AEWR rows match the data, the OEWS/minimum-wage rows need a human look | Q13; D43 |
+| Scenario B/C use base OEWS rates | The housing-adjusted H-2A rates are in the file but not used | Q14 |
+| Hand-typed rates in config | `h2a.wage_thresholds` (Sprint 0): all 8 values equal the official documents (D44); only notebook 02 uses one. Removal awaits Q15 | D44; Q15 |
 | NNLS acreage baseline | Worse than persistence (test MAE 97.7 vs 28.5) and under-predicts the total by 29%; it measures intensity (H1), not next year | notebook 08 |
 | FY2026 deferred | Data window ends FY2025 (D26). FY2026 Q3 is on Drive only; crop year 2025 is flagged `h2a_year_truncated` | BT-01 (not blocking); `configs/default.yaml` |
 | Record layouts, legacy notebook + outputs not staged | Notebook audit is PROVISIONAL; FSA consolidated-CSV stacking check not run | BT-02, BT-03; `docs/notebook_audit.md` |
-| Wage-rate scenario parameters unverified | AEWR / Skill I / II rates in `configs/default.yaml` are policy inputs, not in the attached data. $18.15 is checked against FY2025 offers in notebook 02; the 2026 rates can't be checked until FY2026 is loaded. Nothing uses them yet | D34; BT-04 |
 | ZIP→county validation file not staged | 245 text-vs-ZIP conflicts can't be told apart from border ZIPs until it is; `geo.geocode` picks it up automatically | BT-07; D30 |
 | Main-form housing site not in housing features | `harmonize.housing` counts Addendum B extra sites only | D32; Sprint 2 |
 | Addendum A crop text | ~45% of activity rows name a task, not a crop (UNMATCHED); keyword list in config | D37; notebook 06 |

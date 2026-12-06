@@ -149,12 +149,35 @@ class ScenarioDef(StrictModel):
     skill_ii: list[RateRef]
 
 
+class RateDocument(StrictModel):
+    """One official source file under `rate_sources.dir`; the rate is read from it by `parser`."""
+
+    file: str
+    parser: Literal["fr_aewr", "fr_oews_table", "flag_xlsx", "mcl_min_wage"]
+    url: str
+    citation: str = ""
+    # flag_xlsx only: the Federal Register notice whose DATES line gives the effective date
+    dates_from: str = ""
+
+
+class RateSourcesConfig(StrictModel):
+    """BT-04 (D43): the official documents `aewr_file` is extracted from, under paths.external."""
+
+    dir: str = "aewr/sources"
+    state: str = "Michigan"
+    state_code: str = "26"
+    documents: list[RateDocument] = Field(default_factory=list)
+    # pairs (xlsx, Federal Register pdf) whose Michigan OEWS rows must agree
+    cross_checks: list[tuple[str, str]] = Field(default_factory=list)
+
+
 class ScenariosConfig(StrictModel):
     """Sprint 3 exposure. Rates come only from `aewr_file` (BT-04), never from this file."""
 
     aewr_file: str = "aewr/aewr_mi.csv"  # under paths.external
     base_crop_year: int | None = None  # None = last complete crop year
     definitions: dict[str, ScenarioDef] = Field(default_factory=dict)
+    rate_sources: RateSourcesConfig = RateSourcesConfig()
 
 
 class DiscoveryConfig(StrictModel):
