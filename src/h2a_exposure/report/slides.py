@@ -1,16 +1,23 @@
-"""E10-3: the presentation deck, generated from the pipeline outputs (Sprint 7, the last deliverable).
+"""E10-3: the presentation deck, generated from the pipeline outputs (the last deliverable).
 
-Every number on a slide is read from reports/**.csv or data/processed/*.parquet through the same
-loaders and computed facts as the report (`report.build`); none is typed here. Every slide's
-speaker notes name the files its numbers come from. The figures are the PNGs of `viz.figures`,
-uploaded to the deck as assets; `reports/final/slides/assets.json` maps each to its asset url and
-the SHA-256 of the file that was uploaded, and the build stops if a figure has changed since.
+The deck tells the project as the story of a Michigan fruit grower, in plain words, and follows
+the course outline: title, the problem and data, hypotheses, EDA, predictive modeling (the task,
+the experiment, the results), learning and task assignments, then QA. It covers the forecast and
+the reliance gap; the wage-rule exposure is in the written report only. At most 15 slides.
+
+Every number on a slide is read from reports/**.csv or data/**.parquet through the same loaders
+and computed facts as the report (`report.build`); none is typed here. Every slide's speaker
+notes name the files its numbers come from. Names and task lists (not data) come from
+configs/slides.yaml. The figures are the PNGs of `viz.figures`, uploaded to the deck as assets;
+`reports/final/slides/assets.json` maps each to its asset url and the SHA-256 of the file that
+was uploaded, and the build stops if a figure has changed since (`--preview` uses the local
+files instead, for a look before uploading).
 
 The deck follows the Slides artifact format: project/deck.json (index), project/deck.css (shared
 look: white background, Space Grotesk + Inter) and one project/slides/<id>.html per slide.
 
 Output: reports/final/slides/project/{deck.json, deck.css, slides/*.html}
-Run:    uv run python -m h2a_exposure.report.slides
+Run:    uv run python -m h2a_exposure.report.slides [--preview]
 """
 
 from __future__ import annotations
@@ -25,8 +32,8 @@ from html import escape
 from pathlib import Path
 from typing import Any
 
-import numpy as np
 import pandas as pd
+import yaml
 
 from ..config import Config, default_config_path, load_config
 from ..utils.hashing import sha256_file
@@ -35,60 +42,145 @@ from .build import Ctx, facts, load, n, names, pct
 
 log = logging.getLogger(__name__)
 
-TITLE = "Michigan H-2A Labor: Demand, Reliance and Wage-Rule Exposure"
+TITLE = "Michigan H-2A Labor Demand and Reliance"
+MAX_SLIDES = 15
 FONTS = {
     "space-grotesk": ("Space Grotesk", "family=Space+Grotesk:wght@300..700"),
     "inter": ("Inter", "family=Inter:wght@400;600"),
 }
-# figure frame: 1664 x 792 inside the margins (bottom margin holds the footer)
-INNER_W = 1664
+# usable frame: 1664 x 792 inside the margins (the bottom margin holds the footer)
+INNER_W, INNER_H = 1664, 792
+ACCENT, INK = "#1757AC", "#14213D"
+
+# plain-language names (the same words as the figures, viz.figures.MODEL_LABEL)
+MODEL = {
+    "persistence": "Same as last year",
+    "mean3": "Average of last 3 years",
+    "nnls": "Acres only",
+    "hurdle_glm": "Two-step regression",
+    "hurdle_gbm": "Two-step decision trees",
+    "tweedie_glm": "One-step regression",
+    "delta_gbm": "Change-from-last-year trees",
+}
+FEATURE = {
+    "lag1": "workers last year",
+    "lag2": "workers two years ago",
+    "mean3_lag": "3-year average of workers",
+    "fsa_fruit_veg_share": "fruit and vegetable share of acres",
+    "nass_hired_labor_expense": "farm spending on hired labor",
+    "nass_migrant_workers": "migrant workers on farms",
+    "nass_fruit_nut_sales": "fruit and nut sales",
+}
+SRC = {
+    "dol": "U.S. Dept. of Labor H-2A data",
+    "fsa": "USDA crop acreage (FSA)",
+    "nass": "USDA Census of Agriculture",
+    "bnd": "Census Bureau county maps",
+    "models": "project models (notebooks 08–11)",
+}
 
 CSS = """\
 section { background: #FFFFFF; color: #4A5568; font-family: 'Inter', Arial, sans-serif;
-  font-size: 28px; line-height: 1.4; padding: 128px 128px 160px; box-sizing: border-box;
+  font-size: 28px; line-height: 1.4; padding: 112px 128px 160px; box-sizing: border-box;
   display: flex; flex-direction: column; gap: 36px; }
 section h1, section h2, section h3 { font-family: 'Space Grotesk', Arial, sans-serif;
   color: #14213D; margin: 0; }
-section p, section ul { margin: 0; }
+section p, section ul, section ol { margin: 0; }
 .head { display: flex; flex-direction: column; gap: 12px; }
 .eyebrow { font-size: 24px; font-weight: 600; color: #1757AC; letter-spacing: 0.06em;
   text-transform: uppercase; }
-.head h2 { font-size: 48px; line-height: 1.1; font-weight: 600; }
-.body { display: flex; gap: 64px; align-items: flex-start; flex: 1;
+.head h2 { font-size: 48px; line-height: 1.12; font-weight: 600; }
+.body { display: flex; gap: 64px; align-items: flex-start; flex: 1; min-height: 0;
   animation: rise 0.5s ease-out 0.15s both; }
-.col { display: flex; flex-direction: column; gap: 24px; flex: 1; }
+.stack { flex-direction: column; gap: 36px; align-items: stretch; }
+.col { display: flex; flex-direction: column; gap: 28px; flex: 1; min-width: 0; }
 .col h3 { font-size: 32px; line-height: 1.2; font-weight: 600; }
-.lead { font-size: 32px; line-height: 1.3; color: #14213D; }
-.small { font-size: 24px; }
+.lead { font-size: 32px; line-height: 1.4; color: #14213D; }
+.story { font-size: 28px; line-height: 1.45; color: #14213D; border-left: 6px solid #1757AC;
+  padding-left: 28px; }
+.small { font-size: 24px; line-height: 1.35; }
 .fig { object-fit: contain; flex: none; }
 .pts { padding-left: 32px; display: flex; flex-direction: column; gap: 14px; }
+.pts.lg { font-size: 30px; gap: 18px; }
 .stats { display: flex; gap: 48px; }
 .stat { flex: 1; display: flex; flex-direction: column; gap: 8px; border-top: 4px solid #1757AC;
   padding-top: 16px; }
 .stat .num { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 88px; line-height: 1;
   font-weight: 600; color: #14213D; }
 .stat .lbl { font-size: 24px; line-height: 1.3; }
-.tbl { border-collapse: collapse; font-size: 24px; line-height: 1.3; }
+.stat.big .num { font-size: 120px; }
+.stat.big .lbl { font-size: 28px; }
+.tbl { border-collapse: collapse; font-size: 26px; line-height: 1.3; }
 .tbl th { text-align: left; color: #14213D; font-weight: 600; border-bottom: 2px solid #14213D;
-  padding: 8px 24px 8px 0; vertical-align: bottom; }
-.tbl td { border-bottom: 1px solid #DDE3EC; padding: 8px 24px 8px 0; vertical-align: top; }
+  padding: 10px 28px 10px 0; vertical-align: bottom; }
+.tbl td { border-bottom: 1px solid #DDE3EC; padding: 12px 28px 12px 0; vertical-align: top; }
 .tbl .r { text-align: right; }
 .tbl .hl { color: #1757AC; font-weight: 600; }
-.card { flex: 1; display: flex; flex-direction: column; gap: 12px; background: #F3F6FB;
-  border-top: 4px solid #1757AC; padding: 28px 32px; }
-.card h3 { font-size: 32px; line-height: 1.2; font-weight: 600; }
-.card p { font-size: 28px; line-height: 1.35; }
-.tall .card { padding: 40px 40px; gap: 20px; }
 .tbl.lg { font-size: 30px; }
-.tbl.lg td, .tbl.lg th { padding: 16px 32px 16px 0; }
-.pts.lg { font-size: 32px; gap: 20px; }
+.tbl.nw2 td:nth-child(2) { white-space: nowrap; }
+.tbl.lg td, .tbl.lg th { padding: 16px 36px 16px 0; }
+.cards { display: flex; gap: 32px; }
+.card { flex: 1; display: flex; flex-direction: column; gap: 14px; background: #F3F6FB;
+  border-top: 4px solid #1757AC; padding: 32px 36px; }
+.card h3 { font-size: 32px; line-height: 1.2; font-weight: 600; }
+.card p { font-size: 28px; line-height: 1.4; }
+.card .tag { font-size: 24px; font-weight: 600; color: #1757AC; letter-spacing: 0.06em;
+  text-transform: uppercase; }
+.card .pts { font-size: 28px; gap: 10px; }
+.verdict { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 32px; font-weight: 600;
+  color: #FFFFFF; background: #1757AC; padding: 10px 24px; align-self: flex-start; }
+.chips { display: flex; gap: 20px; }
+.chip { flex: 1; display: flex; gap: 16px; align-items: flex-start; font-size: 24px;
+  line-height: 1.3; color: #14213D; }
+.chip b { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 32px; line-height: 1;
+  color: #1757AC; }
+.flow { display: flex; align-items: center; gap: 28px; }
+.flow .srcs { display: flex; flex-direction: column; gap: 18px; flex: 1.1; }
+.flow .src { border: 2px solid #C9D6EA; padding: 18px 24px; font-size: 24px; line-height: 1.3; }
+.flow .src b { display: block; font-size: 28px; color: #14213D; }
+.flow .arrow { font-size: 64px; color: #1757AC; line-height: 1; }
+.flow .res { flex: 1; background: #1757AC; color: #FFFFFF; padding: 32px; display: flex;
+  flex-direction: column; gap: 10px; }
+.flow .res .num { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 72px;
+  line-height: 1; font-weight: 600; }
+.flow .res p { font-size: 26px; line-height: 1.3; }
+.chart { display: flex; flex-direction: column; gap: 16px; }
+.chart .ttl { font-size: 24px; font-weight: 600; color: #14213D; }
+.bars { display: flex; align-items: flex-end; gap: 16px; height: 300px;
+  border-bottom: 2px solid #C2C2C2; }
+.bar { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end;
+  align-items: center; gap: 6px; height: 100%; }
+.bar .v { font-size: 24px; line-height: 1.2; color: #14213D; font-weight: 600;
+  white-space: nowrap; text-align: center; }
+.bar .b { width: 100%; background: #257DE0; border-radius: 4px 4px 0 0; }
+.bar .b.part { background: #FFFFFF; border: 3px dashed #257DE0; border-bottom: none;
+  box-sizing: border-box; }
+.years { display: flex; gap: 16px; }
+.years span { flex: 1 1 0; min-width: 0; text-align: center; font-size: 24px; }
+.timeline { display: flex; gap: 6px; }
+.timeline .y { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 18px 0; font-size: 24px; }
+.timeline .y b { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 30px; }
+.y.train { background: #DCE8F8; color: #14213D; }
+.y.tune { background: #84B9F3; color: #14213D; }
+.y.test { background: #1757AC; color: #FFFFFF; }
+.y.fc { background: #FFFFFF; color: #14213D; border: 3px dashed #1757AC; box-sizing: border-box; }
+.trio { display: flex; align-items: center; gap: 48px; flex: 1; }
+.trio .side { flex: 1; display: flex; flex-direction: column; gap: 28px; }
+.person { flex: 1; display: flex; flex-direction: column; gap: 14px; }
+.person h3 { font-size: 40px; }
 .foot { position: absolute; left: 128px; bottom: 64px; width: 1664px; display: flex;
   justify-content: space-between; font-size: 24px; color: #6B7280; }
-.cover { justify-content: space-between; }
-.cover h1 { font-size: 88px; line-height: 1.05; font-weight: 600; width: 1500px; }
+.cover { justify-content: center; align-items: center; text-align: center; gap: 44px; }
+.cover h1 { font-size: 96px; line-height: 1.08; font-weight: 600; max-width: 1500px; }
 .cover .rule { width: 160px; height: 8px; background: #1757AC; }
-.qa { justify-content: center; }
-.qa h1 { font-size: 88px; line-height: 1.05; font-weight: 600; }
+.cover .team { display: flex; gap: 96px; justify-content: center; }
+.cover .team p { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 40px;
+  color: #14213D; font-weight: 600; }
+.cover .team span { display: block; font-family: 'Inter', Arial, sans-serif; font-size: 24px;
+  color: #4A5568; font-weight: 400; }
+.cover .course { font-size: 28px; }
+.qa h1 { font-size: 120px; line-height: 1; font-weight: 600; }
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
 """
 
@@ -123,8 +215,8 @@ def fit(size: tuple[int, int], max_w: int, max_h: int) -> tuple[int, int]:
     return int(w * s), int(h * s)
 
 
-def stat(num: str, label: str) -> str:
-    return (f'<div class="stat"><p class="num">{escape(num)}</p>'
+def stat(num: str, label: str, big: bool = False) -> str:
+    return (f'<div class="stat{" big" if big else ""}"><p class="num">{escape(num)}</p>'
             f'<p class="lbl">{escape(label)}</p></div>')  # fmt: skip
 
 
@@ -134,6 +226,12 @@ def bullets(items: list[str], lg: bool = False) -> str:
         + "".join(f"<li>{escape(x)}</li>" for x in items)
         + "</ul>"
     )
+
+
+def card(title: str, text: str = "", tag: str = "", items: list[str] | None = None) -> str:
+    return ('<div class="card">' + (f'<p class="tag">{escape(tag)}</p>' if tag else "")
+            + f"<h3>{escape(title)}</h3>" + (f"<p>{escape(text)}</p>" if text else "")
+            + (bullets(items) if items else "") + "</div>")  # fmt: skip
 
 
 def table(rows: list[list[str]], header: list[str], right: set[int],
@@ -157,16 +255,12 @@ def tc(s: str) -> str:
     return str(s).title()
 
 
-def money_m(x: float, d: int = 1) -> str:
-    return f"${x / 1e6:,.{d}f} M"
-
-
-def money_m_signed(x: float, d: int = 2) -> str:
-    return f"{'−' if x < 0 else '+'}${abs(x) / 1e6:,.{d}f} M"
-
-
 def signed_pct(x: float, d: int = 1) -> str:
     return f"{'−' if x < 0 else '+'}{abs(100 * x):.{d}f}%"
+
+
+def and_list(items: list[str]) -> str:
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
 
 
 # ── facts used by several slides (all computed) ─────────────────────────────────
@@ -179,671 +273,560 @@ def deck_facts(c: Ctx) -> dict[str, Any]:
     wf = c["wf_cases"]
     step = wf["step"].astype(str)
     f["rows_national"] = int(wf.loc[step.str.endswith("all rows"), "rows_in"].sum())
-    f["rows_mi"] = int(wf.loc[step.str.endswith("MI worksite"), "rows_out"].sum())
-    f["rows_cert"] = int(wf.loc[step.str.endswith("certified"), "rows_out"].sum())
     p = c["panel"]
     f["n_counties"] = p["county_fips"].nunique()
     f["n_years"] = p["crop_year"].nunique()
     f["panel_rows"] = len(p)
     f["cy_min"], f["cy_max"] = int(p["crop_year"].min()), int(p["crop_year"].max())
-    # forecast for the year after the forecast origin, and H3 (same logic as report §4.4)
-    nm = names(c)
-    fc = f["fc"].merge(nm, on="county_fips")
+    cases = c["cases"]
+    f["cases_by_cy"] = cases.groupby("crop_year").size()
+    # the latest crop year in the data, and how far its cases run
+    cy = c["cy"].set_index("crop_year")
+    f["latest"] = int(cy.index.max())
+    f["latest_partial"] = bool(cy.loc[f["latest"], "truncated"])
+    rd = pd.Timestamp(cases.loc[cases["fiscal_year"] == f["latest"], "received_date"].max())
+    f["asof"] = f"{rd.day} {rd:%b %Y}"
+    # forecast for the year after the forecast origin (the counties with acres, as in report §4.4)
+    fc = f["fc"].merge(names(c), on="county_fips")
     models = ["hurdle_glm", "hurdle_gbm", "tweedie_glm", "delta_gbm"]
     fcc = fc.dropna(subset=models)
-    cases = c["cases"]
-    tt = (
-        cases.groupby(["crop_year", "fiscal_year"])["workers_certified"].sum().unstack(fill_value=0)
-    )
-    late = pd.Series(
-        {y: tt.loc[y, y + 1] / tt.loc[y].sum() for y in tt.index if y + 1 in tt.columns}
-    )
     f["fc_df"], f["fcc"] = fc, fcc
     f["fc_year"] = int(m.hurdle.forecast_origin or m.test_year) + 1
-    f["h3_obs"] = float(fcc["actual"].sum())
-    f["h3_hi"] = f["h3_obs"] / (1 - float(late.max()))
-    f["h3_late_max"] = float(late.max())
-    f["h3_fc"] = {mm: float(fcc[mm].sum()) for mm in ["persistence", *models]}
-    # floors
-    fl = c["floors"].set_index(["scenario", "skill_level"])["floor_usd"]
-    f["floor"] = fl
+    f["fc_obs"] = float(fcc["actual"].sum())
+    f["fc_tot"] = {mm: float(fcc[mm].sum()) for mm in ["persistence", *models]}
+    # labor intensity (H1), last origin, all years up to it
+    beta = c["beta"]
+    o = int(beta["origin"].max())
+    b = beta[(beta["origin"] == o) & (beta["fit"] == "all years <= origin")]
+    f["beta_origin"] = o
+    f["beta"] = b.assign(
+        g=b["feature"].str.replace("fsa_", "").str.replace("_acres", "")
+    ).set_index("g")["beta_per_1000_acres"]
     return f
+
+
+def people(config: Config) -> dict[str, Any]:
+    """configs/slides.yaml: course line, team names and task lists (strictly checked)."""
+    path = default_config_path().parent / "slides.yaml"
+    d = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    if set(d) != {"course", "team"}:
+        raise ValueError(f"{path}: expected keys course, team; got {sorted(d)}")
+    for t in d["team"]:
+        if set(t) != {"name", "role", "tasks"} or not t["tasks"]:
+            raise ValueError(f"{path}: each team entry needs name, role and tasks")
+    return d
 
 
 # ── slides ──────────────────────────────────────────────────────────────────────
 
+Maker = Callable[[Ctx, dict[str, Any], dict[str, Any]], Slide]
+
 
 def s_cover(c: Ctx, f: dict[str, Any], a: dict[str, Any]) -> Slide:
-    html = (
-        '<div class="head"><p class="eyebrow">CIS 635 · Knowledge discovery project</p>'
-        f"<h1>{escape(TITLE)}</h1></div>"
-        '<div class="rule"></div>'
-        '<p class="lead">How much guest-worker labor Michigan counties need, who relies on it '
-        "beyond what their crops explain, and what the new wage rules change.</p>"
-        '<div class="stats">'
-        + stat(n(f["n_cases"]), f"certified Michigan H-2A cases, FY{f['fy_min']}–FY{f['fy_max']}")
-        + stat(n(f["n_workers"]), "certified workers on those cases")
-        + stat(n(f["n_counties"]), f"counties × {f['n_years']} crop years in the panel")
-        + "</div>"
+    ppl = f["people"]
+    team = "".join(
+        f"<p>{escape(t['name'])}<span>{escape(t['role'])}</span></p>" for t in ppl["team"]
     )
-    notes = ("Opening. Every number in this deck is computed from the attached data by the "
-             "pipeline (src/h2a_exposure) and shown in notebooks 01–12; nothing is typed by hand. "
-             "Sources: data/interim/h2a/h2a_mi_cases_geo.parquet (cases, workers), "
-             "data/processed/panel.parquet (counties, crop years).")  # fmt: skip
+    html = (f"<h1>{escape(TITLE)}</h1>"
+            '<div class="rule"></div>'
+            f'<div class="team">{team}</div>'
+            f'<p class="course">{escape(ppl["course"])}</p>')  # fmt: skip
+    notes = ("Opening. We tell this project as the story of one Michigan fruit grower and the "
+             "two questions they face each season. Every number in this deck is computed from "
+             "the attached data by the pipeline (src/h2a_exposure) and shown in notebooks 01–12; "
+             "nothing is typed by hand. Names: configs/slides.yaml.")  # fmt: skip
     return Slide("cover", html, notes, [], cls="cover", footer=False)
 
 
-def s_question(c: Ctx, f: dict[str, Any], a: dict[str, Any]) -> Slide:
-    fl = f["floor"]
-    cards = [
-        (
-            "Forecast",
-            "How many certified H-2A workers will each county need next season, "
-            "given what it plants?",
-        ),
-        ("Reliance gap", "Which counties use more H-2A labor than their crops explain?"),
-        (
-            "Wage-rule exposure",
-            f"How does the wage bill change under (A) the old AEWR (${fl[('A', 'I')]:.2f}), "
-            f"(B) the 2026 OEWS Skill I/II rule, or (C) B with Michigan’s "
-            f"${fl[('C', 'I')]:.2f} minimum wage?",
-        ),
-    ]
-    hyp = [
-        "H1: fresh fruit and vegetable acres drive H-2A demand.",
-        "H2: a residual reliance gap remains after crops are accounted for.",
-        f"H3 (descriptive): crop year {f['fc_year']}, the first under the new rule, is above the forecast.",
-    ]
-    html = (head("The question", "Given what a Michigan county plants, what H-2A labor does it need?")
-            + '<div class="body" style="flex-direction:column;gap:40px"><div class="stats tall" style="gap:32px">'
-            + "".join(f'<div class="card"><h3>{escape(t)}</h3><p>{escape(d)}</p></div>' for t, d in cards)
-            + "</div>" + bullets(hyp, lg=True) + "</div>")  # fmt: skip
-    notes = ("The three questions and the hypotheses agreed at kickoff. The scenario floors are "
-             "the rates the pipeline read from the official documents and validated against the "
-             "wage offers in the cases (slide on rates). Source: reports/scenarios/scenario_rates.csv.")  # fmt: skip
-    return Slide("question", html, notes, ["reports/scenarios/scenario_rates.csv"])
+def bar_chart(cy: pd.DataFrame) -> str:
+    """Certified workers by crop year as HTML bars; the partial last year is a dashed outline."""
+    top = float(cy["workers_certified"].max())
+    done = cy[cy["truncated"] == 0]
+    label_years = {int(done["crop_year"].iloc[0]), int(done["crop_year"].iloc[-1])}
+    bars, years = [], []
+    for r in cy.itertuples():
+        y, w, part = int(r.crop_year), float(r.workers_certified), bool(r.truncated)
+        v = escape(n(w)) + ("<br>so far" if part else "") if (y in label_years or part) else ""
+        h = max(4, round(250 * w / top))
+        bars.append(f'<div class="bar"><span class="v">{v}</span>'
+                    f'<div class="b{" part" if part else ""}" style="height:{h}px"></div></div>')  # fmt: skip
+        years.append(f"<span>{y}</span>")
+    return ('<div class="chart"><p class="ttl">Certified H-2A workers by crop year '
+            "(dashed = still being filed)</p>"
+            f'<div class="bars">{"".join(bars)}</div><div class="years">{"".join(years)}</div></div>')  # fmt: skip
+
+
+def s_story(c: Ctx, f: dict[str, Any], a: dict[str, Any]) -> Slide:
+    y0, y1 = f["cy_first"], f["cy_last"]
+    p = c["panel"]
+    top = p[p["crop_year"] == y1].nlargest(1, "workers_certified").iloc[0]
+    cases = f["cases_by_cy"]
+    html = (
+        head("The problem", f"Michigan farms brought in {n(f['w_last'])} H-2A guest workers in "
+                            f"{y1}, {f['growth']:.1f} times as many as in {y0}")
+        + '<div class="body stack">'
+        + '<div class="body" style="gap:64px;align-items:center">'
+        + f'<p class="story" style="flex:1">Picture a fruit grower in {tc(top.county_key)} County, '
+          f"Michigan’s largest H-2A county in {y1}. Each year they ask the U.S. Department of Labor "
+          "to certify seasonal guest workers under the H-2A visa program. Two questions decide "
+          "their season: <b>how many workers will we need next year</b>, and <b>does our county "
+          "rely on H-2A more than its crops explain?</b></p>"
+        + f'<div style="flex:1.15">{bar_chart(c["cy"])}</div>'
+        + "</div>"
+        + '<div class="stats">'
+        + stat(n(f["w_last"]), f"guest workers certified for Michigan farm jobs starting in {y1}")
+        + stat(n(cases[y1]), f"employer applications certified for {y1}")
+        + stat(n(f["n_cases"]), f"applications certified in total, FY{f['fy_min']}–FY{f['fy_max']}")
+        + "</div></div>"
+    )  # fmt: skip
+    notes = (f"The story: one grower, two questions (forecast and reliance). {tc(top.county_key)} "
+             f"had {n(top.workers_certified)} certified workers in {y1}. A crop year is the year "
+             "the job starts; the last bar is dashed because applications for it are still being "
+             "filed. Sources: reports/harmonize/h2a_county_year_summary.csv, "
+             "data/interim/h2a/h2a_mi_cases_geo.parquet, data/processed/panel.parquet (notebook 04).")  # fmt: skip
+    return Slide("story", html, notes, [f"{SRC['dol']}, FY{f['fy_min']}–FY{f['fy_max']}"])
 
 
 def s_data(c: Ctx, f: dict[str, Any], a: dict[str, Any]) -> Slide:
     cfg = c.config
     fy = cfg.fsa.crop_years
-    geo = c["geo_m"].groupby("geo_method")["cases"].sum()
-    main_m = geo.idxmax()
-    main_share = geo.max() / geo.sum()
-    others = " or ".join(
-        str(k).replace("_", " ").replace("zip", "ZIP") for k in geo.drop(main_m).index
+    fsa_wf = c["fsa_wf"]
+    fsa_rows = int(
+        fsa_wf.loc[fsa_wf["step"].astype(str).str.endswith("Michigan rows"), "rows_out"].sum()
     )
+    inv = pd.read_csv(cfg.paths.reports / "discovery" / "nass_file_inventory.csv")
+    nass_rows = int(inv.loc[inv["file"] == "nass_census_county_mi.csv", "rows"].iloc[0])
     census = ", ".join(
         str(int(y)) for y in sorted(c["panel"]["nass_census_year"].dropna().unique())
     )
     rows = [
-        ["DOL OFLC H-2A disclosures", f"FY{f['fy_min']}–FY{f['fy_max']}", n(f["rows_national"]),
-         "national case rows; target and wage offers"],
-        ["USDA FSA crop acreage", f"{min(fy)}–{max(fy)}", "", "planted acres by crop group"],
-        ["USDA NASS Census of Agriculture", census, "", "county farm labor and sales"],
-        ["Federal Register / DOL rate notices", "", n(len(c["rates"])), "AEWR, OEWS and minimum-wage rates"],
-        ["Census county boundaries 2023", "", n(int(c["bnd"].iloc[0]["value"])), "Michigan counties, maps only"],
+        ["U.S. Department of Labor: H-2A disclosure data", f"FY{f['fy_min']}–FY{f['fy_max']}",
+         n(f["rows_national"]), "Certified workers per county and year: what we predict"],
+        ["USDA Farm Service Agency: crop acreage", f"{min(fy)}–{max(fy)}", n(fsa_rows),
+         "Acres planted in each county, by crop group"],
+        ["USDA Census of Agriculture", census, n(nass_rows),
+         "County farm labor, wages paid and crop sales"],
+        ["U.S. Census Bureau: county boundaries", "2023", n(int(c["bnd"].iloc[0]["value"])),
+         "Maps"],
     ]  # fmt: skip
-    funnel = (
-        '<div class="stats">'
-        + stat(n(f["rows_national"]), "national H-2A case rows")
-        + stat(n(f["rows_mi"]), "with a Michigan worksite")
-        + stat(n(f["rows_cert"]), "certified")
-        + stat(n(f["n_cases"]), "cases, one row each")
+    html = (
+        head("The data", f"{len(rows)} public data sources describe who hired, what was planted and each county’s farms")
+        + '<div class="body stack">'
+        + table(rows, ["Source", "Years", "Rows", "Use"], {2}, lg=True).replace('class="tbl lg"', 'class="tbl lg nw2"')
+        + '<p class="story">For our grower: the Labor Department records every certified H-2A '
+          "application, the Farm Service Agency records what each county planted, and the Census of "
+          "Agriculture describes each county’s farms.</p>"
         + "</div>"
-    )
-    html = (
-        head(
-            "Data", f"{len(rows)} official sources, filtered by code with a row count at every step"
-        )
-        + '<div class="body" style="flex-direction:column;gap:44px">'
-        + table(rows, ["Source", "Years", "Rows", "Used for"], {2})
-        + funnel
-        + f'<p class="small">Worksite county from the {str(main_m).replace("_", " ")} field for '
-        f"{pct(main_share)} of cases; {others} look-ups for the rest.</p></div>"
-    )
-    notes = ("The NASS Census years are the censuses mapped to the crop years. The funnel is "
-             "the case waterfall: filter on the worksite state, keep certified statuses, keep one "
-             "master row per case. Sources: reports/harmonize/h2a_mi_cases_waterfall.csv, "
-             "reports/harmonize/geo_method_counts.csv, reports/scenarios/rate_sources.csv, "
-             "reports/geo/boundaries_check.csv, configs/default.yaml (FSA crop years).")  # fmt: skip
-    return Slide("data", html, notes, ["reports/harmonize/h2a_mi_cases_waterfall.csv",
-                                       "reports/harmonize/geo_method_counts.csv"])  # fmt: skip
+    )  # fmt: skip
+    notes = ("Rows: H-2A = all national rows in the disclosure files before filtering to Michigan; "
+             "FSA = Michigan rows in the yearly acreage files; Census of Agriculture = Michigan "
+             "county rows pulled. Sources: reports/harmonize/h2a_mi_cases_waterfall.csv, "
+             "reports/features/fsa_county_year_waterfall.csv, reports/discovery/nass_file_inventory.csv, "
+             "reports/geo/boundaries_check.csv, configs/default.yaml.")  # fmt: skip
+    return Slide("data", html, notes, [SRC["dol"], SRC["fsa"], SRC["nass"], SRC["bnd"]])
 
 
-def s_join(c: Ctx, f: dict[str, Any], a: dict[str, Any]) -> Slide:
+def s_prep(c: Ctx, f: dict[str, Any], a: dict[str, Any]) -> Slide:
     j = c["join"]
-    rows = [[str(r.table), n(r.rows), n(r.both), n(r.spine_only), n(r.table_only_dropped)]
-            for r in j.itertuples()]  # fmt: skip
     dropped = int(j["table_only_dropped"].sum())
+    p = c["panel"]
+    y = f["cy_last"]
+    ex = p[p["crop_year"] == y].nlargest(2, "workers_certified").iloc[1]  # an example county
+    chips = [
+        "Keep jobs located in Michigan",
+        "Keep certified applications",
+        "One row per application",
+        "Find each job’s county from its address, ZIP or city",
+        "Date each job by the year it starts (crop year)",
+    ]
+    srcs = [
+        ("H-2A applications", "workers counted per county and year"),
+        ("Crop acreage", "acres per county and year"),
+        ("Census of Agriculture", "farm facts per county"),
+    ]
     html = (
-        head("Joining", f"Every table joins to one spine: {f['n_counties']} counties × "
-                        f"{f['n_years']} crop years = {n(f['panel_rows'])} rows")
-        + '<div class="body">'
-        + '<div class="col" style="flex:1.3">'
-        + table(rows, ["Table", "Rows", "Matched", "Spine only", "Dropped"], {1, 2, 3, 4}, lg=True)
+        head("Preparing the data", "Cleaning, then joining everything into one row per county per year")
+        + '<div class="body stack" style="gap:44px">'
+        + '<div class="chips">'
+        + "".join(f'<div class="chip"><b>{i}</b><span>{escape(t)}</span></div>' for i, t in enumerate(chips, 1))
+        + "</div>"
+        + '<div class="body" style="gap:56px;align-items:center">'
+        + '<div class="flow" style="flex:1.1"><div class="srcs">'
+        + "".join(f'<div class="src"><b>{escape(t)}</b>{escape(d)}</div>' for t, d in srcs)
+        + '</div><span class="arrow">→</span>'
+        + f'<div class="res"><p class="num">{n(f["panel_rows"])}</p>'
+          f'<p>rows: {f["n_counties"]} counties × {f["n_years"]} years ({f["cy_min"]}–{f["cy_max"]})</p>'
+          f"<p>{dropped} rows lost or duplicated</p></div>"
         + "</div>"
         + '<div class="col">'
-        + '<h3>Keys</h3>'
-        + bullets(["county_fips: 5-character string, ^26\\d{3}$; names never join",
-                   "crop_year: calendar year of the employment start date",
-                   "left joins on the spine: rows never change",
-                   "missing is NaN with a flag, never 0"])
-        + f'<p class="lead">{dropped} rows dropped across all joins.</p>'
-        + "</div></div>"
+        + bullets([
+            "Left join: the county-by-year list is the left table, so every county and year is "
+            "kept, even with no H-2A workers.",
+            f"Joined on two columns: the 5-digit county code (FIPS; {ex.county_fips} is "
+            f"{tc(ex.county_key)}) and the crop year.",
+            "County names are never used to join: spellings differ between agencies.",
+            "Missing data stays blank and is flagged; it is never filled in as zero.",
+        ])
+        + "</div></div></div>"
     )  # fmt: skip
-    notes = ("The join diagnostics table is written by panel.spine: for each table, rows that "
-             "matched the spine, spine rows the table does not cover (left as NaN plus a flag) and "
-             "table rows outside the spine. Source: reports/panel/join_diagnostics.csv, "
-             "reports/panel/panel_waterfall.csv.")  # fmt: skip
-    return Slide("joining", html, notes, ["reports/panel/join_diagnostics.csv"])
-
-
-def s_trend(c: Ctx, f: dict[str, Any], a: dict[str, Any]) -> Slide:
-    w, h = fit(a["fig1_trend.png"]["size"], INNER_W, 430)
-    html = (
-        head("Growth", f"Certified workers grew ×{f['growth']:.1f} from {f['cy_first']} to {f['cy_last']}")
-        + '<div class="body" style="flex-direction:column;gap:24px">'
-        + img(a, "fig1_trend.png", "Certified H-2A workers in Michigan by crop year", w, h)
-        + '<div class="stats">'
-        + stat(n(f["w_first"]), f"workers, crop year {f['cy_first']}")
-        + stat(n(f["w_last"]), f"workers, crop year {f['cy_last']}")
-        + "</div></div>"
-    )  # fmt: skip
-    notes = ("Crop years are complete only when the next fiscal year is loaded; the last complete "
-             f"crop year is {f['cy_last']}. Source: reports/harmonize/h2a_county_year_summary.csv "
-             "(notebook 04), figure fig1_trend.png.")  # fmt: skip
-    return Slide("growth", html, notes, ["reports/harmonize/h2a_county_year_summary.csv"])
+    notes = ("Each source is reduced to one row per county and year, then left-joined onto the "
+             "full list of counties and years, so the row count never changes. Every filter and join "
+             "writes a row-count table. Sources: reports/panel/join_diagnostics.csv, "
+             "reports/panel/panel_waterfall.csv, reports/harmonize/h2a_mi_cases_waterfall.csv.")  # fmt: skip
+    return Slide("prep", html, notes, [SRC["dol"], SRC["fsa"], SRC["nass"]])
 
 
 def s_where(c: Ctx, f: dict[str, Any], a: dict[str, Any]) -> Slide:
-    y = f["base_year"]
+    y = f["latest"]
     p = c["panel"]
     py = p[p["crop_year"] == y]
-    tot = py["workers_certified"].sum()
-    top = py.nlargest(6, "workers_certified")
+    tot = float(py["workers_certified"].sum())
     users = int((py["workers_certified"] > 0).sum())
-    w, h = fit(a["fig3_map_workers.png"]["size"], 760, 792 - 150)
-    rows = [[tc(r.county_key), n(r.workers_certified), pct(r.workers_certified / tot)]
-            for r in top.itertuples()]  # fmt: skip
+    top = py.nlargest(6, "workers_certified")
+    share = float(top["workers_certified"].sum()) / tot
+    so_far = f" so far (applications received to {f['asof']})" if f["latest_partial"] else ""
+    w, h = fit(a["fig11_map_workers_latest.png"]["size"], 760, INNER_H - 150)
+    rows = [[tc(r.county_key), n(r.workers_certified)] for r in top.itertuples()]
     html = (
-        head("Where", f"{users} of {len(py)} counties used H-2A in crop year {y}; "
-                      f"six hold {pct(top['workers_certified'].sum() / tot, 0)} of the workers")
-        + '<div class="body">'
-        + img(a, "fig3_map_workers.png", f"Map of certified H-2A workers by county, crop year {y}", w, h)
-        + '<div class="col">'
-        + table(rows, ["County", "Workers", "Share of state"], {1, 2})
-        + f'<p class="small">{len(py) - users} counties had no certified H-2A workers in {y} '
-          "(gray on the map).</p>"
+        head(f"Where the workers are · crop year {y}",
+             f"{n(tot)} H-2A workers across Michigan, and {pct(share, 0)} of them in six counties")
+        + '<div class="trio">'
+        + '<div class="side">'
+        + stat(n(tot), f"certified H-2A workers in Michigan, crop year {y}{so_far}", big=True)
+        + f'<p class="lead">{users} of {len(py)} counties use H-2A workers.</p></div>'
+        + img(a, "fig11_map_workers_latest.png", f"Map of certified H-2A workers by county, crop year {y}", w, h)
+        + '<div class="side">'
+        + stat(pct(share, 0), "of the workers are in six counties", big=True)
+        + table(rows, ["County", "Workers"], {1})
         + "</div></div>"
     )  # fmt: skip
-    notes = (f"Workers per county in crop year {y}, primary worksite. Source: "
-             "data/processed/panel.parquet (workers_certified), figure fig3_map_workers.png "
-             "(notebook 12).")  # fmt: skip
-    return Slide("where", html, notes, ["data/processed/panel.parquet"])
+    notes = (f"Crop year {y} is the latest year in the data; it is still being filed, so these are "
+             f"the applications received to {f['asof']}. Our grower’s county, {tc(top.iloc[0].county_key)}, "
+             "leads. Sources: data/processed/panel.parquet (workers_certified), "
+             "data/interim/h2a/h2a_mi_cases_geo.parquet (received dates), figure fig11_map_workers_latest.png.")  # fmt: skip
+    return Slide("where", html, notes, [f"{SRC['dol']}, FY{y}", SRC["bnd"]])
 
 
-def s_methods(c: Ctx, f: dict[str, Any], a: dict[str, Any]) -> Slide:
-    m = c.config.models
-    cards = [
-        (
-            "1 · Select and clean",
-            "Michigan worksites, certified, one row per case; worksite "
-            "county from ZIP, city or address.",
-        ),
-        (
-            "2 · Integrate",
-            "Cases, FSA acres, NASS Census and addenda joined on county × crop year.",
-        ),
-        (
-            "3 · Model",
-            f"Persistence, 3-year mean, NNLS on acres, hurdle GLM/GBM, Tweedie, Δ-GBM. "
-            f"Train ≤ {m.train_end}, validate {m.val_year}, test {m.test_year}.",
-        ),
-        (
-            "4 · Explain",
-            "Reliance gap from crop-only models; archetypes by k-means; wage bills "
-            "under rates A, B and C.",
-        ),
-    ]
-    html = (head("Method", "The KDD process, run end to end by one command")
-            + '<div class="body" style="flex-direction:column;gap:40px"><div class="stats tall" style="gap:24px">'
-            + "".join(f'<div class="card"><h3>{escape(t)}</h3><p>{escape(d)}</p></div>' for t, d in cards)
-            + "</div>"
-            + bullets(["Time-based splits only, and every model is scored against last year’s count "
-                       "(persistence).",
-                       "Every filter, dedupe and join writes a row-count waterfall.",
-                       "uv run python -m h2a_exposure.run_all rebuilds every output from the raw files."],
-                      lg=True)
-            + "</div>")  # fmt: skip
-    notes = ("Split years come from configs/default.yaml (models.train_end, val_year, test_year). "
-             "Details are in report section 2 and notebooks 05–12.")  # fmt: skip
-    return Slide("method", html, notes, ["configs/default.yaml"])
-
-
-def s_forecast(c: Ctx, f: dict[str, Any], a: dict[str, Any]) -> Slide:
-    m = c.config.models
-    t, v = f["test"], f["val"]
-    bt = c["backtest"]
-    bt = bt[bt["rows"] == "common"]
-    mean3 = bt[bt["model"] == "mean3"].set_index("crop_year")["mae"]
-    best = f["best_test"]
-    beaten = bool((t.drop("persistence") < t["persistence"]).any())
-    w, h = fit(a["fig9_model_mae.png"]["size"], 1000, 792 - 150)
-    rows = [
-        ["persistence", n(v["persistence"], 1), n(t["persistence"], 1)],
-        ["3-year mean", n(mean3[m.val_year], 1), n(mean3[m.test_year], 1)],
-        [best, n(v[best], 1), n(t[best], 1)],
-    ]
-    title = (
-        "Last year’s count is still the best county forecast"
-        if not beaten
-        else "A model beats last year’s count on the test year"
-    )
+def s_hypotheses(c: Ctx, f: dict[str, Any], a: dict[str, Any]) -> Slide:
     html = (
-        head("Forecast", title)
-        + '<div class="body">'
-        + img(a, "fig9_model_mae.png", "Mean absolute error by model, validation and test years", w, h)
-        + '<div class="col">'
-        + table(rows, ["Model", f"MAE {m.val_year}", f"MAE {m.test_year}"], {1, 2}, {0})
-        + f'<p class="small">Mean absolute error in workers per county. The best model on the '
-          f"test year, {best}, is {n(t[best] - t['persistence'], 1)} workers per county "
-          f"{'worse' if t[best] > t['persistence'] else 'better'} than persistence.</p>"
-        + "</div></div>"
-    )  # fmt: skip
-    notes = ("Validation and test years are scored with the same counties for every model. "
-             "Sources: reports/models/backtest.csv and reports/models/hurdle_backtest.csv "
-             "(notebooks 08 and 10), figure fig9_model_mae.png.")  # fmt: skip
-    return Slide("forecast", html, notes, ["reports/models/backtest.csv",
-                                           "reports/models/hurdle_backtest.csv"])  # fmt: skip
-
-
-def s_classifier(c: Ctx, f: dict[str, Any], a: dict[str, Any]) -> Slide:
-    m = c.config.models
-    clf = c["clf"]
-    ct = clf[clf["crop_year"] == m.test_year].set_index("classifier")
-    imp = c["imp"].head(6)
-    label = {"lag1": "workers last year", "lag2": "workers two years ago",
-             "mean3_lag": "3-year mean of workers", "fsa_fruit_veg_share": "fruit & veg share of acres"}  # fmt: skip
-    rows = [[label.get(r.feature, r.feature.replace("nass_", "NASS ").replace("_", " ")),
-             n(r.mae_increase_mean, 1)] for r in imp.itertuples()]  # fmt: skip
-    html = (
-        head("What the models learn", "Whether a county uses H-2A is predictable; how many is mostly last year")
-        + '<div class="body">'
-        + '<div class="col"><h3>Will the county use H-2A? (test ' + str(m.test_year) + ")</h3>"
-        + '<div class="stats">'
-        + stat(f"{ct.loc['hurdle_gbm', 'roc_auc']:.3f}", "ROC AUC, hurdle GBM")
-        + stat(f"{ct.loc['lag1_any', 'roc_auc']:.3f}", "ROC AUC, ‘used it last year’")
+        head("Hypotheses and assumptions", "What we expected before looking at the results")
+        + '<div class="body stack">'
+        + '<div class="cards">'
+        + card("Fresh fruit and vegetable acres drive a county’s H-2A demand",
+               "Crops picked by hand need many workers; field crops and hay need almost none. "
+               "Test: workers per 1,000 acres of each crop group.", tag="Hypothesis 1")
+        + card("Some counties use more H-2A workers than their crops explain",
+               "This extra use is the reliance gap. Test: compare each county’s workers with what "
+               "its crops predict, year after year.", tag="Hypothesis 2")
         + "</div>"
-        + f'<p class="small">{pct(ct.loc["hurdle_gbm", "share_positive"], 0)} of counties used '
-          f"H-2A in {m.test_year}. F1 is {ct.loc['hurdle_gbm', 'f1']:.3f} for the model and "
-          f"{ct.loc['lag1_any', 'f1']:.3f} for the rule.</p></div>"
-        + '<div class="col"><h3>Features that matter (permutation importance)</h3>'
-        + table(rows, ["Feature", "MAE increase"], {1}, {0})
+        + '<div class="col" style="gap:16px"><h3>Assumptions</h3>'
+        + bullets([
+            "A job belongs to the year it starts (the crop year), not the government’s fiscal year.",
+            "Last season’s workers are a strong guide to next season.",
+            "What a county plants is known before the season, so it can be used to forecast.",
+        ], lg=True)
         + "</div></div>"
     )  # fmt: skip
-    notes = ("Permutation importance: the increase in test-year MAE when a feature is shuffled "
-             "(hurdle GBM). Sources: reports/models/hurdle_classifier.csv, "
-             "reports/models/hurdle_importance.csv (notebook 10).")  # fmt: skip
-    return Slide("learn", html, notes, ["reports/models/hurdle_classifier.csv",
-                                        "reports/models/hurdle_importance.csv"])  # fmt: skip
+    notes = ("Two hypotheses, checked with exploratory analysis on the next two slides. The third "
+             "project hypothesis (the first year under the new wage rule) and the wage-rule "
+             "scenarios are in the written report, reports/final/report.md.")  # fmt: skip
+    return Slide("hypotheses", html, notes, [])
 
 
 def s_h1(c: Ctx, f: dict[str, Any], a: dict[str, Any]) -> Slide:
-    beta = c["beta"]
-    last_o = int(beta["origin"].max())
-    b = beta[(beta["origin"] == last_o) & (beta["fit"] == "all years <= origin")]
-    b = b.assign(g=b["feature"].str.replace("fsa_", "").str.replace("_acres", "")).set_index("g")
-    bz = b["beta_per_1000_acres"]
-    zero = [k.replace("_", " ") for k in bz.index if bz[k] == 0]
-    w, h = fit(a["fig8_intensity.png"]["size"], 1060, 792 - 150)
-    fr, vg = bz.get("fresh_fruit", np.nan), bz.get("fresh_veg", np.nan)
+    bz = f["beta"]
+    fr, vg = float(bz["fresh_fruit"]), float(bz["fresh_veg"])
+    zero = [GROUP[k].lower() for k in bz.index if bz[k] == 0]
     supported = fr == bz.max() and vg >= bz.drop("fresh_fruit").max()
+    w, h = fit(a["fig8_intensity.png"]["size"], 1120, INNER_H - 150)
     html = (
-        head("H1 · Crops", "Fresh fruit and vegetables carry the labor; field crops carry none")
+        head("EDA · Hypothesis 1", "H-2A labor is higher in fresh fruit and vegetable production")
         + '<div class="body">'
-        + img(a, "fig8_intensity.png", "Certified workers per 1,000 planted acres by crop group", w, h)
+        + img(a, "fig8_intensity.png", "Certified H-2A workers per 1,000 planted acres, by crop group", w, h)
         + '<div class="col">'
-        + stat(n(fr, 0), "workers per 1,000 acres of fresh fruit")
-        + stat(n(vg, 0), "workers per 1,000 acres of fresh vegetables")
-        + f'<p class="small">{" and ".join(zero).capitalize()}: 0. '
-          f"H1 is {'supported' if supported else 'not supported'}.</p>"
+        + stat(n(fr), "H-2A workers per 1,000 acres of fresh fruit")
+        + stat(n(vg), "per 1,000 acres of fresh vegetables")
+        + f'<p class="small">0 workers per 1,000 acres for {", and for ".join(zero)}.</p>'
+        + f'<p class="verdict">{"Hypothesis 1 supported" if supported else "Hypothesis 1 not supported"}</p>'
         + "</div></div>"
     )  # fmt: skip
-    notes = (f"Non-negative least squares of county workers on crop-group acres, crop years up to "
-             f"{last_o}. Source: reports/models/nnls_beta.csv (notebook 08), figure fig8_intensity.png.")  # fmt: skip
-    return Slide("h1", html, notes, ["reports/models/nnls_beta.csv"])
+    notes = ("How it was measured: a regression of each county’s workers on its acres in each crop "
+             "group, with no negative values allowed (non-negative least squares), over crop years "
+             f"up to {f['beta_origin']}. Source: reports/models/nnls_beta.csv (notebook 08), "
+             "figure fig8_intensity.png.")  # fmt: skip
+    return Slide("h1", html, notes, [SRC["fsa"], SRC["dol"]])
 
 
-def s_acres(c: Ctx, f: dict[str, Any], a: dict[str, Any]) -> Slide:
-    t = f["test"]
-    bt = c["backtest"]
-    bt = bt[(bt["rows"] == "common") & (bt["crop_year"] == c.config.models.test_year)].set_index(
-        "model"
-    )["mae"]
-    w, h = fit(a["fig2_acres_vs_workers.png"]["size"], 1000, 792 - 150)
-    html = (
-        head("H1 · But acres alone", "Acres alone forecast next season poorly")
-        + '<div class="body">'
-        + img(a, "fig2_acres_vs_workers.png", "County fruit and vegetable acres against certified workers", w, h)
-        + '<div class="col">'
-        + stat(n(bt["nnls"], 1), f"MAE of the acres-only model, {c.config.models.test_year}")
-        + stat(n(t["persistence"], 1), "MAE of persistence, same counties")
-        + '<p class="small">Counties with similar acres use very different numbers of workers: '
-          "that spread is the reliance gap.</p>"
-        + "</div></div>"
-    )  # fmt: skip
-    notes = ("Each point is a county; the scatter shows intensity varies widely at the same acreage. "
-             "Sources: reports/models/backtest.csv (notebook 08), figure fig2_acres_vs_workers.png.")  # fmt: skip
-    return Slide("acres", html, notes, ["reports/models/backtest.csv"])
+GROUP = {
+    "fresh_fruit": "Fresh fruit",
+    "processed_fruit": "Fruit for processing",
+    "fresh_veg": "Fresh vegetables",
+    "processed_veg": "Vegetables for processing",
+    "nursery_hort": "Nursery and greenhouse",
+    "field_crop": "Field crops",
+    "forage_pasture": "Hay and pasture",
+}
 
 
 def s_h2(c: Ctx, f: dict[str, Any], a: dict[str, Any]) -> Slide:
     gp = c["gap"]
-    w_ = gp.pivot(index="county_key", columns="model", values="mean_residual")
-    rho = float(w_.corr(method="spearman").iloc[0, 1])
     g = gp[gp["model"] == "nnls_loyo"].set_index("county_key")
     both = f["gap_both"]
     rows = [[tc(k), n(g.loc[k, "workers_total"]), n(g.loc[k, "predicted_total"]),
              f"{int(g.loc[k, 'years_positive'])} of {int(g.loc[k, 'years'])}"]
             for k in sorted(both, key=lambda k: -g.loc[k, "mean_residual"])]  # fmt: skip
-    w, h = fit(a["fig4_map_gap.png"]["size"], 700, 792 - 150)
+    outlined = int(g["persistent_gap"].fillna(False).astype(bool).sum())
+    w, h = fit(a["fig4_map_gap.png"]["size"], 760, INNER_H - 150)
     html = (
-        head("H2 · Reliance gap", f"{len(both)} counties use more H-2A labor than their crops "
-                                  "explain, under both models")
+        head("EDA · Hypothesis 2", f"{len(both)} counties use more H-2A workers than their crops explain")
         + '<div class="body">'
-        + img(a, "fig4_map_gap.png", "Map of the reliance gap by county", w, h)
+        + img(a, "fig4_map_gap.png", "Map of H-2A workers above or below what each county's crops predict", w, h)
         + '<div class="col">'
-        + table(rows, ["County", "Workers", "Crop-implied", "Years above"], {1, 2, 3})
-        + f'<p class="small">Crop-implied workers from the linear model (leave one year out), '
-          f"summed over the years. The two models rank counties alike (Spearman {rho:.2f}).</p>"
+        + table(rows, ["County", "Workers, all years", "Predicted from crops", "Years above"], {1, 2, 3})
+        + f'<p class="small">Red counties use more H-2A workers than their crops predict. The '
+          f"{outlined} outlined are above in most years under one model; these {len(both)} are above "
+          "under both models we tried.</p>"
+        + '<p class="verdict">Hypothesis 2 supported</p>'
         + "</div></div>"
     )  # fmt: skip
     notes = ("A county is flagged when its actual workers exceed the crop-only prediction in most "
-             "years (sign test), under both the NNLS leave-one-year-out and the GBM "
-             "leave-one-county-out model. Source: reports/models/reliance_gap.csv (notebook 11), "
-             "figure fig4_map_gap.png.")  # fmt: skip
-    return Slide("h2", html, notes, ["reports/models/reliance_gap.csv"])
+             "years (a sign test), under both a linear crop model (each year left out in turn) and "
+             "a decision-tree crop model (each county left out in turn). Source: "
+             "reports/models/reliance_gap.csv (notebook 11), figure fig4_map_gap.png.")  # fmt: skip
+    return Slide("h2", html, notes, [SRC["dol"], SRC["fsa"]])
 
 
-def s_county_fc(c: Ctx, f: dict[str, Any], a: dict[str, Any]) -> Slide:
-    fc = f["fc_df"]
-    y = f["fc_year"]
-    top = fc.nlargest(10, "persistence")
-    rows = [[tc(r.county_key), n(r.persistence), n(r.hurdle_gbm), n(r.delta_gbm),
-             n(r.actual) if pd.notna(r.actual) else "—"] for r in top.itertuples()]  # fmt: skip
+def s_task(c: Ctx, f: dict[str, Any], a: dict[str, Any]) -> Slide:
+    k = int(c["k_sel"].loc[c["k_sel"]["chosen"].astype(bool), "k"].iloc[0])
     html = (
-        head("Deliverable · County forecast", f"Forecast for crop year {y}: the ten largest counties")
-        + '<div class="body">'
-        + '<div class="col" style="flex:1.6">'
-        + table(rows, ["County", "Persistence", "Hurdle GBM", "Δ-GBM", f"Filed so far ({y})"],
-                {1, 2, 3, 4})
+        head("Predictive modeling", "Turning the grower’s questions into prediction tasks")
+        + '<div class="body" style="gap:56px">'
+        + '<div class="col" style="flex:0.85"><h3>What would help to know in advance</h3>'
+        + bullets([
+            "How many workers each county had last season",
+            "What each county is planting this season, by crop group",
+            "Each county’s farm labor and wages paid (Census of Agriculture)",
+            "Whether the county used H-2A at all last year",
+        ], lg=True)
         + "</div>"
-        + '<div class="col">'
-        + stat(n(f["h3_fc"]["persistence"]), f"workers forecast for {y}, persistence (counties with acres)")
-        + f'<p class="small">Crop year {y} is not complete: its cases filed in FY{y + 1} are not yet '
-          "in the data, so the last column is a lower bound.</p>"
+        + '<div class="col" style="flex:1.15;gap:24px">'
+        + card("How many certified H-2A workers will each county need next season?", tag="Regression")
+        + card("Will a county use any H-2A workers next season?", tag="Classification")
+        + card(f"Which counties farm alike? ({k} county types found)", tag="Clustering")
         + "</div></div>"
+        + '<p class="story">Our grower’s first question (how many?) is a regression; whether their '
+          "county uses H-2A at all is a classification.</p>"
     )  # fmt: skip
-    notes = (f"Forecasts from origin {c.config.models.hurdle.forecast_origin}. The full table for "
-             "all counties is in data/processed/predictions_hurdle.parquet and report section 4.4.")  # fmt: skip
-    return Slide("county-forecast", html, notes, ["data/processed/predictions_hurdle.parquet"])
+    notes = ("Regression is the main task (the forecast); classification is the first step of the "
+             "two-step models; clustering groups counties into types, described in the written "
+             "report. Sources: reports/cluster/k_selection.csv (notebook 12).")  # fmt: skip
+    return Slide("task", html, notes, [])
 
 
-def s_h3(c: Ctx, f: dict[str, Any], a: dict[str, Any]) -> Slide:
-    y = f["fc_year"]
-    obs, hi, p = f["h3_obs"], f["h3_hi"], f["h3_fc"]["persistence"]
-    above = obs > p
-    over = [k.replace("_", " ") for k, v in f["h3_fc"].items() if v >= obs]
-    rows = [[k.replace("_", " "), n(v), f"{obs / v:.3f}"] for k, v in f["h3_fc"].items()]
+def s_setup(c: Ctx, f: dict[str, Any], a: dict[str, Any]) -> Slide:
+    m = c.config.models
+    cells = []
+    for y in range(f["cy_min"], f["fc_year"] + 1):
+        role, cls = (("train", "train") if y <= m.train_end else ("tune", "tune") if y == m.val_year
+                     else ("test", "test") if y == m.test_year else ("forecast", "fc"))  # fmt: skip
+        cells.append(f'<div class="y {cls}"><b>{y}</b><span>{role}</span></div>')
     html = (
-        head(f"H3 · Crop year {y}", f"The partial count for {y} is already above the persistence forecast"
-             if above else f"The partial count for {y} is not above the persistence forecast")
-        + '<div class="body">'
-        + '<div class="col"><div class="stats">'
-        + stat(n(obs), f"workers already certified for {y}")
-        + stat(signed_pct(obs / p - 1), "versus the persistence forecast")
+        head("Experiment", "Train on the past, then test on years the models never saw")
+        + '<div class="body stack" style="gap:40px">'
+        + f'<div class="timeline">{"".join(cells)}</div>'
+        + '<div class="body" style="gap:64px">'
+        + '<div class="col"><h3>Models</h3>'
+        + bullets([
+            "Benchmarks: same as last year; average of the last 3 years",
+            "Acres only: workers per acre of each crop group",
+            "Regression and decision-tree models, in one step or two "
+            "(first “will the county use H-2A?”, then “how many?”)",
+        ])
         + "</div>"
-        + f'<p class="small">If the cases still to come add as much as the largest late share seen '
-          f"so far ({pct(f['h3_late_max'])}), the year would reach about {n(hi)}. "
-          + (f"Only {', '.join(over)} forecast more. " if over else "")
-          + "Descriptive only: one year, under a new wage rule, with early-season acres.</p></div>"
-        + '<div class="col">'
-        + table(rows, ["Forecast", "State total", "Observed ÷ forecast"], {1, 2})
+        + '<div class="col"><h3>How we score them</h3>'
+        + bullets([
+            "Average miss: how many workers per county the forecast is off by (mean absolute error)",
+            "A model is only useful if it beats “same as last year”",
+            "For “will the county use H-2A?”: how well it ranks users above non-users "
+            "(ROC AUC; 1.0 is perfect)",
+        ])
         + "</div></div>"
+        + '<p class="story">For our grower, a forecast earns trust only if it would have worked in a '
+          "year it never saw.</p></div>"
     )  # fmt: skip
-    notes = ("Counties with FSA acres, so all models are comparable. The late share is the share of "
-             "a crop year's workers filed in the next fiscal year, computed from the cases. "
-             "Sources: data/processed/predictions_hurdle.parquet, "
-             "data/interim/h2a/h2a_mi_cases_geo.parquet (report section 4.4).")  # fmt: skip
-    return Slide("h3", html, notes, ["data/processed/predictions_hurdle.parquet"])
+    notes = (f"Split by time only, never at random: train up to {m.train_end}, tune on {m.val_year}, "
+             f"test on {m.test_year}; the {f['fc_year']} forecast is made from {m.hurdle.forecast_origin}. "
+             "Split years come from configs/default.yaml (models.train_end, val_year, test_year).")  # fmt: skip
+    return Slide("setup", html, notes, [])
 
 
-def s_rates(c: Ctx, f: dict[str, Any], a: dict[str, Any]) -> Slide:
-    ach = c["aewr_chk"]
-    och = c["oews_chk"]
-    at = ach[ach["tested"].astype(bool)]
-    ot = och[och["tested"].astype(bool)]
-    a_ok = int(at["match"].astype(bool).sum())
-    o_ok = int(ot["match"].astype(bool).sum())
-    fl = c["floors"]
-    rows = [[r.scenario, r.skill_level, f"${r.floor_usd:.2f}", str(r.description).split(" (")[0]]
-            for r in fl.itertuples()]  # fmt: skip
-    html = (
-        head("Wage rates", "Every rate was read from the official notice and checked against the offers")
-        + '<div class="body">'
-        + '<div class="col" style="flex:0.8"><div class="stats" style="flex-direction:column;gap:32px">'
-        + stat(f"{a_ok} of {len(at)}", "AEWR periods where the most common wage offer equals the rate")
-        + stat(f"{o_ok} of {len(ot)}", "OEWS Skill I/II rates that match the most common offer")
-        + "</div></div>"
-        + '<div class="col" style="flex:1.2">'
-        + table(rows, ["Scenario", "Skill", "Floor", "Definition"], {2})
-        + "</div></div>"
-    )  # fmt: skip
-    notes = ("Rates were extracted by code from the Federal Register and DOL documents, with their "
-             "SHA-256, then validated against the wage offers in the cases of the same period. "
-             "Sources: reports/scenarios/rate_sources.csv, aewr_vs_wage_offers.csv, "
-             "oews_vs_wage_offers.csv, scenario_rates.csv (notebook 09).")  # fmt: skip
-    return Slide("rates", html, notes, ["reports/scenarios/aewr_vs_wage_offers.csv",
-                                        "reports/scenarios/oews_vs_wage_offers.csv"])  # fmt: skip
-
-
-def s_bills(c: Ctx, f: dict[str, Any], a: dict[str, Any]) -> Slide:
-    e = c["exposure"]
-    tot = e[["bill_offered", "bill_A", "bill_B", "bill_C"]].sum()
-    y = f["base_year"]
-    w, h = fit(a["fig10_wage_bills.png"]["size"], 1120, 792 - 150)
-    html = (
-        head("Exposure", f"The new floors cut the {y} wage bill at the floor by "
-                         f"{money_m(tot['bill_A'] - tot['bill_C'])}–{money_m(tot['bill_A'] - tot['bill_B'])}")
-        + '<div class="body">'
-        + img(a, "fig10_wage_bills.png", f"Michigan H-2A wage bill under each scenario, crop year {y} hours", w, h)
-        + '<div class="col">'
-        + stat(signed_pct(tot["bill_B"] / tot["bill_A"] - 1), "B vs A: OEWS Skill I/II rule")
-        + stat(signed_pct(tot["bill_C"] / tot["bill_A"] - 1), "C vs A: with the Michigan minimum wage")
-        + f'<p class="small">Hours of crop year {y} cases, each at its floor.</p>'
-        + "</div></div>"
-    )  # fmt: skip
-    notes = ("Bill = certified hours by skill level × the scenario floor. ‘As offered’ uses the wage "
-             "offered in each case. Source: reports/scenarios/exposure.csv (notebook 09), figure "
-             "fig10_wage_bills.png.")  # fmt: skip
-    return Slide("bills", html, notes, ["reports/scenarios/exposure.csv"])
-
-
-def s_exposure_map(c: Ctx, f: dict[str, Any], a: dict[str, Any]) -> Slide:
-    e = c["exposure"].merge(names(c), on="county_fips")
-    top = e.sort_values("change_C_vs_A").head(6)
-    rows = [[tc(r.county_key), n(r.workers_certified), money_m_signed(r.change_C_vs_A),
-             signed_pct(r.change_C_vs_A_pct / 100)] for r in top.itertuples()]  # fmt: skip
-    w, h = fit(a["fig5_map_exposure.png"]["size"], 680, 792 - 150)
-    html = (
-        head("Deliverable · Exposure ranking", "The largest dollar changes follow the largest users")
-        + '<div class="body">'
-        + img(a, "fig5_map_exposure.png", "Map of the change in wage bill, scenario C vs A", w, h)
-        + '<div class="col">'
-        + table(rows, ["County", "Workers", "C vs A", "Change"], {1, 2, 3})
-        + '<p class="small">The percent change depends on the Skill I share of hours: with a single '
-          "AEWR in A, more Skill I hours means a larger cut.</p>"
-        + "</div></div>"
-    )  # fmt: skip
-    notes = (f"Change from scenario A to C, crop year {f['base_year']} hours. Source: "
-             "reports/scenarios/exposure.csv (notebook 09), figure fig5_map_exposure.png.")  # fmt: skip
-    return Slide("exposure-map", html, notes, ["reports/scenarios/exposure.csv"])
-
-
-def s_arch_map(c: Ctx, f: dict[str, Any], a: dict[str, Any]) -> Slide:
-    sel = c["k_sel"]
-    ch = sel[sel["chosen"].astype(bool)].iloc[0]
-    w, h = fit(a["fig6_map_archetypes.png"]["size"], 860, 792 - 150)
-    prof = c["arch_prof"]
-    items = [f"{int(r.archetype)} · {r.name} ({int(r.counties)})" for r in prof.itertuples()]
-    html = (
-        head("Deliverable · Archetypes", f"{int(ch['k'])} kinds of farming county")
-        + '<div class="body">'
-        + img(a, "fig6_map_archetypes.png", "Small-multiple maps of the county archetypes", w, h)
-        + '<div class="col">'
-        + bullets(items)
-        + f'<p class="small">k-means on crop shares, acres, workers and the gap; k chosen by '
-          f"silhouette ({ch['silhouette_kmeans']:.3f}); Ward agrees (ARI {ch['ari_kmeans_vs_ward']:.2f}).</p>"
-        + "</div></div>"
-    )  # fmt: skip
-    notes = ("Archetype names are generated from the cluster centroids (features above or below "
-             "the state mean). Sources: reports/cluster/k_selection.csv, archetype_profile.csv "
-             "(notebook 12), figure fig6_map_archetypes.png.")  # fmt: skip
-    return Slide("archetypes", html, notes, ["reports/cluster/k_selection.csv",
-                                             "reports/cluster/archetype_profile.csv"])  # fmt: skip
-
-
-def s_arch_profile(c: Ctx, f: dict[str, Any], a: dict[str, Any]) -> Slide:
-    p = c["arch_prof"]
-    rows = [[str(int(r.archetype)), ", ".join(str(r.largest_counties).split(", ")[:3]),
-             n(r.counties), pct(r.share_of_state_h2a), n(r.workers_per_1000_fruit_veg_acres),
-             n(r.persistent_gap_counties),
-             signed_pct(r.bill_change_C_vs_A_pct / 100) if pd.notna(r.bill_change_C_vs_A_pct) else "—"]
-            for r in p.itertuples()]  # fmt: skip
-    top = p.loc[p["share_of_state_h2a"].idxmax()]
-    two = p.nlargest(2, "share_of_state_h2a")
-    hi = p.loc[p["workers_per_1000_fruit_veg_acres"].idxmax()]
-    html = (
-        head("Archetypes · Profile", f"Archetypes {int(two.iloc[0].archetype)} and {int(two.iloc[1].archetype)} "
-                                    f"hold {pct(two['share_of_state_h2a'].sum(), 0)} of Michigan’s H-2A workers")
-        + '<div class="body" style="flex-direction:column;gap:36px">'
-        + table(rows, ["#", "Largest counties", "Counties", "Share of MI H-2A",
-                       "Workers per 1,000 F&V acres", "Gap counties", "C vs A"], {2, 3, 4, 5, 6})
-        + bullets([f"Archetype {int(top.archetype)} ({top['name']}) holds {pct(top.share_of_state_h2a)} of "
-                   "the state’s H-2A workers.",
-                   f"Archetype {int(hi.archetype)} has few fruit and vegetable acres but the most workers "
-                   f"per acre of them ({n(hi.workers_per_1000_fruit_veg_acres)} per 1,000)."], lg=True)
-        + "</div>"
-    )  # fmt: skip
-    notes = ("Workers and shares are averages over the archetype window (complete crop years "
-             "test_year−2 to test_year). Exposure is profiled, not clustered. Source: "
-             "reports/cluster/archetype_profile.csv (notebook 12).")  # fmt: skip
-    return Slide("archetype-profile", html, notes, ["reports/cluster/archetype_profile.csv"])
-
-
-def s_limits(c: Ctx, f: dict[str, Any], a: dict[str, Any]) -> Slide:
-    t = c["timing"]
-    cards = [
-        ("Partial last year", f"Crop year {f['fc_year']} lacks the cases filed in FY{f['fc_year'] + 1}; it is "
-                              "forecast, never scored."),
-        ("Early acres", f"FSA {max(c.config.fsa.crop_years)} is an August snapshot; early snapshots "
-                        "understate final acres (measured on past years)."),
-        ("No addenda before FY2020", "Crop and worksite detail from the addenda is NaN before FY2020, "
-                                     "never 0."),
-        ("Scenario floors", "Bills assume every hour is paid at the floor; actual offers sit above it "
-                            "for some cases."),
-    ]  # fmt: skip
-    html = (head("Limitations", "What the data cannot tell us yet")
-            + '<div class="body" style="flex-direction:column;gap:24px">'
-            + '<div class="stats tall" style="gap:24px">'
-            + "".join(f'<div class="card"><h3>{escape(x)}</h3><p>{escape(d)}</p></div>' for x, d in cards[:2])
-            + '</div><div class="stats tall" style="gap:24px">'
-            + "".join(f'<div class="card"><h3>{escape(x)}</h3><p>{escape(d)}</p></div>' for x, d in cards[2:])
-            + "</div></div>")  # fmt: skip
-    notes = (f"The snapshot timing is measured in reports/features/fsa_snapshot_timing.csv "
-             f"({len(t)} rows). Open questions are listed in docs/agile/questions.md.")  # fmt: skip
-    return Slide("limits", html, notes, ["reports/features/fsa_snapshot_timing.csv"])
-
-
-def s_conclusions(c: Ctx, f: dict[str, Any], a: dict[str, Any]) -> Slide:
+def s_results(c: Ctx, f: dict[str, Any], a: dict[str, Any]) -> Slide:
+    m = c.config.models
     t = f["test"]
-    tot = f["bill"]
+    best = f["best_test"]
     beaten = bool((t.drop("persistence") < t["persistence"]).any())
-    rows = [
-        ["Forecast", "Last year’s count is the forecast to beat; " +
-         ("no model beat it on the test year." if not beaten else "a model beat it on the test year.")],
-        ["H1", "Supported: fresh fruit and vegetables have the highest labor intensity."],
-        ["H2", f"Supported: {len(f['gap_both'])} counties ({', '.join(tc(k) for k in f['gap_both'])}) "
-               "exceed their crops under both models."],
-        ["H3", f"Consistent: crop year {f['fc_year']} is already {signed_pct(f['h3_obs'] / f['h3_fc']['persistence'] - 1)} "
-               "over persistence (descriptive)."],
-        ["Exposure", f"B {signed_pct(tot['bill_B'] / tot['bill_A'] - 1)} and C "
-                     f"{signed_pct(tot['bill_C'] / tot['bill_A'] - 1)} vs A at {f['base_year']} hours."],
-    ]  # fmt: skip
-    html = (head("Conclusions", "What the data says")
-            + '<div class="body" style="flex-direction:column">'
-            + table(rows, ["", "Finding"], set(), set(), lg=True)
-            + "</div>")  # fmt: skip
-    notes = ("Each line restates a computed result from the previous slides. Full report: "
-             "reports/final/report.md.")  # fmt: skip
-    return Slide("conclusions", html, notes, ["reports/final/report.md"])
+    clf = c["clf"]
+    ct = clf[clf["crop_year"] == m.test_year].set_index("classifier")
+    top_feat = str(c["imp"].iloc[0]["feature"])
+    w, h = fit(a["fig9_model_mae.png"]["size"], 1080, INNER_H - 150)
+    title = ("Last year’s count is still the best forecast of next season" if not beaten
+             else "A model beats last year’s count on the test year")  # fmt: skip
+    html = (
+        head("Results", title)
+        + '<div class="body">'
+        + img(a, "fig9_model_mae.png", "Average miss per county for each model, tuning and test years", w, h)
+        + '<div class="col">'
+        + stat(n(t["persistence"], 1), f"workers per county: average miss of “same as last year”, {m.test_year}")
+        + stat(n(t[best], 1), f"average miss of the best model ({MODEL[best].lower()})")
+        + stat(f"{ct.loc[best, 'roc_auc']:.2f}", "score for “will the county use H-2A?” (ROC AUC, 1.0 is perfect)")
+        + f'<p class="small">The most useful input: {FEATURE.get(top_feat, top_feat)}.</p>'
+        + "</div></div>"
+    )  # fmt: skip
+    notes = (f"Test year {m.test_year}, scored on the same counties for every model. The rule "
+             f"“used H-2A last year” scores {ct.loc['lag1_any', 'roc_auc']:.2f} on the same question. "
+             "Sources: reports/models/backtest.csv, hurdle_backtest.csv, hurdle_classifier.csv, "
+             "hurdle_importance.csv (notebooks 08 and 10), figure fig9_model_mae.png.")  # fmt: skip
+    return Slide("results", html, notes, [SRC["models"]])
+
+
+def s_forecast(c: Ctx, f: dict[str, Any], a: dict[str, Any]) -> Slide:
+    y = f["fc_year"]
+    fc = f["fc_df"]  # all counties: the same totals as the map and the story slide
+    obs, p = float(fc["actual"].sum()), float(fc["persistence"].sum())
+    w, h = fit(a["fig12_forecast_latest.png"]["size"], 1080, INNER_H - 150)
+    html = (
+        head(f"Forecast for {y}", f"{n(obs)} workers certified for {y} so far, "
+                                  f"{signed_pct(obs / p - 1)} versus the forecast")
+        + '<div class="body">'
+        + img(a, "fig12_forecast_latest.png", f"Forecast and certified workers so far, crop year {y}, largest counties", w, h)
+        + '<div class="col">'
+        + stat(n(p), f"workers forecast for {y} (same as last year)")
+        + stat(n(obs), f"certified so far (applications received to {f['asof']})")
+        + f'<p class="small">Applications for {y} jobs filed after {f["asof"]} are not in the data '
+          "yet, so the count can still rise.</p>"
+        + "</div></div>"
+    )  # fmt: skip
+    notes = ("Counties with crop acres on record, so every model is compared on the same counties. "
+             "Sources: data/processed/predictions_hurdle.parquet (notebook 10), "
+             "data/interim/h2a/h2a_mi_cases_geo.parquet, figure fig12_forecast_latest.png.")  # fmt: skip
+    return Slide("forecast", html, notes, [SRC["models"], f"{SRC['dol']}, FY{y}"])
+
+
+def s_takeaways(c: Ctx, f: dict[str, Any], a: dict[str, Any]) -> Slide:
+    t = f["test"]
+    bz = f["beta"]
+    both = [tc(k) for k in f["gap_both"]]
+    nass_years = sorted(int(y) for y in c["panel"]["nass_census_year"].dropna().unique())
+    html = (
+        head("Back to the grower", "What the data tells our fruit grower")
+        + '<div class="body stack" style="gap:32px">'
+        + '<div class="cards">'
+        + card("Plan from last year’s count",
+               f"No model beat it: it missed by {n(t['persistence'], 1)} workers per county in "
+               f"{c.config.models.test_year}.", tag="Forecast")
+        + card("Fresh fruit and vegetables set the need",
+               f"{n(bz['fresh_fruit'])} and {n(bz['fresh_veg'])} workers per 1,000 acres; "
+               "field crops need none.", tag="Hypothesis 1")
+        + "</div><div class=\"cards\">"
+        + card(f"{len(both)} counties rely on H-2A beyond their crops", and_list(both) + ".",
+               tag="Hypothesis 2")
+        + card("Limits", "", tag="What to watch",
+               items=[f"{f['latest']} is still being filed",
+                      f"{max(c.config.fsa.crop_years)} acres are an early snapshot, not final",
+                      f"Census of Agriculture only for {and_list([str(y) for y in nass_years])}"])
+        + "</div></div>"
+    )  # fmt: skip
+    notes = ("Each line restates a computed result from the earlier slides. Limits: the latest "
+             "acreage file is an August snapshot, and early snapshots understate final acres "
+             "(reports/features/fsa_snapshot_timing.csv). Full report: reports/final/report.md.")  # fmt: skip
+    return Slide("takeaways", html, notes, [SRC["models"]])
+
+
+def s_team(c: Ctx, f: dict[str, Any], a: dict[str, Any]) -> Slide:
+    ppl = f["people"]
+    t = f["test"]
+    bt = c["backtest"]
+    acres = float(bt[(bt["rows"] == "common") & (bt["crop_year"] == c.config.models.test_year)
+                     & (bt["model"] == "nnls")]["mae"].iloc[0])  # fmt: skip
+    dropped = int(c["join"]["table_only_dropped"].sum())
+    cols = "".join(
+        f'<div class="card person"><p class="tag">{escape(p["role"])}</p><h3>{escape(p["name"])}</h3>'
+        + bullets(p["tasks"])
+        + "</div>"
+        for p in ppl["team"]
+    )
+    html = (
+        head("Learning and task assignments", "Who did what, and what we learned")
+        + '<div class="body stack" style="gap:40px">'
+        + f'<div class="cards">{cols}</div>'
+        + '<div class="col" style="gap:14px"><h3>What we learned</h3>'
+        + bullets([
+            f"A simple rule is hard to beat: “same as last year” missed by {n(t['persistence'], 1)} "
+            f"workers per county; acres alone missed by {n(acres, 1)}.",
+            f"Join on codes, not names: all {n(f['panel_rows'])} county-years kept, {dropped} lost.",
+            "Blank is not zero: missing data stays blank and flagged.",
+        ])
+        + "</div></div>"
+    )  # fmt: skip
+    notes = ("Names and task lists come from configs/slides.yaml. The lessons restate results: "
+             "reports/models/backtest.csv, reports/panel/join_diagnostics.csv.")  # fmt: skip
+    return Slide("team", html, notes, [])
 
 
 def s_qa(c: Ctx, f: dict[str, Any], a: dict[str, Any]) -> Slide:
-    html = (
-        '<div class="head"><p class="eyebrow">Thank you</p><h1>Questions?</h1></div>'
-        '<p class="lead">Code, notebooks and the full report are in the repository.</p>'
-        + bullets(["uv run python -m h2a_exposure.run_all  (every output from the raw files)",
-                   "notebooks/01–12 (executed, outputs kept)",
-                   "reports/final/report.md (the written report)"])
-    )  # fmt: skip
-    notes = "Questions and answers."
-    return Slide("qa", html, notes, [], cls="qa", footer=False)
+    notes = ("Questions and answers. Code, notebooks and the full report are in the repository: "
+             "uv run python -m h2a_exposure.run_all rebuilds every output from the raw files.")  # fmt: skip
+    return Slide("qa", "<h1>QA</h1>", notes, [], cls="qa", footer=False)
 
 
-SLIDES: list[Callable[[Ctx, dict[str, Any], dict[str, Any]], Slide]] = [
-    s_cover, s_question, s_data, s_join, s_trend, s_where, s_methods, s_forecast, s_classifier,
-    s_h1, s_acres, s_h2, s_county_fc, s_h3, s_rates, s_bills, s_exposure_map, s_arch_map,
-    s_arch_profile, s_limits, s_conclusions, s_qa,
+SLIDES: list[Maker] = [
+    s_cover, s_story, s_data, s_prep, s_where, s_hypotheses, s_h1, s_h2, s_task, s_setup,
+    s_results, s_forecast, s_takeaways, s_team, s_qa,
 ]  # fmt: skip
 SECTIONS = [  # (first slide id, one sentence)
-    ("cover", "The question, the data and how it was joined."),
-    ("growth", "How H-2A use grew and where it is."),
-    ("method", "Method and the county forecast."),
-    ("h1", "Hypotheses H1–H3 tested on the data."),
-    ("rates", "Wage-rule exposure."),
-    ("archetypes", "County archetypes."),
-    ("limits", "Limitations, conclusions and questions."),
+    ("cover", "The grower, the problem and the data."),
+    ("hypotheses", "Hypotheses checked with exploratory analysis."),
+    ("task", "Predictive modeling: the task, the experiment and the results."),
+    ("takeaways", "What it means, who did what, and questions."),
 ]
 
 
 # ── build ───────────────────────────────────────────────────────────────────────
 
 
-def load_assets(config: Config) -> dict[str, Any]:
-    """Asset urls, checked against the figures on disk (the uploaded file must be the current one)."""
+def load_assets(config: Config, preview: bool = False) -> dict[str, Any]:
+    """Asset urls, checked against the figures on disk (the uploaded file must be the current one).
+
+    With preview=True every figure is served from its local file instead (no check), to look at
+    the slides before uploading.
+    """
     from PIL import Image
 
     out = config.paths.reports / "final" / "slides"
     spec = json.loads((out / "assets.json").read_text(encoding="utf-8"))
     figs = config.paths.reports / "figures"
     assets: dict[str, Any] = {}
-    for name, v in spec["figures"].items():
+    names_ = sorted(p.name for p in figs.glob("*.png")) if preview else list(spec["figures"])
+    for name in names_:
         p = figs / name
-        got = sha256_file(p)
-        if got != v["sha256"]:
-            raise ValueError(f"{name} changed since it was uploaded to the deck "
-                             f"({got[:12]} != {v['sha256'][:12]}): re-upload it and update assets.json")  # fmt: skip
+        if preview:
+            url = p.resolve().as_uri()
+        else:
+            v = spec["figures"][name]
+            got = sha256_file(p)
+            if got != v["sha256"]:
+                raise ValueError(f"{name} changed since it was uploaded to the deck "
+                                 f"({got[:12]} != {v['sha256'][:12]}): re-upload it and update assets.json")  # fmt: skip
+            url = v["url"]
         with Image.open(p) as im:
-            assets[name] = {"url": v["url"], "size": im.size}
+            assets[name] = {"url": url, "size": im.size}
     return assets
 
 
 def render(s: Slide, page: int, total: int) -> str:
     foot = ""
     if s.footer:
-        src = "Source: " + ", ".join(s.sources) if s.sources else ""
+        src = "Source: " + "; ".join(s.sources) if s.sources else ""
         foot = f'<div class="foot"><span>{escape(src)}</span><span>{page} / {total}</span></div>'
     cls = f' class="{s.cls}"' if s.cls else ""
     notes = escape(s.notes)
@@ -873,13 +856,15 @@ def deck_index(slides: list[Slide], now: str) -> dict[str, Any]:
     }
 
 
-def run(config: Config) -> Path:
+def run(config: Config, preview: bool = False) -> Path:
     c = load(config)
-    assets = load_assets(config)
+    assets = load_assets(config, preview)
     f = deck_facts(c)
+    f["people"] = people(config)
     slides = [mk(c, f, assets) for mk in SLIDES]
     ids = [s.id for s in slides]
     assert len(ids) == len(set(ids)), "slide ids must be unique"
+    assert len(ids) <= MAX_SLIDES, f"{len(ids)} slides; at most {MAX_SLIDES}"
     out = config.paths.reports / "final" / "slides" / "project"
     (out / "slides").mkdir(parents=True, exist_ok=True)
     for old in (out / "slides").glob("*.html"):
@@ -895,16 +880,20 @@ def run(config: Config) -> Path:
     (out / "deck.css").write_text(CSS, encoding="utf-8")
     for i, s in enumerate(slides, 1):
         (out / "slides" / f"{s.id}.html").write_text(render(s, i, len(slides)), encoding="utf-8")
-    log.info("wrote %d slides to %s", len(slides), out)
+    log.info(
+        "wrote %d slides to %s%s", len(slides), out, " (preview: local figures)" if preview else ""
+    )
     return out
 
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="Generate the slide deck from the outputs (E10-3)")
     parser.add_argument("--config", type=Path, default=None)
+    parser.add_argument("--preview", action="store_true",
+                        help="use the local figure files (no upload check), for a look before uploading")  # fmt: skip
     args = parser.parse_args(argv)
     setup_logging()
-    run(load_config(args.config or default_config_path()))
+    run(load_config(args.config or default_config_path()), preview=args.preview)
 
 
 if __name__ == "__main__":

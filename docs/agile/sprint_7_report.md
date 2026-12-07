@@ -23,19 +23,21 @@ Branch `sprint-7-delivery` (from `sprint-6-archetypes`). Task branches, merged w
 
 [Michigan H-2A Labor: Demand, Reliance and Wage-Rule Exposure](https://claude.ai/artifact/3QC6FJU6cEJnnJN6FDDFhR) (private until shared).
 
+Retold after review (D55) as the story of a Michigan fruit grower, 15 slides, plain words; the
+wage-rule exposure moved to the report only:
+
 | # | Slide | # | Slide |
 |---|---|---|---|
-| 1 | Title | 12 | H2: reliance gap (map + 5 counties) |
-| 2 | Question and hypotheses | 13 | County forecast for crop year 2026 |
-| 3 | Data sources and case funnel | 14 | H3: crop year 2026 vs forecast |
-| 4 | Joining (spine, join diagnostics) | 15 | Wage rates validated against offers |
-| 5 | Growth 2016–2025 | 16 | Wage bills A/B/C |
-| 6 | Where the workers are | 17 | Exposure ranking and map |
-| 7 | Method (KDD) | 18 | Archetypes (small-multiple maps) |
-| 8 | Forecast accuracy vs persistence | 19 | Archetype profile |
-| 9 | What the models learn | 20 | Limitations |
-| 10 | H1: labour intensity | 21 | Conclusions |
-| 11 | H1: acres alone forecast poorly | 22 | Questions |
+| 1 | Title and team (centered) | 9 | Predictive modeling: the task (regression, classification, clustering) |
+| 2 | The problem: the grower and the numbers | 10 | Experiment: time split and scoring |
+| 3 | The data: 4 sources (source, years, rows, use) | 11 | Results: no model beats "same as last year" |
+| 4 | Preparing the data: cleaning and the left join | 12 | Forecast for 2026 vs certified so far |
+| 5 | Where the workers are, crop year 2026 (map) | 13 | Back to the grower (findings and limits) |
+| 6 | Hypotheses and assumptions | 14 | Learning and task assignments |
+| 7 | EDA, H1: labor is higher in fresh fruit and vegetables | 15 | QA |
+| 8 | EDA, H2: 5 counties rely on H-2A beyond their crops | | |
+
+Team member 2's name and both task lists are placeholders in `configs/slides.yaml`.
 
 To rebuild after the outputs change:
 

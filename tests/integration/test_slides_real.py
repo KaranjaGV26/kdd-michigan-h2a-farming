@@ -29,8 +29,11 @@ def deck() -> dict[str, str]:
 
 def test_deck_shape(deck: dict[str, str]) -> None:
     ids = list(deck)
-    assert len(ids) >= 14
+    assert 14 <= len(ids) <= slides.MAX_SLIDES
     assert ids[0] == "cover" and ids[-1] == "qa"
+    assert slides.TITLE in deck["cover"]
+    qa = re.sub(r"<aside>.*?</aside>", "", deck["qa"], flags=re.S)
+    assert re.sub(r"<[^>]+>|\s", "", qa) == "QA"  # the QA slide shows only "QA"
     idx = json.loads((OUT / "project" / "deck.json").read_text(encoding="utf-8"))
     assert idx["v"] == 5 and idx["format"]["shared"] == ["project/deck.css"]
     assert all(s["start"] in ids for s in idx["sections"].values())
@@ -56,10 +59,15 @@ def test_numbers_come_from_outputs(deck: dict[str, str]) -> None:
 
     cy = pd.read_csv(CFG.paths.reports / "harmonize" / "h2a_county_year_summary.csv")
     last = cy[cy["truncated"] == 0].iloc[-1]
-    assert f"{int(last['workers_certified']):,}" in deck["growth"]
-    e = pd.read_csv(CFG.paths.reports / "scenarios" / "exposure.csv")
-    b = e["bill_B"].sum() / e["bill_A"].sum() - 1
-    assert f"{abs(100 * b):.1f}%" in deck["bills"]
+    assert f"{int(last['workers_certified']):,}" in deck["story"]
+    p = pd.read_parquet(CFG.paths.processed / "panel.parquet")
+    latest = p[p["crop_year"] == p["crop_year"].max()]["workers_certified"].sum()
+    assert f"{int(latest):,}" in deck["where"] and f"{int(latest):,}" in deck["forecast"]
+
+
+def test_no_wage_rule_slides(deck: dict[str, str]) -> None:
+    text = " ".join(deck.values())
+    assert "AEWR" not in text and "wage bill" not in text.lower()
 
 
 def test_folder_readmes_cover_every_folder() -> None:
