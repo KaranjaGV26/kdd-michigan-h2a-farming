@@ -18,5 +18,5 @@ Subfolders: [`project/`](project/README.md)
 
 | File | Description | Written by | Used by |
 |---|---|---|---|
-| `assets.json` | 1.9 kB | — | `report.slides` |
+| `assets.json` | 1.2 kB | — | `report.slides` |
 <!-- END GENERATED -->

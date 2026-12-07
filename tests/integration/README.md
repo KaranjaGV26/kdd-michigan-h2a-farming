@@ -14,5 +14,5 @@ not been built yet.
 | `test_panel.py` | S2-6: invariants on the real panel (skipped until `panel.spine` has run). | 5 |
 | `test_rate_sources_real.py` | BT-04 on the real saved documents (skipped until they are in data/external/aewr/sources). | 4 |
 | `test_report_build.py` | The report builds from the real pipeline outputs (skipped until they exist). | 1 |
-| `test_slides_real.py` | The generated deck (E10-3) and the folder READMEs (Sprint 7), on the real outputs. | 4 |
+| `test_slides_real.py` | The generated deck (E10-3) and the folder READMEs (Sprint 7), on the real outputs. | 5 |
 <!-- END GENERATED -->

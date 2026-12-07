@@ -11,60 +11,41 @@
    "project/deck.css"
   ]
  },
- "title": "Michigan H-2A Labor: Demand, Reliance and Wage-Rule Exposure",
+ "title": "Michigan H-2A Labor Demand and Reliance",
  "cover": "cover",
  "order": [
   "cover",
-  "question",
+  "story",
   "data",
-  "joining",
-  "growth",
+  "prep",
   "where",
-  "method",
-  "forecast",
-  "learn",
+  "hypotheses",
   "h1",
-  "acres",
   "h2",
-  "county-forecast",
-  "h3",
-  "rates",
-  "bills",
-  "exposure-map",
-  "archetypes",
-  "archetype-profile",
-  "limits",
-  "conclusions",
+  "task",
+  "setup",
+  "results",
+  "forecast",
+  "takeaways",
+  "team",
   "qa"
  ],
  "sections": {
   "s1": {
-   "description": "The question, the data and how it was joined.",
+   "description": "The grower, the problem and the data.",
    "start": "cover"
   },
   "s2": {
-   "description": "How H-2A use grew and where it is.",
-   "start": "growth"
+   "description": "Hypotheses checked with exploratory analysis.",
+   "start": "hypotheses"
   },
   "s3": {
-   "description": "Method and the county forecast.",
-   "start": "method"
+   "description": "Predictive modeling: the task, the experiment and the results.",
+   "start": "task"
   },
   "s4": {
-   "description": "Hypotheses H1–H3 tested on the data.",
-   "start": "h1"
-  },
-  "s5": {
-   "description": "Wage-rule exposure.",
-   "start": "rates"
-  },
-  "s6": {
-   "description": "County archetypes.",
-   "start": "archetypes"
-  },
-  "s7": {
-   "description": "Limitations, conclusions and questions.",
-   "start": "limits"
+   "description": "What it means, who did what, and questions.",
+   "start": "takeaways"
   }
  },
  "faces": {

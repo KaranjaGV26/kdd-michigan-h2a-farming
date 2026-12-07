@@ -13,7 +13,7 @@ county/ZIP conflicts, the county × crop-year summary and the housing profile. W
 | `geo_conflicts.csv` | 287 rows × 9 cols: `fiscal_year`, `case_number`, `worksite_county`, `worksite_city`, `zip5`, `county_fips_text`, `county_fips_zip`, `geo_border_zip`, `workers_certified` | `geo.geocode` | — |
 | `geo_conflicts_for_geocoder.csv` | 259 rows; Census Geocoder batch input, no header row: id, street, city, state, ZIP | `geo.geocode` | — |
 | `geo_lookup_validation.csv` | 2 rows × 6 cols: `lookup`, `cases_with_county_text`, `lookup_resolved`, `agree_with_text`, `agreement_rate`, `cases_resolved_by_this_lookup_only` | `geo.geocode` | `report.build` |
-| `geo_method_counts.csv` | 16 rows × 6 cols: `fiscal_year`, `geo_method`, `cases`, `workers`, `geo_conflict`, `geo_border_zip` | `geo.geocode` | `report.build`, `report.slides` |
+| `geo_method_counts.csv` | 16 rows × 6 cols: `fiscal_year`, `geo_method`, `cases`, `workers`, `geo_conflict`, `geo_border_zip` | `geo.geocode` | `report.build` |
 | `h2a_county_year_summary.csv` | 11 rows × 6 cols: `crop_year`, `active_counties`, `cases`, `workers_certified`, `worker_hours_m`, `truncated` | `harmonize.county_year` | `report.build`, `report.slides`, `viz.figures` |
 | `h2a_county_year_waterfall.csv` | 3 rows × 6 cols: `waterfall`, `step`, `rows_in`, `removed`, `rows_out`, `reason` | `harmonize.county_year` | — |
 | `h2a_housing_profile.csv` | 6 rows × 8 cols: `fiscal_year`, `sites`, `cases`, `occupancy`, `median_occupancy`, `unresolved`, `mi_cases`, `case_share_with_addb_housing` | `harmonize.housing` | — |

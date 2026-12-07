@@ -16,6 +16,10 @@ Figures (reports/figures/):
   fig8_intensity.png           NNLS workers per 1,000 planted acres by crop group (H1)
   fig9_model_mae.png           MAE per model, validation and test year, vs persistence
   fig10_wage_bills.png         state wage bill at the floor under A, B, C and as offered
+  fig11_map_workers_latest.png certified workers, latest crop year in the data (may be partial)
+  fig12_forecast_latest.png    forecast (last year's count) vs certified so far, latest crop year
+
+Labels are in plain words (GROUP_LABEL, MODEL_LABEL) so the figures read on slides too.
 
 Run: uv run python -m h2a_exposure.viz.figures
 """
@@ -50,6 +54,25 @@ SEQ = LinearSegmentedColormap.from_list(
 DIV = LinearSegmentedColormap.from_list(
     "div_blue_red", ["#1757ac", "#84b9f3", NEUTRAL, "#f19a9b", RED]
 )
+GROUP_LABEL = {
+    "fresh_fruit": "Fresh fruit",
+    "processed_fruit": "Fruit for processing",
+    "fresh_veg": "Fresh vegetables",
+    "processed_veg": "Vegetables for processing",
+    "nursery_hort": "Nursery and greenhouse",
+    "field_crop": "Field crops",
+    "forage_pasture": "Hay and pasture",
+}
+MODEL_LABEL = {
+    "persistence": "Same as last year",
+    "mean3": "Average of last 3 years",
+    "nnls": "Acres only",
+    "nnls_recent": "Acres only (recent years)",
+    "hurdle_glm": "Two-step regression",
+    "hurdle_gbm": "Two-step decision trees",
+    "tweedie_glm": "One-step regression",
+    "delta_gbm": "Change-from-last-year trees",
+}
 
 
 def style() -> None:
@@ -183,14 +206,37 @@ def colorbar(fig: plt.Figure, ax: plt.Axes, cmap, norm, label: str, fmt: str = "
 
 def label_top(ax: plt.Axes, g, col: str, n: int, absval: bool = False) -> None:
     key = g[col].abs() if absval else g[col]
+    placed: list = []
     for _, r in g.loc[key.nlargest(n).index].iterrows():
-        p = r.geometry.representative_point()
-        ax.annotate(r["county_key"].title(), (p.x, p.y), fontsize=7, color=INK, ha="center",
-                    va="center", bbox={"boxstyle": "round,pad=0.15", "fc": "white", "ec": "none", "alpha": 0.8})  # fmt: skip
+        c = r.geometry.centroid  # mid-county when the centroid falls inside the county
+        p = c if r.geometry.contains(c) else r.geometry.representative_point()
+        ann = ax.annotate(r["county_key"].title(), (p.x, p.y), xytext=(0, 0), textcoords="offset points",
+                          fontsize=7, color=INK, ha="center", va="center",
+                          bbox={"boxstyle": "round,pad=0.15", "fc": "white", "ec": "none", "alpha": 0.8})  # fmt: skip
+        # nudge a label down (then up) until it no longer overlaps one already placed
+        renderer = ax.figure.canvas.get_renderer()  # type: ignore[attr-defined]  # Agg canvas
+        for dy in (0, -10, 10, -20, 20):
+            ann.xyann = (0, dy)
+            box = ann.get_window_extent(renderer)
+            if not any(box.overlaps(b) for b in placed):
+                break
+        placed.append(ann.get_window_extent(renderer))
 
 
-def fig_map_workers(g, year: int, out: Path) -> Path:
-    fig, ax = plt.subplots(figsize=(6.2, 7))
+def map_fig(g, map_h: float = 5.6):
+    """A figure sized to the map's own shape (plus room for the title and colour bar)."""
+    x0, y0, x1, y1 = g.total_bounds
+    shape = (x1 - x0) / (y1 - y0)
+    if g.crs is not None and g.crs.is_geographic:  # geopandas draws degrees at 1/cos(latitude)
+        shape *= float(np.cos(np.radians((y0 + y1) / 2)))
+    # the axes take 84% of the height (title above) and 80% of the width (colour bar to the right)
+    fig, ax = plt.subplots(figsize=(map_h * shape / 0.80, map_h / 0.84))
+    fig.subplots_adjust(left=0.0, right=0.80, bottom=0.04, top=0.88)
+    return fig, ax
+
+
+def fig_map_workers(g, year: int, out: Path, note: str = "") -> Path:
+    fig, ax = map_fig(g)
     d = g.copy()
     d["w"] = d["workers_certified"].where(d["workers_certified"] > 0)
     norm = LogNorm(vmin=max(1, d["w"].min()), vmax=d["w"].max())
@@ -200,23 +246,26 @@ def fig_map_workers(g, year: int, out: Path) -> Path:
     map_axes(ax)
     label_top(ax, d[has], "w", 6)
     colorbar(fig, ax, SEQ, norm, "certified workers (log scale)")
-    ax.set_title(f"Where H-2A workers are certified, crop year {year}\n"
+    sub = f"{note}\n" if note else ""
+    ax.set_title(f"Certified H-2A workers by county, crop year {year}\n{sub}"
                  f"{int(has.sum())} of {len(d)} counties; gray = none")  # fmt: skip
     return save(fig, out, "DOL OFLC H-2A disclosures; Census cartographic boundaries 2023")
 
 
 def fig_map_gap(g, min_pos: int, n_years: int, out: Path) -> Path:
-    fig, ax = plt.subplots(figsize=(6.2, 7))
+    fig, ax = map_fig(g)
     lim = float(g["mean_residual"].abs().max())
     norm = SymLogNorm(linthresh=10, vmin=-lim, vmax=lim, base=10)
-    choropleth(ax, g, "mean_residual", DIV, norm, "no FSA acres (gap not computed)")
+    choropleth(ax, g, "mean_residual", DIV, norm, "no crop acres on record (not computed)")
     pg = g[g["persistent_gap"].fillna(False).astype(bool)]
     pg.boundary.plot(ax=ax, color=INK, linewidth=1.4)
     label_top(ax, pg, "mean_residual", len(pg))
-    colorbar(fig, ax, DIV, norm, "workers per year above (+) / below (−) crop-implied share")
-    ax.set_title("Reliance gap: H-2A use beyond what crops explain\n"
-                 f"outlined = persistent gap (positive in ≥ {min_pos} of {n_years} years, sign test)")  # fmt: skip
-    return save(fig, out, "notebook 11, nnls_loyo model; FSA acres; DOL H-2A")
+    colorbar(fig, ax, DIV, norm, "workers per year above (+) / below (−) what crops predict")
+    ax.set_title("Reliance gap: H-2A workers beyond what the crops predict\n"
+                 f"outlined = above the prediction in at least {min_pos} of {n_years} years")  # fmt: skip
+    return save(
+        fig, out, "notebook 11 (crop-only model, each year left out in turn); FSA acres; DOL H-2A"
+    )
 
 
 def fig_map_exposure(g, year: int, min_wage: float, out: Path) -> Path:
@@ -293,17 +342,15 @@ def fig_k(sel: pd.DataFrame, out: Path) -> Path:
 def fig_intensity(beta: pd.DataFrame, out: Path) -> Path:
     o = int(beta["origin"].max())
     b = beta[(beta["origin"] == o) & (beta["fit"] == "all years <= origin")].copy()
-    b["group"] = (
-        b["feature"].str.replace("fsa_", "").str.replace("_acres", "").str.replace("_", " ")
-    )
+    b["group"] = b["feature"].str.replace("fsa_", "").str.replace("_acres", "").map(GROUP_LABEL)
     b = b.sort_values("beta_per_1000_acres")
     fig, ax = plt.subplots(figsize=(7.5, 4.2))
     ax.barh(b["group"], b["beta_per_1000_acres"], color=BLUE, height=0.6)
     for y, v in zip(b["group"], b["beta_per_1000_acres"], strict=True):
         ax.annotate(f"{v:,.1f}", (v, y), xytext=(5, 0), textcoords="offset points", va="center",
                     fontsize=9, color=INK)  # fmt: skip
-    ax.set_xlabel("certified H-2A workers per 1,000 planted acres (NNLS, β ≥ 0)")
-    ax.set_title(f"Labor intensity by crop group (crop years ≤ {o})")
+    ax.set_xlabel("certified H-2A workers per 1,000 planted acres")
+    ax.set_title(f"H-2A workers per 1,000 acres, by crop group (crop years up to {o})")
     ax.grid(axis="y", visible=False)
     fig.tight_layout()
     return save(fig, out, "reports/models/nnls_beta.csv (notebook 08)")
@@ -322,17 +369,24 @@ def fig_mae(bt: pd.DataFrame, hb: pd.DataFrame, val: int, test: int, out: Path) 
     y = np.arange(len(d))
     ax.hlines(y, d.min(axis=1), d.max(axis=1), color=GRID, lw=3, zorder=1)
     ax.scatter(
-        d[val], y, s=60, color="white", edgecolor=BLUE, lw=2, zorder=3, label=f"validation {val}"
+        d[val],
+        y,
+        s=60,
+        color="white",
+        edgecolor=BLUE,
+        lw=2,
+        zorder=3,
+        label=f"tuning year {val} (validation)",
     )
     ax.scatter(
-        d[test], y, s=60, color=BLUE, edgecolor="white", lw=1, zorder=4, label=f"test {test}"
+        d[test], y, s=60, color=BLUE, edgecolor="white", lw=1, zorder=4, label=f"test year {test}"
     )
     ax.axvline(d.loc["persistence", test], color=INK2, lw=1, ls=(0, (3, 2)), zorder=2)
-    ax.set_yticks(y, d.index)
-    ax.set_xlabel("mean absolute error, workers per county (lower is better)")
+    ax.set_yticks(y, [MODEL_LABEL.get(k, k) for k in d.index])
+    ax.set_xlabel("average miss, workers per county (lower is better)")
     beaten = d.drop(index="persistence")[test].lt(d.loc["persistence", test])
-    ax.set_title("No model beats last year's count (persistence) on the test year" if not beaten.any()
-                 else f"{beaten.sum()} model(s) beat persistence on the test year")  # fmt: skip
+    ax.set_title("No model beats 'same as last year' on the test year" if not beaten.any()
+                 else f"{beaten.sum()} model(s) beat 'same as last year' on the test year")  # fmt: skip
     ax.legend(loc="upper right", fontsize=8.5)
     ax.grid(axis="y", visible=False)
     fig.tight_layout()
@@ -357,6 +411,32 @@ def fig_bills(exp: pd.DataFrame, out: Path) -> Path:
     ax.grid(axis="x", visible=False)
     fig.tight_layout()
     return save(fig, out, "reports/scenarios/exposure.csv (notebook 09)")
+
+
+def fig_forecast_latest(fc: pd.DataFrame, year: int, asof: str, out: Path, top: int = 10) -> Path:
+    """Dumbbell: forecast (last year's count) vs certified so far, the largest counties."""
+    d = fc.nlargest(top, "persistence").iloc[::-1]
+    fig, ax = plt.subplots(figsize=(7.5, 4.6))
+    y = np.arange(len(d))
+    ax.hlines(y, d[["persistence", "actual"]].min(axis=1), d[["persistence", "actual"]].max(axis=1),
+              color=GRID, lw=3, zorder=1)  # fmt: skip
+    ax.scatter(d["persistence"], y, s=60, color="white", edgecolor=BLUE, lw=2, zorder=3,
+               label="forecast: same as last year")  # fmt: skip
+    ax.scatter(d["actual"], y, s=60, color=BLUE_DARK, edgecolor="white", lw=1, zorder=4,
+               label=f"certified so far ({asof})")  # fmt: skip
+    ax.set_yticks(y, d["county_key"].str.title())
+    ax.set_xlabel("certified H-2A workers")
+    ax.xaxis.set_major_formatter(matplotlib.ticker.StrMethodFormatter("{x:,.0f}"))
+    above = int((d["actual"] > d["persistence"]).sum())
+    ax.set_title(
+        f"Crop year {year}: {above} of the {len(d)} largest counties already above the forecast"
+    )
+    ax.legend(loc="lower right", fontsize=8.5)
+    ax.grid(axis="y", visible=False)
+    fig.tight_layout()
+    return save(
+        fig, out, "data/processed/predictions_hurdle.parquet (notebook 10); DOL H-2A FY2026"
+    )
 
 
 def run(config: Config) -> list[Path]:
@@ -413,6 +493,21 @@ def run(config: Config) -> list[Path]:
         arch[["county_fips", "archetype"]], on="county_fips", how="left", validate="one_to_one"
     )
     assert len(g) == 83
+    # latest crop year in the data (partial when its next fiscal year is not loaded)
+    latest = int(cy["crop_year"].max())
+    partial = bool(cy.loc[cy["crop_year"] == latest, "truncated"].iloc[0])
+    cases = pd.read_parquet(config.paths.interim / "h2a" / "h2a_mi_cases_geo.parquet",
+                            columns=["fiscal_year", "received_date"])  # fmt: skip
+    asof = pd.Timestamp(cases.loc[cases["fiscal_year"] == latest, "received_date"].max())
+    asof_s = f"to {asof.day} {asof:%b %Y}"
+    gl = geo.merge(names, on="county_fips", validate="one_to_one").merge(
+        panel.loc[panel["crop_year"] == latest, ["county_fips", "workers_certified"]],
+        on="county_fips", how="left", validate="one_to_one")  # fmt: skip
+    pred = pd.read_parquet(config.paths.processed / "predictions_hurdle.parquet")
+    fc = pred[
+        (pred["origin"] == config.models.hurdle.forecast_origin) & (pred["crop_year"] == latest)
+    ]
+    fc = fc.merge(names, on="county_fips", validate="one_to_one")
 
     return [
         fig_trend(cy, out / "fig1_trend.png"),
@@ -431,6 +526,13 @@ def run(config: Config) -> list[Path]:
             out / "fig9_model_mae.png",
         ),
         fig_bills(exp, out / "fig10_wage_bills.png"),
+        fig_map_workers(
+            gl,
+            latest,
+            out / "fig11_map_workers_latest.png",
+            f"{'so far: cases received ' + asof_s if partial else ''}",
+        ),
+        fig_forecast_latest(fc, latest, asof_s, out / "fig12_forecast_latest.png"),
     ]
 
 

@@ -1,0 +1,21 @@
+# The slide deck's people and roles (report.slides). Not data: names and task lists only.
+# Edit, then rebuild: uv run python -m h2a_exposure.report.slides
+#
+# PLACEHOLDERS: "Team member 2" and both task lists are placeholders to be replaced by the
+# team. The task lists group the project's actual work areas; reassign them as the work was split.
+
+course: "CIS 635 · Knowledge discovery project"
+
+team:
+  - name: "Andrew Njiyo"
+    role: "Team member 1"
+    tasks:
+      - "Data pipeline: loading the DOL and USDA files"
+      - "Cleaning and joining the four sources"
+      - "Forecast models and their testing"
+  - name: "Team member 2"
+    role: "Team member 2"
+    tasks:
+      - "Exploratory analysis and hypothesis checks"
+      - "Reliance gap and county maps"
+      - "Slide story and presentation"

@@ -25,4 +25,5 @@ No rate, count or result is typed here: wage rates come from documents under
 | `default.yaml` | 13.8 kB | — | — |
 | `field_map.csv` | 54 rows × 9 cols: `canonical_field`, `FY2019_column`, `FY2020plus_column`, `notes`, `status`, `source`, `FY2016_2018_column`, `fy2016_2018_status`, `review_note` | — | — |
 | `fsa_crop_group_map.csv` | 1,618 rows × 7 cols: `crop`, `crop_type`, `intended_use`, `crop_group`, `rule`, `mi_planted_acres_per_year`, `status` | — | — |
+| `slides.yaml` | 0.8 kB | — | — |
 <!-- END GENERATED -->
