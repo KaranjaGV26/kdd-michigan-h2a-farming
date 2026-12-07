@@ -1372,6 +1372,512 @@ Next: the report (`uv run python -m h2a_exposure.report.build`).
 """),
 ]
 
+# ── 13 join walkthrough ───────────────────────────────────────────────────────
+NB13 = [
+    md("""
+# 13 · The join, cell by cell: how each table was considered and joined
+
+**KDD step: selection → preprocessing → transformation → integration.** Notebook 07 builds the
+panel in one call. This notebook opens that call up. It goes one table at a time, then one join
+at a time, so a reader can check every step:
+
+1. **The join key and the spine:** what one row of the panel is.
+2. **Each source table:** its native grain, how it became one row per `county_fips × crop_year`,
+   what its columns are for, and a standard EDA profile (types, missing values, structural
+   zeros, ranges, distributions).
+3. **Feature roles:** which columns are the key, the target, predictors, flags or diagnostics.
+4. **The join itself:** key checks first, then the left joins one by one, with the shape after
+   each. The result is compared with the stored panel.
+5. **The joined dataset:** loaded from `data/processed/panel.parquet` to show its dimensions,
+   its number of features per source, missing values and a first look at the features.
+
+Every number below is computed in the cells from the files in `data/` (code in
+`src/h2a_exposure/panel/spine.py` and `src/h2a_exposure/features/`).
+"""),
+    code(SETUP),
+    md("""
+## 1 · The join key and the spine
+
+Two columns identify a row everywhere in the project (CLAUDE.md, "Decisions"):
+
+- `county_fips`: a 5-character string `^26\\d{3}$`. County names never join.
+- `crop_year`: the calendar year in which the employment starts. This is never the DOL fiscal year.
+
+The **spine** is every Michigan county from the NASS county crosswalk, crossed with every
+configured crop year. Every table is left-joined onto it, so a county with no H-2A cases still
+has a row.
+"""),
+    code("""
+import matplotlib.pyplot as plt
+
+from h2a_exposure.geo.county import FIPS_RE
+from h2a_exposure.geo.geocode import county_dim
+from h2a_exposure.panel import spine
+
+KEY = spine.KEY
+BLUE = "#2E6F95"
+dim = county_dim(config)
+sp = spine.spine(dim, config.fsa.crop_years)
+assert dim["county_fips"].is_unique and dim["county_fips"].str.match(FIPS_RE).all()
+assert len(sp) == len(dim) * len(config.fsa.crop_years) and not sp.duplicated(KEY).any()
+print(f"counties in the crosswalk: {dim['county_fips'].nunique()} (pattern {FIPS_RE.pattern})")
+print(f"crop years: {min(config.fsa.crop_years)}–{max(config.fsa.crop_years)} ({len(config.fsa.crop_years)} years)")
+print(f"spine: {sp.shape[0]} rows = {len(dim)} counties × {len(config.fsa.crop_years)} crop years; columns: {list(sp.columns)}")
+sp.head()
+"""),
+    md("""
+## 2 · One EDA profile for every table
+
+Each table below gets the same checks, so the tables can be compared:
+
+- **shape** and **key uniqueness**;
+- per column: **dtype**, **missing share** (unobserved, NaN), **zero share** (a structural zero,
+  which is not the same thing as missing), **distinct values**, and **min / median / max**;
+- **key coverage** against the spine: a full outer join with an indicator, so any key that a left
+  join would drop shows up.
+
+The helpers only summarise. All transformations come from the package.
+"""),
+    code("""
+def profile(df, name):
+    rows = []
+    for c in df.columns:
+        s = df[c]
+        num = pd.api.types.is_numeric_dtype(s) and not pd.api.types.is_bool_dtype(s)
+        rows.append({
+            "column": c, "dtype": str(s.dtype),
+            "missing_share": s.isna().mean(),
+            "zero_share": (s == 0).mean() if num else np.nan,
+            "distinct": s.nunique(dropna=True),
+            "min": s.min() if num else np.nan,
+            "median": s.median() if num else np.nan,
+            "max": s.max() if num else np.nan,
+        })
+    keyed = set(KEY) <= set(df.columns)
+    print(f"{name}: {df.shape[0]:,} rows × {df.shape[1]} columns"
+          + (f"; duplicate keys: {int(df.duplicated(KEY).sum())}" if keyed else ""))
+    return pd.DataFrame(rows).set_index("column").round(3)
+
+
+def key_check(t, name):
+    t = t.assign(crop_year=t["crop_year"].astype(int))
+    m = sp[KEY].merge(t[KEY], on=KEY, how="outer", indicator=True)["_merge"].value_counts()
+    return {
+        "table": name, "rows": len(t), "columns": t.shape[1], "non_key_columns": t.shape[1] - len(KEY),
+        "duplicate_keys": int(t.duplicated(KEY).sum()),
+        "bad_fips": int((~t["county_fips"].astype(str).str.match(FIPS_RE)).sum()),
+        "in_both": int(m.get("both", 0)), "spine_only": int(m.get("left_only", 0)),
+        "table_only_would_drop": int(m.get("right_only", 0)),
+    }
+
+
+src = spine.sources(config)
+tables = {k: pd.read_parquet(p) for k, (_, p) in src.items()}
+pd.DataFrame([
+    {"table": k, "dataset": d, "file": "data/interim/" + p.relative_to(config.paths.interim).as_posix(),
+     "rows": len(tables[k]), "columns": tables[k].shape[1]}
+    for k, (d, p) in src.items()
+])
+"""),
+    md("""
+## 3 · Table 1: H-2A target (US DOL OFLC H-2A disclosure, main file)
+
+**Native grain:** one row per certified Michigan H-2A case (`CASE_NUMBER`, master row only),
+with its primary worksite geocoded to a county (notebooks 02–03).
+**To county × crop year:** cases are summed by `county_fips × crop_year` and placed on the spine.
+A county-year with no case has 0 workers, a structural zero (`h2a_any = 0`), not a missing value.
+**Why it is here:** `workers_certified` is the **target**. Hours and wages feed the wage-bill
+scenarios, and the geo and worker flags are data-quality diagnostics.
+"""),
+    code("""
+cases = pd.read_parquet(config.paths.interim / "h2a" / "h2a_mi_cases_geo.parquet")
+print(f"native grain: {len(cases):,} certified Michigan cases, {cases['case_number'].nunique():,} distinct case numbers")
+by_year = cases.groupby("crop_year").agg(
+    cases=("case_number", "size"), workers_certified=("workers_certified", "sum"),
+    counties_with_cases=("county_fips", "nunique"))
+by_year
+"""),
+    code("""
+h2a = tables["h2a"]
+agg = h2a.groupby("crop_year")[["cases", "workers_certified"]].sum()
+diff = (agg - by_year[["cases", "workers_certified"]].reindex(agg.index, fill_value=0)).abs().to_numpy().max()
+assert diff < 1e-6, "case -> county-year aggregation does not conserve cases or workers"
+print("case -> county-year: cases and certified workers are conserved in every crop year")
+print(f"county-years with zero certified workers (structural 0): {(h2a['workers_certified'] == 0).mean():.0%}")
+profile(h2a, "H-2A county-year")
+"""),
+    code("""
+fig, axes = plt.subplots(1, 2, figsize=(11, 3.8), facecolor="white")
+tot = h2a.groupby("crop_year")["workers_certified"].sum()
+trunc = h2a.groupby("crop_year")["h2a_year_truncated"].max()
+axes[0].bar(tot.index, tot.values, color=[BLUE if t == 0 else "#B8C7D3" for t in trunc.reindex(tot.index)], width=0.7)
+axes[0].set_title("Certified workers by crop year (pale = truncated year)", fontsize=10)
+pos = h2a.loc[h2a["workers_certified"] > 0, "workers_certified"]
+axes[1].hist(np.log10(pos), bins=30, color=BLUE, edgecolor="white")
+axes[1].set_title(f"Workers per county-year, the {len(pos)} non-zero rows (log10)", fontsize=10)
+axes[1].set_xlabel("log10(certified workers)")
+for ax in axes:
+    ax.set_facecolor("white")
+    ax.spines[["top", "right"]].set_visible(False)
+plt.tight_layout()
+plt.show()
+"""),
+    md("""
+## 4 · Table 2: Addendum B Housing (US DOL OFLC H-2A, FY2020+)
+
+**Native grain:** one row per housing site listed by an H-2A case. The file exists only from
+FY2020. **To county × crop year:** keep the rows of Michigan certified cases whose housing site
+is in Michigan, then sum sites, units and occupancy per county of the housing site × crop year.
+Crop years with no Addendum B Housing file loaded (before 2020, and the partial 2026, see the
+table below) are **unobserved** (NaN, `addb_observed = 0`), never 0.
+**Why it is here:** housing capacity enriches the target: housing must be in place before
+workers can be certified.
+"""),
+    code("""
+wf_h = pd.read_csv(config.paths.reports / "harmonize" / "h2a_housing_waterfall.csv")
+wf_h["stage"] = wf_h["step"].str.replace(r"^FY\\d{4} ", "", regex=True)
+first = wf_h.groupby("fiscal_year")["rows_in"].first().rename("raw addendum rows")
+kept = wf_h.pivot_table(index="fiscal_year", columns="stage", values="rows_out", aggfunc="first")
+print("filter waterfall per fiscal year (raw addendum rows -> rows kept after each filter):")
+pd.concat([first, kept], axis=1).astype(int)
+"""),
+    code("""
+housing = tables["housing"]
+obs = housing.groupby("crop_year").agg(observed_share=("addb_observed", "mean"),
+                                       nan_share_units=("addb_housing_units", lambda s: s.isna().mean()))
+print("observed only in crop years with a loaded addendum file; NaN otherwise (not zero):")
+display(obs.round(2))
+profile(housing, "Addendum B Housing county-year")
+"""),
+    md("""
+## 5 · Table 3: Addenda A and B Employment (US DOL OFLC H-2A, FY2020+)
+
+**Native grain:** Addendum B Employment has one row per *extra* worksite of a case. Addendum A has
+one row per crop activity of a case. **To county × crop year:**
+- extra worksites are geocoded and counted per worksite county;
+- Addendum A activity rows are matched to crop groups. Each row weighs 1/n, so the crop weights
+  of a case **sum to 1** and workers are never summed across rows;
+- `workers_allocated` spreads each case's certified workers over its worksites. It is a
+  sensitivity target, not the main target.
+
+**Why it is here:** the crop mix the employers declare (`adda_*_share`) is a second view of "what
+the county plants", next to the FSA acres. In crop years with no addendum file loaded (before
+2020, and 2026) everything is NaN, with `addenda_observed = 0`.
+"""),
+    code("""
+wf_a = pd.read_csv(config.paths.reports / "features" / "addenda_waterfall.csv")
+wf_a[["step", "rows_in", "removed", "rows_out", "reason"]]
+"""),
+    code("""
+addenda = tables["addenda"]
+share_cols = [c for c in addenda.columns if c.startswith("adda_") and c.endswith("_share")]
+covered = addenda["adda_case_coverage"] > 0
+s = addenda.loc[covered, share_cols].sum(axis=1)
+assert np.allclose(s, 1.0), "Addendum A crop shares do not sum to 1"
+print(f"Addendum A shares sum to 1 in all {covered.sum()} county-years with Addendum A rows ({share_cols})")
+pre = addenda[addenda["crop_year"] < 2020]
+print("crop years with addenda observed:", sorted(addenda.loc[addenda["addenda_observed"] == 1, "crop_year"].unique().tolist()))
+print(f"crop years < 2020: addenda_observed = {pre['addenda_observed'].unique().tolist()}, "
+      f"share of NaN in workers_allocated = {pre['workers_allocated'].isna().mean():.0%}")
+profile(addenda, "Addenda A/B county-year")
+"""),
+    md("""
+## 6 · Table 4: crop acres (USDA FSA crop acreage)
+
+**Native grain:** one row per farm record × crop × crop type × intended use, in the **final**
+FSA snapshot of each crop year. Snapshots are cumulative, so only the last one is used and
+snapshots are never stacked. **To county × crop year:** every Michigan row is mapped to a crop
+group through `configs/fsa_crop_group_map.csv`. A combination missing from the map stops the run.
+Acres are summed per county × crop year × group. A county with no FSA rows in a year is
+**unobserved** (NaN, `fsa_missing_county = 1`). A county with rows but none in a group has 0
+acres in that group.
+**Why it is here:** these are the H1 predictors (fruit and vegetable acres vs field crops).
+
+The cells below rebuild the table from the raw snapshots and check that the result matches the
+stored file.
+"""),
+    code("""
+from h2a_exposure.discovery.fsa_profile import load_final
+from h2a_exposure.features import fsa as fsa_features
+
+finals = load_final(config)
+gmap = fsa_features.load_group_map(config.fsa.crop_group_map, config.fsa.blank_use_policy)
+fsa_rebuilt, fsa_rows, _ = fsa_features.build(
+    finals, gmap, dim["county_fips"].tolist(), config.fsa.crop_years, config.fsa.acre_column)
+native = pd.DataFrame([{"crop_year": y, "final_snapshot_file": n, "michigan_rows": len(d)}
+                       for y, (n, d) in sorted(finals.items())])
+print(f"one snapshot per crop year: {native['crop_year'].is_unique}; Michigan rows in total: {native['michigan_rows'].sum():,}")
+native
+"""),
+    code("""
+fsa = tables["fsa"]
+pd.testing.assert_frame_equal(fsa_rebuilt.reset_index(drop=True), fsa.reset_index(drop=True), check_dtype=False)
+group_cols = [c for c in fsa.columns if c.endswith("_acres") and c not in
+              ("fsa_fruit_acres", "fsa_veg_acres", "fsa_fruit_veg_acres", "fsa_total_acres")]
+assert np.isclose(fsa[group_cols].sum().sum(), fsa_rows["acres"].sum()), "acres not conserved"
+f = fsa[fsa["fsa_missing_county"] == 0]
+assert np.allclose(f["fsa_fruit_veg_acres"], f["fsa_fruit_acres"] + f["fsa_veg_acres"])
+print("rebuilt from raw == stored table; acres conserved from raw rows to county-years:",
+      f"{fsa_rows['acres'].sum():,.0f}")
+print("derived totals are sums of the groups (fruit_veg = fruit + veg)")
+print("county-years unobserved in FSA (NaN, flagged):", int(fsa["fsa_missing_county"].sum()))
+profile(fsa, "FSA county-year")
+"""),
+    code("""
+mean_acres = fsa[group_cols].sum().div(fsa["crop_year"].nunique()).sort_values()
+zero_groups = [c.removeprefix("fsa_").removesuffix("_acres") for c in mean_acres.index[mean_acres == 0]]
+mean_acres = mean_acres[mean_acres > 0]  # a log scale cannot show 0
+fig, ax = plt.subplots(figsize=(8, 3.8), facecolor="white")
+ax.set_facecolor("white")
+ax.barh([c.removeprefix("fsa_").removesuffix("_acres").replace("_", " ") for c in mean_acres.index],
+        mean_acres.values, color=BLUE, height=0.6)
+ax.set_xscale("log")
+ax.set_xlabel("statewide FSA acres per crop year (mean, log scale)")
+ax.set_title("What Michigan plants, by crop group (FSA)" + (f"; 0 acres: {', '.join(zero_groups)}" if zero_groups else ""), fontsize=10)
+ax.spines[["top", "right"]].set_visible(False)
+plt.tight_layout()
+plt.show()
+"""),
+    md("""
+## 7 · Table 5: farm structure (USDA NASS Census of Agriculture)
+
+**Native grain:** the raw NASS county file has one row per county × Census year × statistic
+(`short_desc`) × domain. **To county × crop year:**
+1. the configured features are picked from the `TOTAL` domain, one `short_desc` each;
+2. the long table is pivoted to one row per county × Census year;
+3. each Census is **carried** to the crop years it describes (`nass.census_for_crop_years`).
+   This is a period mapping, not an interpolation.
+
+Suppressed cells, (D) withheld and (Z) below half a unit, stay NaN with a `_flag` column.
+**Why it is here:** hired and migrant labor, labor expense and horticulture sales describe the
+farm structure that may explain a county's reliance gap (H2).
+"""),
+    code("""
+from h2a_exposure.features import nass as nass_features
+
+census = pd.read_csv(nass_features.census_path(config), dtype=str)
+print(f"raw NASS file: {census.shape[0]:,} rows × {census.shape[1]} columns; "
+      f"{census['short_desc'].nunique():,} distinct statistics; Census years {sorted(census['year'].unique())}")
+period = pd.read_parquet(config.paths.interim / "features" / "nass_county_period.parquet")
+print(f"after selection + pivot: {period.shape[0]} rows (county × Census year) × {period.shape[1]} columns")
+print("Census -> crop years:", config.nass.census_for_crop_years)
+"""),
+    code("""
+nass = tables["nass"]
+vals = [c for c in nass.columns if c.startswith("nass_") and not c.endswith("_flag") and c != "nass_census_year"]
+chk = nass.merge(period.rename(columns={"census_year": "nass_census_year"}), on=["county_fips", "nass_census_year"], suffixes=("", "_p"))
+for c in vals:
+    assert ((chk[c] == chk[c + "_p"]) | (chk[c].isna() & chk[c + "_p"].isna())).all(), c
+print("every crop-year value equals its Census value (carried, not interpolated)")
+display(nass.groupby("nass_census_year")["crop_year"].agg(["min", "max", "nunique"]))
+flags = nass[[c for c in nass.columns if c.endswith("_flag")]].melt()["value"].replace("", "reported")
+print("cell status across all NASS feature cells:")
+flags.value_counts().to_frame("cells")
+"""),
+    code("""
+profile(nass[KEY + ["nass_census_year"] + vals], "NASS county-year (values only; flags omitted)")
+"""),
+    md("""
+## 8 · Feature roles
+
+Not every column is a predictor. The role of each column follows the decisions in CLAUDE.md:
+
+- `workers_certified` is the target;
+- `workers_allocated` is the sensitivity target;
+- columns that are the target in another form (requested workers, cases, hours) are kept for the
+  scenarios but are **not** predictors;
+- `_flag` / `_observed` / `_missing` columns mark structural zeros vs unobserved values;
+- `geo_*` and count-of-problem columns are data-quality diagnostics.
+"""),
+    code("""
+TARGET_FORMS = {"cases", "workers_requested", "worker_hours", "h2a_any"}
+DIAGNOSTIC = {"worker_hours_missing_cases", "flag_workers", "geo_conflict_cases",
+              "geo_border_zip_cases", "multi_worksite_cases", "adda_case_coverage"}
+
+
+def role(c):
+    if c in KEY:
+        return "key"
+    if c == "workers_certified":
+        return "target"
+    if c == "workers_allocated":
+        return "sensitivity target"
+    if c in TARGET_FORMS:
+        return "target-derived (not a predictor)"
+    if c in DIAGNOSTIC:
+        return "diagnostic"
+    if c.endswith(("_flag", "_observed", "_missing_county", "_truncated")) or c == "nass_census_year":
+        return "flag / provenance"
+    return "feature"
+
+
+roles = pd.DataFrame([{"table": k, "column": c, "role": role(c)} for k, t in tables.items() for c in t.columns
+                      if c not in KEY])
+roles.pivot_table(index="table", columns="role", values="column", aggfunc="count", fill_value=0)
+"""),
+    md("""
+## 9 · The join, one step at a time
+
+**Before joining**, each table must pass three checks:
+- the key is unique;
+- every `county_fips` matches `^26\\d{3}$`;
+- no key exists *only* in the table. A left join would silently drop such a key, so a full outer
+  join with an indicator counts them.
+"""),
+    code("""
+checks = pd.DataFrame([key_check(t, k) for k, t in tables.items()])
+assert (checks[["duplicate_keys", "bad_fips", "table_only_would_drop"]] == 0).all().all()
+checks
+"""),
+    code("""
+# no column name may appear in two tables (apart from the key): a clash would create _x/_y suffixes
+seen, clashes = set(sp.columns) - set(KEY), []
+for k, t in tables.items():
+    cols = set(t.columns) - set(KEY)
+    clashes += [(k, c) for c in cols & seen]
+    seen |= cols
+assert not clashes, clashes
+print("no column clashes across", len(tables), "tables")
+"""),
+    md("""
+**The join:** start from the spine, then `LEFT JOIN` each table on (`county_fips`, `crop_year`)
+with `validate="one_to_one"`. pandas raises an error if either side has a duplicate key. After
+each step the row count must still equal the spine.
+"""),
+    code("""
+joined = sp.copy()
+steps = [{"step": "spine (NASS county crosswalk × crop years)", "rows": len(joined),
+          "columns": joined.shape[1], "columns_added": joined.shape[1]}]
+for k, t in tables.items():
+    before = joined.shape[1]
+    joined = joined.merge(t.assign(crop_year=t["crop_year"].astype(int)), on=KEY, how="left", validate="one_to_one")
+    assert len(joined) == len(sp), f"{k}: row count changed"
+    steps.append({"step": f"LEFT JOIN {k} ({src[k][0]})", "rows": len(joined),
+                  "columns": joined.shape[1], "columns_added": joined.shape[1] - before})
+pd.DataFrame(steps)
+"""),
+    code("""
+# the same join through the package (spine.join_all, used by the pipeline) gives the same frame
+pkg, diag, wf = spine.join_all(sp, tables)
+pd.testing.assert_frame_equal(joined, pkg)
+print("step-by-step join == spine.join_all")
+wf.frame()
+"""),
+    md("""
+## 10 · The joined dataset
+
+Load the panel the pipeline wrote (`data/processed/panel.parquet`), check that it equals the join
+above, and describe it: its dimensions, its number of features per source and role, its types,
+and how much of each source is missing per crop year.
+"""),
+    code("""
+import json
+
+path = config.paths.processed / "panel.parquet"
+panel = pd.read_parquet(path)
+pd.testing.assert_frame_equal(panel.reset_index(drop=True), joined, check_dtype=False)
+meta = json.loads(path.with_name(path.name + ".meta.json").read_text(encoding="utf-8"))
+print(f"panel.parquet: {panel.shape[0]} rows × {panel.shape[1]} columns  (== the join above)")
+print(f"  {panel['county_fips'].nunique()} counties × {panel['crop_year'].nunique()} crop years, "
+      f"keys unique: {not panel.duplicated(KEY).any()}")
+print(f"  memory in pandas: {panel.memory_usage(deep=True).sum() / 1e6:.2f} MB")
+print(f"  metadata: stage={meta.get('stage')}, rows={meta.get('rows')}, columns={meta.get('columns')}")
+"""),
+    code("""
+origin = {c: k for k, t in tables.items() for c in t.columns if c not in KEY}
+cols = pd.DataFrame({"column": panel.columns})
+cols["source"] = cols["column"].map(origin).fillna("spine")
+cols["role"] = cols["column"].map(role)
+cols.loc[(cols["source"] == "spine") & (cols["role"] == "feature"), "role"] = "county attribute"
+cols["dtype"] = cols["column"].map(lambda c: str(panel[c].dtype))
+n_features = int((cols["role"] == "feature").sum())
+print(f"{panel.shape[1]} columns = {len(KEY)} key + {panel.shape[1] - len(KEY)} others; "
+      f"of these, {n_features} are candidate features")
+summary = cols.pivot_table(index="source", columns="role", values="column", aggfunc="count", fill_value=0)
+summary["total"] = summary.sum(axis=1)
+summary.loc["total"] = summary.sum()
+summary
+"""),
+    code("""
+cols.groupby("dtype").size().to_frame("columns")
+"""),
+    code("""
+# share of missing (NaN) cells per source table and crop year: NaN means unobserved, never zero
+miss = pd.DataFrame({k: panel[[c for c in t.columns if c not in KEY]].isna().groupby(panel["crop_year"]).mean().mean(axis=1)
+                     for k, t in tables.items()}).T
+fig, ax = plt.subplots(figsize=(10, 3.2), facecolor="white")
+im = ax.imshow(miss.values, cmap="Blues", vmin=0, vmax=1, aspect="auto")
+ax.set_xticks(range(miss.shape[1]), miss.columns)
+ax.set_yticks(range(miss.shape[0]), miss.index)
+for i in range(miss.shape[0]):
+    for j in range(miss.shape[1]):
+        v = miss.iat[i, j]
+        ax.text(j, i, f"{v:.0%}", ha="center", va="center", fontsize=8, color="white" if v > 0.6 else "#222222")
+ax.set_title("Share of missing cells per source and crop year (joined panel)", fontsize=10)
+fig.colorbar(im, ax=ax, fraction=0.025)
+plt.tight_layout()
+plt.show()
+"""),
+    md("""
+### A first look at the features in the joined panel
+
+Spearman correlation of each crop or farm feature (FSA acres, NASS Census, Addendum A crop
+shares) with the target, over complete crop years only (the last crop year is truncated). The
+Addendum B worksite counts (`addb_*`) are left out because they count the same cases as the
+target. Constant columns are dropped, because a correlation is undefined for them. This is
+descriptive, not the model: it shows which joined features carry signal and which are nearly
+redundant.
+"""),
+    code("""
+complete = panel[panel["h2a_year_truncated"] == 0]
+feat = cols.loc[(cols["role"] == "feature") & cols["source"].isin(["fsa", "nass", "addenda"])
+                & cols["dtype"].str.startswith(("float", "int", "Float", "Int"))
+                & ~cols["column"].str.startswith("addb_"), "column"].tolist()
+constant = [c for c in feat if complete[c].nunique() <= 1]
+feat = [c for c in feat if c not in constant]
+print("constant in complete years, dropped:", constant)
+rho = complete[feat].corrwith(complete["workers_certified"], method="spearman").dropna().sort_values()
+n_obs = complete[feat].notna().sum()
+print(f"{len(complete)} county-years in crop years {complete['crop_year'].min()}–{complete['crop_year'].max()}; {len(feat)} numeric features")
+top = pd.concat([rho.head(5), rho.tail(10)]).drop_duplicates()
+fig, ax = plt.subplots(figsize=(8, 5), facecolor="white")
+ax.set_facecolor("white")
+ax.barh(top.index, top.values, color=BLUE, height=0.6)
+ax.axvline(0, color="#888888", lw=0.8)
+ax.set_xlabel("Spearman rho with certified H-2A workers")
+ax.set_title("Strongest and weakest feature associations (complete crop years)", fontsize=10)
+ax.spines[["top", "right"]].set_visible(False)
+plt.tight_layout()
+plt.show()
+pd.DataFrame({"spearman_rho": rho, "non_missing_rows": n_obs.reindex(rho.index)}).sort_values("spearman_rho", ascending=False).round(3).head(15)
+"""),
+    code("""
+# near-duplicate features (|rho| > 0.95 between two features): candidates to drop or combine before modelling
+cm = complete[feat].corr(method="spearman").abs()
+iu = np.triu(np.ones(cm.shape, dtype=bool), k=1)
+pairs = cm.where(iu).stack().loc[lambda s: s > 0.95].sort_values(ascending=False)
+print(f"{len(pairs)} feature pairs with |rho| > 0.95")
+pairs.round(3).to_frame("abs_spearman_rho").head(15)
+"""),
+    code("""
+last = int(complete["crop_year"].max())
+show = ["county_fips", "county_key", "crop_year", "workers_certified", "fsa_fruit_veg_acres",
+        "fsa_field_crop_acres", "adda_fruit_share", "nass_hired_workers", "nass_census_year"]
+print(f"five largest county-years of {last} in the joined panel (one row per county × crop year):")
+panel[panel["crop_year"] == last].nlargest(5, "workers_certified")[show]
+"""),
+    code("""
+in_window = cases["crop_year"].isin(config.fsa.crop_years)
+assert np.isclose(panel["workers_certified"].sum(), cases.loc[in_window, "workers_certified"].sum())
+print("Summary")
+print(f"  spine: {len(dim)} counties × {len(config.fsa.crop_years)} crop years = {len(sp)} rows")
+for k, t in tables.items():
+    print(f"  {k:8s} {src[k][0]:45s} {t.shape[0]:>4} rows, {t.shape[1] - len(KEY):>2} columns added")
+print(f"  joined panel: {panel.shape[0]} rows × {panel.shape[1]} columns; {n_features} candidate features; "
+      f"keys unique, FIPS valid, no key dropped, workers conserved: {panel['workers_certified'].sum():,.0f}")
+"""),
+]
+
 
 NOTEBOOKS = {
     "01_data_ingestion.ipynb": NB01,
@@ -1386,6 +1892,7 @@ NOTEBOOKS = {
     "10_hurdle_forecast.ipynb": NB10,
     "11_reliance_gap.ipynb": NB11,
     "12_archetypes_and_maps.ipynb": NB12,
+    "13_join_walkthrough.ipynb": NB13,
 }
 
 
