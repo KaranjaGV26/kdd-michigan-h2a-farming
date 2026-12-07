@@ -22,7 +22,7 @@ joins, models, rate extraction, report formatting.
 | `test_housing.py` | S1-6: housing features are NaN before FY2020 and 0 only where the addendum exists. | 1 |
 | `test_hurdle_gap.py` | S4-1 / S4-2: lag features, hurdle and delta models, year scaling and the county gap table. | 4 |
 | `test_ingest_h2a.py` | S1-1: H-2A loader selection logic on a fake manifest (no real data). | 3 |
-| `test_panel_spine.py` | S2-4/S2-6: spine joins keep rows, refuse duplicate keys and column clashes; invariants. | 3 |
+| `test_panel_spine.py` | S2-4/S2-6: spine joins keep rows, refuse duplicate keys and column clashes; invariants. | 4 |
 | `test_provenance.py` | — | 2 |
 | `test_rate_sources.py` | BT-04 extractor: parsers on short text snippets shaped like the source documents. | 5 |
 | `test_report_table.py` | Report formatting: years without separators, counts with them, flags as text. | 1 |

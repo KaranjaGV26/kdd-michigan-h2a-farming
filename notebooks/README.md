@@ -12,11 +12,10 @@ attached data in `data/raw/` through the project package and **keep their output
 | `04_county_year_target_and_joins.ipynb` | transformation / integration | 830-row spine, worker conservation, statewide trend, top counties, Addendum B Housing join |
 | `05_crop_and_farm_features.ipynb` | transformation | FSA crop-group acres (Q9 rule, missing counties), NASS Census features and suppression |
 | `06_h2a_addenda_features.ipynb` | transformation | Addendum A crop shares and match rate, Addendum B listed workers vs requested, allocation conservation |
-| `07_panel_join_and_hypotheses.ipynb` | integration, EDA | 830-row panel from DOL + FSA + NASS, join diagnostics, H1 correlations and scatter, H2 descriptive gap |
+| `07_panel_join_and_hypotheses.ipynb` | selection → integration, EDA | each source table at its native grain → county × crop year with an EDA profile, feature roles, key checks, the left joins one step at a time, the joined table written as `panel.parquet` + `panel.csv` and loaded back from the CSV (dimensions, features per source, missing values), H1 correlations and scatter, H2 descriptive gap |
 | `08_baselines_backtest.ipynb` | mining | persistence / mean3 / NNLS rolling-origin backtest, revealed intensity β per crop group, largest NNLS misses |
 | `09_wage_bill_exposure.ipynb` | scenarios | base-year hours by county and skill level, modal wage offers per year, A/B/C wage bill once BT-04 is staged |
 | 10+ (Sprint 4) | mining | hurdle model, reliance gap (planned) |
-| `13_join_walkthrough.ipynb` | selection → integration | companion to 07: each source table at its native grain → county × crop year, EDA profile per table, feature roles, key checks, the left joins one step at a time, then the loaded panel (dimensions, features per source, missing values, feature correlations) |
 
 ## Run
 
@@ -60,5 +59,4 @@ Subfolders: [`eda/`](eda/README.md), [`legacy/`](legacy/README.md)
 | `10_hurdle_forecast.ipynb` | 10 · Hurdle models: can next season be forecast better than persistence? | `notebooks/build_notebooks.py` | — |
 | `11_reliance_gap.ipynb` | 11 · Reliance gap: counties that use more H-2A labor than their crops explain (H2) | `notebooks/build_notebooks.py` | — |
 | `12_archetypes_and_maps.ipynb` | 12 · County archetypes, maps and figures (E8-1, E6-1) | `notebooks/build_notebooks.py` | — |
-| `13_join_walkthrough.ipynb` | 13 · The join, cell by cell: how each table was considered and joined | `notebooks/build_notebooks.py` | — |
 <!-- END GENERATED -->

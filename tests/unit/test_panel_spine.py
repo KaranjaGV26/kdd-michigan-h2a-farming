@@ -52,3 +52,20 @@ def test_check_catches_stacked_snapshots_and_lost_workers() -> None:
         spine.check(panel, 2, [2024], 3.0, pd.Series({"2024": 2}))
     with pytest.raises(AssertionError, match="conserved"):
         spine.check(panel, 2, [2024], 4.0, pd.Series({"2024": 1}))
+
+
+def test_panel_csv_round_trip_keeps_dtypes_and_empty_flags(tmp_path) -> None:
+    df = pd.DataFrame(
+        {
+            "county_fips": pd.array(["26001", "26003"], dtype="string"),
+            "crop_year": [2024, 2025],
+            "workers_certified": pd.array([5, None], dtype="Int64"),
+            "fsa_fruit_acres": [1.5, float("nan")],
+            "nass_hired_workers_flag": pd.array(["", "D"], dtype="string"),
+        }
+    )
+    path = tmp_path / "panel.csv"
+    df.to_csv(path, index=False)
+    back = spine.read_panel_csv(path, {c: str(df[c].dtype) for c in df.columns})
+    pd.testing.assert_frame_equal(back, df)
+    assert back.loc[0, "nass_hired_workers_flag"] == ""  # "reported", not missing
