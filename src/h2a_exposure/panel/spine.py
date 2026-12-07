@@ -16,7 +16,9 @@ Joined tables (all built earlier in this sprint or in Sprint 1):
 Invariants (asserted here and tested): rows = spine, unique keys, FIPS format, certified
 workers equal the harmonized case table, one FSA snapshot per crop year (no stacking).
 
-Outputs: data/processed/panel.parquet (+ .meta.json), reports/panel/join_diagnostics.csv,
+Outputs: data/processed/panel.parquet (+ .meta.json), data/processed/panel.csv (the same
+         table as text, for viewing; read it back with `read_panel_csv`),
+         reports/panel/join_diagnostics.csv,
          reports/panel/panel_waterfall.csv, reports/panel/panel_columns.csv
 Run:  uv run python -m h2a_exposure.panel.spine
 """
@@ -137,6 +139,21 @@ def column_table(panel: pd.DataFrame, origin: dict[str, str]) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def read_panel_csv(path: Path, dtypes: dict[str, str]) -> pd.DataFrame:
+    """Read panel.csv back with the panel's dtypes (the `dtype` column of panel_columns.csv).
+
+    A CSV has no types, so they are given here. An empty field means NaN in a numeric column,
+    but stays "" in a text column: a NASS flag "" means "reported", which is not missing.
+    """
+    text = {c for c, t in dtypes.items() if t in ("str", "string", "object")}
+    return pd.read_csv(
+        path,
+        dtype=dtypes,
+        keep_default_na=False,
+        na_values={c: [""] for c in dtypes if c not in text},
+    )
+
+
 def run(config: Config) -> pd.DataFrame:
     src = sources(config)
     missing = [str(p) for _, p in src.values() if not p.exists()]
@@ -155,6 +172,7 @@ def run(config: Config) -> pd.DataFrame:
     check(panel, len(dim), config.fsa.crop_years, case_workers, per_year)
     out = config.paths.processed / "panel.parquet"
     write_table(panel, out)
+    write_table(panel, out.with_suffix(".csv"))
     write_metadata(
         out,
         build_metadata(
